@@ -94,6 +94,7 @@ CHOIX = {
         "6 personnes ou plus",
     ],
     "competences": [
+        "Gestion de projet",
         "Développement web",
         "Développement mobile",
         "Python / data",
@@ -254,6 +255,10 @@ def resume_projet(memoire: dict | None = None) -> str:
     ):
         if p.get(cle):
             morceaux.append(f"{libelle} : {p[cle]}")
+    if membres := (memoire or charger()).get("equipe"):
+        morceaux.append(
+            "Rôles : " + ", ".join(f"{x['nom']} ({x['role']})" for x in membres if x.get("nom"))
+        )
     resume = ". ".join(morceaux) + "."
     if faits := (memoire or charger()).get("faits"):
         resume += (

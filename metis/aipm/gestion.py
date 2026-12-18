@@ -612,6 +612,9 @@ def demarrer_gestion(mem: dict) -> bool:
     change = False
     if not mem.get("gantt"):
         mem["gantt"], change = gantt_initial(mem["projet"]), True
+        from aipm import equipe  # les responsables viennent des rôles de l'équipe
+
+        equipe.remplir_gantt(mem["gantt"], equipe.membres_propres(mem.get("equipe", [])))
     if not mem.get("risques"):
         mem["risques"], change = risques_suggeres(mem["projet"]), True
     return change

@@ -30,6 +30,7 @@ from aipm import (
     config,
     description,
     documents,
+    equipe,
     fiabilite,
     gestion,
     jira,
@@ -370,8 +371,40 @@ st.markdown(
 .st-key-question_boite button[data-testid="stBaseButton-primary"] {border-radius:999px; width:2.7rem; height:2.7rem;
     padding:0; min-height:0;}
 .st-key-question_boite .stColumn:last-child {display:flex; justify-content:flex-end;}
-.st-key-sb_discussion button {color:var(--aipm-accent); font-weight:600; padding-left:.55rem;}
-.st-key-sb_discussion button p {color:var(--aipm-accent);}
+/* Barre de gauche façon PMI Infinity : toutes les lignes ont la même forme (liens et boutons) */
+.st-key-sb_actions, .st-key-sb_menu, .st-key-sb_outils, .st-key-sb_recents {gap:2px !important;}
+.st-key-sb_actions [data-testid="stPageLink"], .st-key-sb_menu [data-testid="stPageLink"],
+[data-testid="stSidebar"] .st-key-sb_menu [data-testid="stElementContainer"] {margin:0 !important;}
+.st-key-sb_actions button, .st-key-sb_menu button, .st-key-sb_outils button,
+.st-key-sb_menu a[data-testid="stPageLink-NavLink"], [class*="st-key-sb_recent_"] button[kind="tertiary"] {
+    display:flex; justify-content:flex-start !important; align-items:center; width:100%; min-height:2.3rem;
+    padding:.3rem .65rem !important; margin:0; border-radius:8px; border:none; text-align:left;}
+.st-key-sb_actions button > div, .st-key-sb_menu button > div, .st-key-sb_outils button > div,
+[class*="st-key-sb_recent_"] button[kind="tertiary"] > div {justify-content:flex-start; width:100%; min-width:0;}
+.st-key-sb_actions button > div > span, .st-key-sb_menu button > div > span, .st-key-sb_outils button > div > span,
+[class*="st-key-sb_recent_"] button[kind="tertiary"] > div > span {gap:.7rem; min-width:0;}
+.st-key-sb_menu a[data-testid="stPageLink-NavLink"] > span:first-child {margin-right:.7rem;}
+[data-testid="stSidebar"] [data-testid="stIconMaterial"] {font-size:1.2rem;}
+.st-key-sb_actions p, .st-key-sb_menu p, .st-key-sb_outils p, [class*="st-key-sb_recent_"] p {
+    font-size:.93rem !important; line-height:1.3; margin:0;}
+.st-key-sb_actions p, .st-key-sb_actions [data-testid="stIconMaterial"] {color:var(--aipm-accent) !important; font-weight:600;}
+.st-key-sb_menu p, .st-key-sb_outils p {color:var(--aipm-fort); font-weight:500;}
+.st-key-sb_actions button:hover, .st-key-sb_menu button:hover, .st-key-sb_outils button:hover,
+.st-key-sb_menu a[data-testid="stPageLink-NavLink"]:hover, [class*="st-key-sb_recent_"]:hover {background:var(--aipm-survol);}
+.st-key-sb_actions {padding-bottom:.8rem; border-bottom:1px solid var(--aipm-bord);}
+[class*="st-key-sb_recent_"] {border-radius:8px; padding-right:.2rem;}
+[class*="st-key-sb_recent_"] button[kind="tertiary"] p {white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.st-key-sb_recent_actif {background:color-mix(in srgb, var(--aipm-accent) 16%, transparent);}
+.st-key-sb_recent_actif button[kind="tertiary"]:disabled {opacity:1; cursor:default;}
+.st-key-sb_recent_actif button[kind="tertiary"]:disabled p {color:var(--aipm-fort) !important;}
+[class*="st-key-sb_recent_"] [data-testid="stPopover"] button, .st-key-sb_compte [data-testid="stPopover"] button
+    {border:none; background:transparent; padding:.2rem; min-height:auto;}
+[data-testid="stSidebarUserContent"] > div > [data-testid="stVerticalBlock"] {min-height:calc(100vh - 4.5rem);}
+[data-testid="stLayoutWrapper"]:has(> .st-key-sb_compte) {margin-top:auto; position:sticky; bottom:0; z-index:5;}
+.st-key-sb_compte {padding:.8rem 0 .5rem; background:var(--aipm-barre, var(--secondary-background-color));
+    border-top:1px solid var(--aipm-bord);}
+.aipm-compte {line-height:1.25;} .aipm-compte b {display:block; font-size:.93rem;}
+.aipm-compte span {font-size:.78rem; color:var(--aipm-muted);}
 .aipm-raison {display:flex; gap:.7rem; align-items:flex-start; padding:.65rem 0; border-top:1px solid var(--aipm-bord);
     line-height:1.5;}
 .aipm-raison .material-symbols-rounded {font-family:"Material Symbols Rounded"; font-size:1.4rem; margin-top:.1rem;}
@@ -421,6 +454,18 @@ st.markdown(
 .aipm-ill-grand {left:1.05rem; top:.75rem; font-size:2.1rem; color:var(--c);}
 .aipm-ill-petit {font-size:.95rem; color:var(--c); opacity:.8; left:calc(3.5rem + var(--i) * .2rem);
     top:calc(var(--i) * .85rem - .1rem);}
+/* Équipe */
+.aipm-membres, .aipm-semaine {display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:.7rem; margin:.3rem 0 .8rem;}
+.aipm-membre {display:flex; gap:.7rem; padding:.8rem; border-radius:14px; border:1px solid var(--aipm-bord);
+    border-left:5px solid var(--c); background:color-mix(in srgb, var(--c) 8%, var(--aipm-carte));}
+.aipm-membre > .material-symbols-rounded {font-family:"Material Symbols Rounded"; font-size:1.5rem; color:var(--c);
+    background:color-mix(in srgb, var(--c) 18%, transparent); border-radius:12px; padding:.35rem; height:fit-content;}
+.aipm-membre small, .aipm-semaine small {color:var(--aipm-muted);}
+.aipm-tags {display:flex; flex-wrap:wrap; gap:.25rem; margin-top:.35rem;}
+.aipm-tags span {font-size:.72rem; padding:.05rem .45rem; border-radius:99px; background:color-mix(in srgb, var(--c) 16%, transparent);}
+.aipm-semaine > div {padding:.7rem .9rem; border-radius:14px; border:1px solid var(--aipm-bord); border-top:4px solid var(--c);
+    background:var(--aipm-carte); display:flex; flex-direction:column;}
+.aipm-semaine ul {margin:.35rem 0 0; padding-left:1.1rem; font-size:.88rem;}
 .aipm-pres-grille {display:grid; grid-template-columns:repeat(auto-fit, minmax(11rem, 1fr)); gap:1rem; margin:.2rem 0 1.2rem;}
 .aipm-services {grid-template-columns:repeat(auto-fit, minmax(14rem, 1fr));}
 .aipm-pres {border:1px solid var(--aipm-bord); border-radius:12px; padding:.9rem 1rem; background:var(--aipm-carte);}
@@ -446,7 +491,7 @@ st.markdown(
 .aipm-num {color:var(--aipm-accent); font-weight:700; font-size:.8rem; letter-spacing:.06em;}
 .aipm-journal {font-size:.84rem; color:var(--aipm-texte2); margin:.15rem 0;}
 div[data-testid="stButton"] button p {text-align:left;}
-.aipm-sb-titre {font-size:.72rem; letter-spacing:.09em; text-transform:uppercase; color:var(--aipm-muted); margin:1rem 0 .35rem;}
+.aipm-sb-titre {font-size:.7rem; letter-spacing:.09em; text-transform:uppercase; color:var(--aipm-muted); margin:1.1rem 0 .3rem .65rem; font-weight:600;}
 .aipm-sb-etat {display:flex; align-items:center; gap:.4rem; font-size:.74rem; color:var(--aipm-muted); margin:-.55rem 0 .45rem .2rem;}
 .aipm-sb-petits {gap:.18rem; flex-wrap:wrap; margin-top:-.35rem;}
 .aipm-sb-petits span {margin-left:.3rem;}
@@ -951,11 +996,6 @@ def carte_agent(agent, mem: dict) -> None:
 # il vaut pour tous les comptes.
 DISPOSITION = Path(__file__).parent / "data" / "disposition.json"
 ZONES = {
-    "barre": (
-        "Blocs de la barre de gauche",
-        {"projets": "Projets", "retient": "Ce que Mêtis retient", "raccourcis": "Raccourcis"},
-        False,
-    ),
     "accueil": (
         "Blocs de la page d'accueil",
         {
@@ -1289,6 +1329,12 @@ VISITE = [
         "Je te fais faire le tour en une minute. Clique sur Suivant, ou Passer si tu connais déjà.",
     ),
     (
+        ".st-key-sb_actions",
+        "edit_square",
+        "Pour commencer",
+        "Une nouvelle discussion avec l'assistant, un nouveau projet ou un document à ajouter.",
+    ),
+    (
         ".st-key-sb_menu",
         "menu",
         "Le menu",
@@ -1325,22 +1371,16 @@ VISITE = [
         "Le soleil passe en mode clair, la lune en mode sombre.",
     ),
     (
+        ".st-key-sb_recents",
+        "history",
+        "Éléments récents",
+        "Tes projets. Le ⋮ du projet ouvert montre son avancement et ce que Mêtis retient de tes décisions.",
+    ),
+    (
         ".st-key-sb_compte",
         "account_circle",
         "Ton compte",
-        "Change ton mot de passe ou déconnecte-toi. Tes projets ne sont visibles que par toi.",
-    ),
-    (
-        ".st-key-sb_projets",
-        "folder_open",
-        "Tes projets",
-        "Crée un nouveau projet ou passe de l'un à l'autre. Chacun garde son étude et sa mémoire.",
-    ),
-    (
-        ".st-key-sb_retient",
-        "psychology",
-        "Ce que Mêtis retient",
-        "Tes décisions (« on a choisi la SASU ») : tous les agents s'en servent. Tu peux en ajouter ou en oublier.",
+        "En bas : ⋮ pour changer ton mot de passe ou te déconnecter. Tes projets ne sont visibles que par toi.",
     ),
     (
         None,
@@ -1543,7 +1583,7 @@ def chat_projet(projet: dict, brouillon: dict, enregistre: dict | None = None) -
     st.rerun()
 
 
-RUBRIQUES_CAHIER = ["Fiche projet", "Documents", "Risques"]
+RUBRIQUES_CAHIER = ["Fiche projet", "Équipe", "Documents", "Risques"]
 
 
 def page_cahier() -> None:
@@ -1562,6 +1602,9 @@ def page_cahier() -> None:
     )
     if rubrique == "Fiche projet":
         cahier_description(mem)
+    elif rubrique == "Équipe":
+        if not _sans_projet("l'équipe"):
+            rubrique_equipe(mem)
     elif rubrique == "Documents":
         if not _sans_projet("la liste des documents"):
             documents_projet(mem)
@@ -1580,6 +1623,190 @@ def page_cahier() -> None:
                 "L'étude est déjà faite. Si tu changes la fiche projet, relance-la pour mettre "
                 "le verdict à jour."
             )
+
+
+def _carte_membre(m: dict, chef: bool) -> str:
+    icone, couleur = equipe.ROLES.get(m["role"], ((), "", "person", "#9aa3b2"))[2:]
+    competences = "".join(
+        f"<span>{html.escape(c.strip())}</span>" for c in m["competences"].split(",") if c.strip()
+    )
+    return (
+        f'<div class="aipm-membre" style="--c:{couleur}"><span class="material-symbols-rounded">{icone}</span>'
+        f"<div><b>{html.escape(m['nom'])}</b>{' 👑' if chef else ''}<br><small>{_(m['role'])}</small>"
+        f'<div class="aipm-tags">{competences or "<i>" + _("compétences à préciser") + "</i>"}</div></div></div>'
+    )
+
+
+def _enregistrer_equipe(mem: dict, membres: list[dict], chef: str) -> None:
+    membres = equipe.attribuer(membres, chef)
+    mem["equipe"], mem["chef"] = (
+        membres,
+        equipe.chef_par_defaut(membres) if chef not in {m["nom"] for m in membres} else chef,
+    )
+    if membres:
+        mem["projet"]["taille"] = equipe.taille(membres)
+        if comp := equipe.competences_equipe(membres):
+            mem["projet"]["competences"] = comp
+    n = equipe.remplir_gantt(mem.get("gantt"), membres)
+    memoire.noter(
+        mem,
+        "Équipe",
+        f"{len(membres)} membre(s), chef de projet : {mem['chef'] or '?'}"
+        + (f", {n} tâche(s) du Gantt attribuée(s)" if n else ""),
+    )
+    memoire.sauver(mem)
+    st.session_state.version_equipe = st.session_state.get("version_equipe", 0) + 1
+    st.session_state.message_flash = "Équipe enregistrée : rôles et chef de projet mis à jour."
+
+
+def rubrique_equipe(mem: dict) -> None:
+    illustration(
+        "groups",
+        "#3fb37f",
+        "Ajoute ton équipe et ses compétences : Mêtis propose les rôles et un chef.",
+        ("person", "flag", "handshake"),
+    )
+    membres = equipe.membres_propres(mem.get("equipe", []))
+    version = st.session_state.get("version_equipe", 0)
+    roles = list(equipe.ROLES) + [equipe.ROLE_LIBRE]
+
+    st.markdown(f"**{_('1. Les membres et leurs compétences')}**")
+    lignes = [
+        {
+            "nom": m["nom"],
+            "competences": [c.strip() for c in m["competences"].split(",") if c.strip()],
+            "role": m["role"] if m["role"] != equipe.CHEF else "",
+        }
+        for m in membres
+    ] or [
+        {
+            "nom": utilisateur()["nom"].split()[0] if utilisateur() else "",
+            "competences": [],
+            "role": "",
+        }
+    ]
+    edite = st.data_editor(
+        lignes,
+        num_rows="dynamic",
+        use_container_width=True,
+        key=f"equipe_edit_{version}",
+        column_order=["nom", "competences", "role"],
+        column_config={
+            "nom": st.column_config.TextColumn("Prénom", required=True, width="small"),
+            "competences": st.column_config.MultiselectColumn(
+                "Compétences",
+                options=memoire.CHOIX["competences"],
+                accept_new_options=True,
+                width="large",
+                help="Choisis dans la liste ou écris une compétence.",
+            ),
+            "role": st.column_config.SelectboxColumn(
+                "Rôle",
+                options=[r for r in roles if r != equipe.CHEF],
+                help="Vide : Mêtis le propose d'après les compétences.",
+            ),
+        },
+    )
+    saisis = equipe.membres_propres(
+        [{**x, "competences": ", ".join(x.get("competences") or [])} for x in edite]
+    )
+    noms = [m["nom"] for m in saisis]
+
+    st.markdown(f"**{_('2. Le chef de projet')}**")
+    propose = equipe.chef_par_defaut(saisis)
+    if noms:
+        actuel = mem.get("chef") if mem.get("chef") in noms else propose
+        chef = st.selectbox(
+            "Chef de projet",
+            noms,
+            index=noms.index(actuel),
+            key=f"chef_{version}",
+            label_visibility="collapsed",
+        )
+        st.caption(
+            ":material/auto_awesome: "
+            + _("Proposé par Mêtis : {}").format(propose)
+            + f" ({_(equipe.pourquoi_chef(saisis, propose))})"
+        )
+    else:
+        chef = ""
+        st.caption(_("Ajoute au moins un membre."))
+    b = st.columns([1, 1, 2])
+    if b[0].button(
+        "Enregistrer l'équipe",
+        type="primary",
+        icon=":material/save:",
+        use_container_width=True,
+        disabled=not noms,
+    ):
+        _enregistrer_equipe(mem, saisis, chef)
+        st.rerun()
+    if membres and b[1].button(
+        "Reproposer les rôles",
+        icon=":material/auto_awesome:",
+        use_container_width=True,
+        help="Efface les rôles choisis à la main et laisse Mêtis les proposer.",
+    ):
+        _enregistrer_equipe(mem, [{**m, "role": ""} for m in saisis], chef)
+        st.rerun()
+
+    if not membres:
+        return
+    st.markdown(f"**{_('3. Qui fait quoi')}**")
+    st.markdown(
+        '<div class="aipm-membres">'
+        + "".join(_carte_membre(m, m["nom"] == mem.get("chef")) for m in membres)
+        + "</div>",
+        unsafe_allow_html=True,
+    )
+    if manque := equipe.roles_manquants(membres):
+        st.caption(
+            ":material/smart_toy: "
+            + _("Personne pour : {}. L'agent Mêtis du domaine prend le relais.").format(
+                ", ".join(_(r) for r in manque)
+            )
+        )
+    aide_demarrage(mem, membres)
+
+
+def aide_demarrage(mem: dict, membres: list[dict]) -> None:
+    """Pour bien démarrer : la feuille de route du projet et la première semaine de chacun."""
+    st.markdown(f"**{_('4. Pour bien démarrer')}**")
+    phase = gestion.phase(mem)
+    route = [
+        ("Décrire le projet", bool(mem["projet"].get("idee")), PAGE_CAHIER),
+        ("Former l'équipe et choisir le chef", bool(membres), PAGE_CAHIER),
+        ("Lancer l'étude de faisabilité", phase >= 2, PAGE_FAISA),
+        ("Planifier : Gantt et responsables", bool(mem.get("gantt")), PAGE_GESTION),
+    ]
+    cols = st.columns(len(route))
+    for i, (col, (titre, fait, page)) in enumerate(zip(cols, route, strict=True), start=1):
+        with col.container(border=True, key=f"route_{i}"):
+            st.markdown(
+                f"{':material/check_circle:' if fait else ':material/radio_button_unchecked:'} "
+                f"**{i}.** {_(titre)}"
+            )
+            if not fait:
+                st.page_link(page, label="Y aller", icon=":material/arrow_forward:")
+    st.markdown(
+        '<div class="aipm-semaine">'
+        + "".join(
+            f'<div style="--c:{equipe.ROLES.get(x["role"], ((), "", "person", "#9aa3b2"))[3]}"><b>{html.escape(x["nom"])}</b>'
+            f"<small>{_(x['role'])}</small><ul>"
+            + "".join(f"<li>{_(a)}</li>" for a in x["actions"])
+            + "</ul></div>"
+            for x in equipe.demarrage(membres)
+        )
+        + "</div>",
+        unsafe_allow_html=True,
+    )
+    if st.button("Demander à Mêtis un plan de démarrage", icon=":material/forum:"):
+        st.session_state.question_exemple = (
+            "Aide-nous à démarrer le projet : que doit faire chaque membre cette semaine, selon son rôle ? "
+            "Équipe : " + equipe.resume(membres) + "."
+        )
+        st.session_state.chat_ouvert = True
+        st.rerun()
 
 
 def cahier_description(mem: dict) -> None:
@@ -1844,7 +2071,7 @@ def basculer(agent: str, cle: str | None = None) -> None:
     memoire.activer(mem, agent, st.session_state[cle or f"actif_{agent}"])
 
 
-def equipe(mem: dict) -> None:
+def interrupteurs_agents(mem: dict) -> None:
     """Interrupteurs : choisir les agents qui travaillent sur ce projet (le Chef reste toujours actif)."""
     eteints = memoire.inactifs(mem)
     with st.container(border=True):
@@ -2072,7 +2299,7 @@ def page_faisabilite() -> None:
     if faites or mem.get("gantt") or mem.get("risques"):
         popover_reinitialiser(mem, "reinit_haut", haut[2])
     with st.expander("Agents qui participent à l'étude", icon=":material/groups:"):
-        equipe(mem)
+        interrupteurs_agents(mem)
     demande = st.session_state.pop("lancer", None)
     if lancer or demande:
         lancer_equipe(mem, None if lancer or demande == "tout" else demande)
@@ -3005,6 +3232,7 @@ def rubrique_gantt(mem: dict, nom: str) -> None:
             "Créer le Gantt de mon projet", type="primary", icon=":material/view_timeline:"
         ):
             mem["gantt"] = gestion.gantt_initial(mem["projet"])
+            equipe.remplir_gantt(mem["gantt"], equipe.membres_propres(mem.get("equipe", [])))
             memoire.noter(mem, "Gantt", "Gantt créé à partir de la durée du projet")
             memoire.sauver(mem)
             st.rerun()
@@ -3180,6 +3408,7 @@ def rubrique_gantt(mem: dict, nom: str) -> None:
         st.caption("Remplace toutes les tâches par le Gantt de départ.")
         if st.button("Oui, recréer le Gantt", type="primary"):
             mem["gantt"] = gestion.gantt_initial(mem["projet"])
+            equipe.remplir_gantt(mem["gantt"], equipe.membres_propres(mem.get("equipe", [])))
             memoire.sauver(mem)
             st.rerun()
 
@@ -3547,11 +3776,14 @@ def page_donnees() -> None:
 def mon_compte() -> None:
     """Menu du compte connecté, en haut de la barre latérale."""
     u = utilisateur()
-    with st.popover(
-        f"{u['nom']} · {comptes.ROLES[u['role']]}",
-        icon=":material/account_circle:",
-        use_container_width=True,
-    ):
+    ligne = st.container(horizontal=True, vertical_alignment="center", gap="small")
+    ligne.markdown(
+        f'<div class="aipm-compte"><b>{html.escape(u["nom"])}</b>'
+        f"<span>{html.escape(u['identifiant'])} · {_(comptes.ROLES[u['role']])}</span></div>",
+        unsafe_allow_html=True,
+        width="stretch",
+    )
+    with ligne.popover("", icon=":material/more_vert:", width="content"):
         st.caption(f"Connecté en tant que `{u['identifiant']}`")
         with st.form("mon_mdp", clear_on_submit=True):
             actuel = st.text_input("Mot de passe actuel", type="password")
@@ -3628,7 +3860,7 @@ if flash := st.session_state.pop("message_flash", None):
 
 
 def menu_lateral(mem_barre: dict) -> None:
-    """Le menu : Accueil, puis les 3 étapes ; une étape s'ouvre quand la précédente est faite."""
+    """Barre de gauche façon PMI Infinity : actions en couleur, navigation, éléments récents, compte en bas."""
     ph = gestion.phase(mem_barre)
     etapes = [
         (
@@ -3656,7 +3888,7 @@ def menu_lateral(mem_barre: dict) -> None:
             "S'ouvre quand l'étude conclut que le projet est faisable.",
         ),
     ]
-    with st.container(key="sb_menu"):
+    with st.container(key="sb_actions"):
         st.button(
             "Nouvelle discussion",
             key="sb_discussion",
@@ -3665,10 +3897,26 @@ def menu_lateral(mem_barre: dict) -> None:
             on_click=nouvelle_discussion,
             help="Ouvre l'assistant avec une conversation vide.",
         )
-        st.page_link(PAGE_ACCUEIL, label="Accueil", icon=":material/home:")
-        st.markdown(
-            '<div class="aipm-sb-titre">Mon projet, étape par étape</div>', unsafe_allow_html=True
+        st.button(
+            "Nouveau projet",
+            key="sb_nouveau",
+            icon=":material/add_box:",
+            type="tertiary",
+            on_click=nouveau_projet,
+            help="Les projets enregistrés restent.",
         )
+        st.button(
+            "Ajouter un document",
+            key="sb_document",
+            icon=":material/upload_file:",
+            type="tertiary",
+            on_click=aller_rubrique,
+            args=("cahier", "Documents"),
+            disabled=not mem_barre["projet"],
+        )
+    with st.container(key="sb_menu"):
+        st.markdown('<div class="aipm-sb-titre">Mon projet</div>', unsafe_allow_html=True)
+        st.page_link(PAGE_ACCUEIL, label="Accueil", icon=":material/home:")
         for page, libelle, icone, ouvert, fait, aide in etapes:
             st.page_link(
                 page,
@@ -3679,6 +3927,38 @@ def menu_lateral(mem_barre: dict) -> None:
                 if fait
                 else (icone if ouvert else ":material/lock:"),
             )
+        st.button(
+            "Équipe et rôles",
+            key="sb_equipe",
+            icon=":material/groups:",
+            type="tertiary",
+            on_click=aller_rubrique,
+            args=("cahier", "Équipe"),
+            disabled=not mem_barre["projet"],
+        )
+    with st.container(key="sb_outils"):
+        st.markdown('<div class="aipm-sb-titre">Mêtis</div>', unsafe_allow_html=True)
+        st.button(
+            "Agents",
+            key="sb_agents",
+            icon=":material/smart_toy:",
+            type="tertiary",
+            on_click=fenetre_agents,
+        )
+        st.button(
+            "Tutoriel",
+            key="sb_tuto",
+            icon=":material/school:",
+            type="tertiary",
+            on_click=lancer_visite,
+        )
+        st.button(
+            "Retour d'information",
+            key="sb_retour",
+            icon=":material/rate_review:",
+            type="tertiary",
+            on_click=fenetre_retour,
+        )
     if est_admin():
         with st.container(key="sb_admin"):
             st.markdown('<div class="aipm-sb-titre">Admin</div>', unsafe_allow_html=True)
@@ -3686,43 +3966,88 @@ def menu_lateral(mem_barre: dict) -> None:
             st.page_link(PAGE_ADMIN, label="Administration", icon=":material/admin_panel_settings:")
 
 
-def _barre_projets(mem_barre: dict) -> None:
-    # --- Projets : celui qui est ouvert, les autres, et un nouveau
-    st.markdown('<div class="aipm-sb-titre">Projets</div>', unsafe_allow_html=True)
-    if mem_barre["projet"]:
-        faites, total = avancement(mem_barre)
-        st.markdown(f"**{mem_barre['projet'].get('nom', 'Mon projet')}**")
-        st.progress(faites / total, text=f"{faites}/{total} sous-tâches")
-    else:
-        st.caption("Nouveau projet : décris-le à l'étape 1.")
-    b1, b2 = st.columns(2)
-    b1.button(
-        "Nouveau",
-        icon=":material/add:",
-        use_container_width=True,
-        on_click=nouveau_projet,
-        help="Commencer un autre projet ; les projets enregistrés restent.",
+@st.dialog("Les agents de Mêtis", width="large")
+def fenetre_agents() -> None:
+    st.caption(
+        "Le Chef de projet répartit le travail entre 4 agents. Éteins ceux dont ton projet n'a pas besoin."
     )
-    if mem_barre["projet"]:
-        b2.button(
-            "Modifier",
-            icon=":material/edit:",
-            use_container_width=True,
-            on_click=aller_rubrique,
-            args=("cahier", "Fiche projet"),
+    mem = memoire.charger()
+    if mem["projet"]:
+        interrupteurs_agents(mem)
+    for nom, mission in ROLES.items():
+        st.markdown(
+            f'<span style="color:{STYLE.get(nom, ("", "#94a3b8"))[1]}">●</span> **{_(nom)}** · {_(mission)}',
+            unsafe_allow_html=True,
         )
-    autres = [d for d in memoire.lister() if d["id"] != memoire.actif()]
-    if autres:
-        with st.expander(f"Mes autres projets ({len(autres)})"):
-            for d in autres:
+
+
+@st.dialog("Retour d'information")
+def fenetre_retour() -> None:
+    note = st.segmented_control(
+        "Ton avis",
+        ["utile", "pas_utile"],
+        format_func=lambda x: {"utile": "👍 Ça m'aide", "pas_utile": "👎 À améliorer"}[x],
+        default="utile",
+    )
+    texte = st.text_area("Ton message", placeholder="Ce qui marche, ce qui manque, un bug…")
+    if st.button("Envoyer", type="primary", icon=":material/send:", disabled=not texte.strip()):
+        save_feedback(
+            "(retour général)",
+            "",
+            note or "utile",
+            texte.strip(),
+            "Porteur de projet",
+            "Retour d'information",
+            [],
+            "barre",
+        )
+        st.success("Merci ! Ton retour est enregistré sur ce PC.")
+
+
+def _barre_recents(mem_barre: dict) -> None:
+    """Éléments récents : les projets, le plus récent d'abord ; ⋮ ouvre les actions du projet."""
+    projets = memoire.lister()
+    if not projets:
+        return
+    st.markdown('<div class="aipm-sb-titre">Éléments récents</div>', unsafe_allow_html=True)
+    actif = memoire.actif()
+    for d in projets[:8]:
+        ligne = st.container(
+            horizontal=True,
+            gap=None,
+            vertical_alignment="center",
+            key=f"sb_recent_{'actif' if d['id'] == actif else d['id']}",
+        )
+        ligne.button(
+            d["nom"],
+            key=f"sb_projet_{d['id']}",
+            icon=":material/folder:",
+            type="tertiary",
+            width="stretch",
+            on_click=ouvrir_projet,
+            args=(d["id"],),
+            disabled=d["id"] == actif,
+        )
+        with ligne.popover("", icon=":material/more_vert:", width="content"):
+            if d["id"] != actif:
                 st.button(
-                    d["nom"],
-                    key=f"sb_projet_{d['id']}",
+                    "Ouvrir",
+                    key=f"sb_ouvrir_{d['id']}",
                     icon=":material/folder_open:",
-                    use_container_width=True,
                     on_click=ouvrir_projet,
                     args=(d["id"],),
                 )
+            else:
+                st.button(
+                    "Modifier la fiche",
+                    key="sb_modifier",
+                    icon=":material/edit:",
+                    on_click=aller_rubrique,
+                    args=("cahier", "Fiche projet"),
+                )
+                faites, total = avancement(mem_barre)
+                st.progress(faites / total, text=f"{faites}/{total} sous-tâches")
+                _barre_retient(mem_barre)
 
 
 # Hiboux de la barre de gauche : un par agent, et un petit hibou par sous-tâche (en couleur quand elle est
@@ -3799,45 +4124,12 @@ def _barre_retient(mem_barre: dict) -> None:
             )
 
 
-def _barre_raccourcis(mem_barre: dict) -> None:
-    # --- Raccourcis
-    st.markdown('<div class="aipm-sb-titre">Raccourcis</div>', unsafe_allow_html=True)
-    if mem_barre["projet"]:
-        st.button(
-            "Lancer l'étude de faisabilité",
-            icon=":material/play_arrow:",
-            use_container_width=True,
-            on_click=lancer_depuis_barre,
-        )
-        if gestion.phase(mem_barre) >= 3:
-            st.button(
-                "Télécharger le plan (PDF)",
-                icon=":material/picture_as_pdf:",
-                use_container_width=True,
-                on_click=aller_rubrique,
-                args=("gestion", "Plan"),
-                help="Ouvre le plan du projet : le bouton PDF est en bas de la page.",
-            )
-    st.button(
-        "Poser une question",
-        icon=":material/forum:",
-        use_container_width=True,
-        on_click=ouvrir_chat,
-    )
-
-
 with st.sidebar:
     mem_barre = memoire.charger()
-    st.image(str(LOGOS / THEME["logo"]), width=230)
+    st.image(str(LOGOS / THEME["logo"]), width=170)
     menu_lateral(mem_barre)
-    with st.container(key="sb_compte"):
-        mon_compte()
-    _blocs = {"projets": _barre_projets, "retient": _barre_retient, "raccourcis": _barre_raccourcis}
-    for _bloc in ordre("barre"):
-        with st.container(key=f"sb_{_bloc}"):
-            _blocs[_bloc](mem_barre)
-
-    st.divider()
+    with st.container(key="sb_recents"):
+        _barre_recents(mem_barre)
     modeles = modeles_installes()
     if (
         len(modeles) > 1 and config.LLM_API == "ollama" and est_admin()
@@ -3851,13 +4143,16 @@ with st.sidebar:
             help="Modèles Ollama installés sur ce PC. Hermes 3 3B est le plus rapide sur un petit PC.",
         )
     if modele_pret():
-        lieu = "local et gratuit" if config.LLM_API == "ollama" else "API distante"
-        st.caption(f"Modèle `{config.HERMES_MODEL}` prêt · {lieu}")
+        if est_admin():
+            lieu = "local et gratuit" if config.LLM_API == "ollama" else "API distante"
+            st.caption(f"Modèle `{config.HERMES_MODEL}` prêt · {lieu}")
     else:
         st.error("Ollama ne répond pas : lance l'application Ollama, puis clique sur Réessayer.")
         if st.button("Réessayer"):
             modele_pret.clear()
             st.rerun()
+    with st.container(key="sb_compte"):
+        mon_compte()
 
 # ================================================================== pied de page
 # Adresse et e-mail de contact : à régler dans .env (AIPM_ADRESSE, AIPM_CONTACT).
