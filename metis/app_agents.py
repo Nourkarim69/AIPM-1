@@ -2301,37 +2301,38 @@ def page_faisabilite() -> None:
         )
         return
 
-    faites, total = avancement(mem)
-    haut = st.columns([3, 1.6, 1.2], vertical_alignment="center")
-    with haut[0]:
-        illustration(
-            "fact_check",
-            "#22a6b3",
-            f"4 services, {total} sous-tâches, 1 verdict. Environ 3 min.",
-            ("memory", "storefront", "euro", "gavel"),
-        )
-    lancer = haut[1].button(
-        "Relancer l'étude" if faites else "Lancer l'étude de faisabilité",
-        type="primary",
-        icon=":material/play_arrow:",
-        use_container_width=True,
-    )
-    if faites or mem.get("gantt") or mem.get("risques"):
-        popover_reinitialiser(mem, "reinit_haut", haut[2])
-    with st.expander("Agents qui participent à l'étude", icon=":material/groups:"):
-        interrupteurs_agents(mem)
     demande = st.session_state.pop("lancer", None)
-    if lancer or demande:
-        lancer_equipe(mem, None if lancer or demande == "tout" else demande)
-
-    if not mem.get("synthese"):
-        st.info(
-            "L'étude n'est pas finie : relance-la pour obtenir le verdict."
-            if faites
-            else "Lance l'étude : le verdict s'affichera ici.",
-            icon=":material/hourglass_empty:",
+    # Pas d'étape « lancer » : sans verdict, l'étude démarre (ou reprend) dès l'arrivée sur la page.
+    # Une seule fois par projet et par session, pour ne pas boucler si le modèle ne répond pas.
+    deja = st.session_state.setdefault("etude_auto", set())
+    auto = not mem.get("synthese") and memoire.actif() not in deja
+    if (demande or auto) and not modele_pret():
+        st.error(
+            "Ollama ne répond pas : lance l'application Ollama, l'étude démarrera ensuite toute seule.",
+            icon=":material/power_off:",
         )
         return
+    if demande or auto:
+        deja.add(memoire.actif())
+        lancer_equipe(mem, None if demande in (None, "tout") else demande)  # finit par st.rerun()
+
+    if not mem.get("synthese"):
+        st.warning("L'étude s'est arrêtée avant le verdict.", icon=":material/hourglass_empty:")
+        if st.button("Reprendre l'étude", type="primary", icon=":material/play_arrow:"):
+            st.session_state.lancer = "tout"
+            st.rerun()
+        return
+
+    haut = st.columns([4, 1.3, 1.3], vertical_alignment="center")
+    if haut[1].button(
+        "Relancer",
+        icon=":material/refresh:",
+        use_container_width=True,
+        help="Refait toute l'étude avec la fiche projet actuelle.",
+    ):
+        st.session_state.lancer = "tout"
+        st.rerun()
+    popover_reinitialiser(mem, "reinit_haut", haut[2])
 
     f = mem.get("faisabilite") or gestion.decision_etude(mem["synthese"])
     st.markdown(
