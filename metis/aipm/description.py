@@ -1,4 +1,4 @@
-"""Raconter son projet avec ses mots : Mêtis remplit le formulaire « Mon projet ».
+"""Raconter son projet avec ses mots : Marcus remplit le formulaire « Mon projet ».
 
 « On est 3 étudiants, on veut faire une appli pour aider les étudiants à trouver une coloc,
 on a 3 mois et pas de budget, on sait faire du Python » ->
@@ -6,7 +6,7 @@ taille 3 personnes, type Application mobile, cible Étudiants, durée 3 mois, bu
 Python / data, idée « une appli pour aider les étudiants à trouver une coloc ».
 
 Écrit en code, comme l'agent d'accueil : Hermes 3B remplit mal un formulaire de 10 champs (il invente
-les champs manquants). Ici, un champ que le texte ne dit pas reste vide, et Mêtis le demande.
+les champs manquants). Ici, un champ que le texte ne dit pas reste vide, et Marcus le demande.
 """
 
 from __future__ import annotations
@@ -254,7 +254,7 @@ QUESTIONS = {
 
 
 def reponse(trouves: dict, projet: dict) -> str:
-    """Ce que Mêtis a compris et ce qui manque encore (au plus 2 questions, pour ne pas noyer l'étudiant)."""
+    """Ce que Marcus a compris et ce qui manque encore (au plus 2 questions, pour ne pas noyer l'étudiant)."""
     if not trouves:
         return (
             "Je n'ai rien reconnu dans ce message. Dis-moi par exemple : « On est 3, on veut faire une appli "

@@ -1,4 +1,4 @@
-# Les agents de Mêtis
+# Les agents de Marcus
 
 Chaque agent ne cherche que dans son dossier `data/raw/<dossier>/`, choisit un sous-agent selon des mots-clés, puis demande la réponse à Hermes 3 (3B) avec les extraits trouvés. L'alerte « À valider » est ajoutée par le code, pas par le modèle.
 

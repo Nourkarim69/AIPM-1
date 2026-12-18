@@ -23,7 +23,7 @@ def configure() -> bool:
 def message(mem: dict) -> str:
     """Résumé du projet au format Slack (mrkdwn), fait par le code à partir de la mémoire."""
     p = mem.get("projet", {})
-    lignes = [f"*Mêtis · {p.get('nom') or 'Projet'}* : {p.get('idee', '')}".strip()]
+    lignes = [f"*Marcus · {p.get('nom') or 'Projet'}* : {p.get('idee', '')}".strip()]
     if verdict := gestion.VERDICTS.get((mem.get("faisabilite") or {}).get("verdict")):
         lignes.append(f"*Faisabilité :* {verdict}")
     actions = re.findall(r"^\s*\d+\.\s*(.+)$", mem.get("synthese", ""), re.MULTILINE)

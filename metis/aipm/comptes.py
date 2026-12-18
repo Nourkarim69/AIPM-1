@@ -1,4 +1,4 @@
-"""Comptes de Mêtis : qui peut se connecter, avec quel rôle (admin ou utilisateur).
+"""Comptes de Marcus : qui peut se connecter, avec quel rôle (admin ou utilisateur).
 
 Tout reste sur le PC, dans data/comptes.json (hors de Git). Les mots de passe ne sont jamais
 enregistrés en clair : on garde seulement un sel aléatoire et l'empreinte PBKDF2-SHA256.

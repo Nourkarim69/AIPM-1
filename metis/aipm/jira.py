@@ -11,7 +11,7 @@ Même technologie (httpx, API REST Jira Cloud v3) et mêmes garanties :
 - **Création par lot avec reprise** : si Jira s'arrête en route, on sait quels tickets existent
   déjà, pour ne pas les créer deux fois.
 
-Ajouts pour Mêtis : lien entre une tâche du Gantt et son ticket, synchronisation des statuts
+Ajouts pour Marcus : lien entre une tâche du Gantt et son ticket, synchronisation des statuts
 dans les deux sens (Gantt → Jira par transition, Jira → Gantt par catégorie de statut).
 
 Réglages dans `.env` : AIPM_JIRA_URL, AIPM_JIRA_EMAIL, AIPM_JIRA_TOKEN (jeton API Atlassian),
@@ -37,7 +37,7 @@ _PROJET = re.compile(r"[A-Z][A-Z0-9_]{1,19}")
 _TICKET = re.compile(r"[A-Z][A-Z0-9_]{1,19}-[0-9]{1,9}")
 _EMAIL = re.compile(r"[^\s:@]+@[^\s:@]+\.[^\s:@]+")
 
-# Statuts du Gantt de Mêtis ↔ catégories de statut de Jira (new / indeterminate / done)
+# Statuts du Gantt de Marcus ↔ catégories de statut de Jira (new / indeterminate / done)
 VERS_GANTT = {"new": "À faire", "indeterminate": "En cours", "done": "Terminée"}
 VERS_JIRA = {
     "À faire": ("to do", "à faire", "a faire", "open", "backlog"),
@@ -330,7 +330,7 @@ def _document(texte: str) -> dict:
     }
 
 
-# ------------------------------------------------------------------ Gantt de Mêtis ↔ Jira
+# ------------------------------------------------------------------ Gantt de Marcus ↔ Jira
 def elements_gantt(taches: list[dict]) -> list[dict]:
     """Les tâches valides du Gantt qui n'ont pas encore de ticket, prêtes à créer."""
     from aipm.gestion import taches_valides

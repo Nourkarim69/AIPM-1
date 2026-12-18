@@ -1,5 +1,5 @@
 """Rapport de projet en Word (.docx), avec python-docx : la technologie d'export de PMA_Project
-(ayoubbelmaati, services/plan.py, export_docx), étendue à tout ce que Mêtis sait du projet :
+(ayoubbelmaati, services/plan.py, export_docx), étendue à tout ce que Marcus sait du projet :
 fiche, synthèse du Chef de projet, travail de chaque service, Gantt numéroté et registre des risques.
 
 Le document est modifiable : l'équipe peut le reprendre pour son rapport ou son dossier de soutenance.
@@ -103,7 +103,7 @@ def export_docx(mem: dict) -> bytes:
     doc.add_heading(p.get("nom") or "Plan de projet", 0)
     sous = doc.add_paragraph()
     r = sous.add_run(
-        f"Rapport préparé avec Mêtis le {datetime.now():%d/%m/%Y}. À relire et valider avec le tuteur."
+        f"Rapport préparé avec Marcus le {datetime.now():%d/%m/%Y}. À relire et valider avec le tuteur."
     )
     r.italic, r.font.color.rgb = True, ACCENT
 

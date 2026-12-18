@@ -277,7 +277,7 @@ DOMAINE = [
 
 
 HORS_SUJET = (
-    "Cette question ne semble pas concerner la création de ton projet. L'équipe Mêtis "
+    "Cette question ne semble pas concerner la création de ton projet. L'équipe Marcus "
     "répond sur l'organisation, la technique, le marketing, le budget et le droit : "
     "reformule ta question dans l'un de ces domaines."
 )
@@ -334,7 +334,7 @@ def reponse_hors_sujet(question: str = "") -> dict:
     ou une demande d'aide générale, sinon le message « hors sujet »."""
     if est_salutation(question):
         return {
-            "agent": "Équipe Mêtis",
+            "agent": "Équipe Marcus",
             "sous_agent": "Accueil",
             "sources": [],
             "alerte": "",
@@ -342,10 +342,10 @@ def reponse_hors_sujet(question: str = "") -> dict:
             "texte": ACCUEIL,
         }
     return {
-        "agent": "Équipe Mêtis",
+        "agent": "Équipe Marcus",
         "sous_agent": "Hors sujet",
         "sources": [],
-        "alerte": "Question hors du domaine de Mêtis.",
+        "alerte": "Question hors du domaine de Marcus.",
         "hors_ligne": False,
         "texte": HORS_SUJET,
     }

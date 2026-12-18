@@ -1,4 +1,4 @@
-/* Mêtis : visite guidée. Une bulle avec une icône se pose sur chaque rubrique de l'écran
+/* Marcus : visite guidée. Une bulle avec une icône se pose sur chaque rubrique de l'écran
    (Suivant, Précédent, Passer). Rien à télécharger. Le calque est ajouté à la page (document.body)
    pour passer au-dessus de tout ; il est retiré à la fin ou si le composant disparaît.
    À la fin (ou « Passer »), renvoie le déclencheur « fini » à Streamlit. */

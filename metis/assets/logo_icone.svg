@@ -1,15 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Mêtis"><defs>
-<linearGradient id="ituile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#262338"/><stop offset="1" stop-color="#14171e"/></linearGradient>
-<linearGradient id="icorps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a99de3"/><stop offset="1" stop-color="#6a5fb8"/></linearGradient>
-<radialGradient id="iiris" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f6dc94"/><stop offset="1" stop-color="#dca545"/></radialGradient>
-</defs>
-<rect width="128" height="128" rx="30" fill="url(#ituile)"/>
-<rect x="1" y="1" width="126" height="126" rx="29" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="2"/>
-<path d="M30 30 L46 42 Q64 36 82 42 L98 30 L97 70 Q96 104 64 116 Q32 104 31 70 Z" fill="url(#icorps)"/>
-<path d="M64 76 Q48 84 46 100 Q56 110 64 112 Q72 110 82 100 Q80 84 64 76 Z" fill="#332c5c"/>
-<circle cx="64" cy="100" r="3.6" fill="#8fadeb"/><circle cx="52" cy="95" r="3.6" fill="#73bcd6"/><circle cx="76" cy="95" r="3.6" fill="#e39ab9"/><circle cx="58" cy="106" r="3.6" fill="#7cc6a2"/><circle cx="70" cy="106" r="3.6" fill="#b6a4e6"/>
-<circle cx="47" cy="62" r="17" fill="#f4f2fb"/><circle cx="81" cy="62" r="17" fill="#f4f2fb"/>
-<circle cx="48" cy="63" r="9.5" fill="url(#iiris)"/><circle cx="80" cy="63" r="9.5" fill="url(#iiris)"/>
-<circle cx="48" cy="63" r="4.6" fill="#14171e"/><circle cx="80" cy="63" r="4.6" fill="#14171e"/>
-<circle cx="51" cy="59.5" r="2.4" fill="#ffffff"/><circle cx="83" cy="59.5" r="2.4" fill="#ffffff"/>
-<path d="M58 74 L64 86 L70 74 Q64 71 58 74 Z" fill="#e8b75a"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Marcus"><defs><pattern id="itartan" width="12" height="12" patternUnits="userSpaceOnUse">
+<rect width="12" height="12" fill="#1f5a45"/>
+<rect x="0" y="4" width="12" height="4" fill="#24344f" opacity=".9"/>
+<rect x="4" y="0" width="4" height="12" fill="#24344f" opacity=".75"/>
+<rect x="0" y="5.5" width="12" height="1" fill="#d94a3d"/>
+<rect x="5.5" y="0" width="1" height="12" fill="#d94a3d"/>
+<rect x="0" y="10.5" width="12" height=".6" fill="#f2e6b8"/>
+<rect x="10.5" y="0" width=".6" height="12" fill="#f2e6b8"/>
+</pattern><clipPath id="itu"><rect width="128" height="128" rx="30"/></clipPath></defs><g clip-path="url(#itu)"><rect width="128" height="128" fill="#2f6bff"/><circle cx="30" cy="30" r="15" fill="#1f1f24"/><circle cx="98" cy="30" r="15" fill="#1f1f24"/>
+<ellipse cx="64" cy="68" rx="46" ry="41" fill="#fbfbf8"/>
+<ellipse cx="45" cy="66" rx="12.5" ry="16" transform="rotate(25 45 66)" fill="#1f1f24"/>
+<ellipse cx="83" cy="66" rx="12.5" ry="16" transform="rotate(-25 83 66)" fill="#1f1f24"/>
+<circle cx="46" cy="64" r="5.6" fill="#fff"/><circle cx="82" cy="64" r="5.6" fill="#fff"/>
+<circle cx="47.5" cy="65" r="3.1" fill="#1f1f24"/><circle cx="80.5" cy="65" r="3.1" fill="#1f1f24"/>
+<ellipse cx="64" cy="83" rx="7.5" ry="5" fill="#1f1f24"/>
+<path d="M56 91 Q64 98 72 91" stroke="#1f1f24" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="34" cy="84" r="6" fill="#f4a6b8" opacity=".55"/><circle cx="94" cy="84" r="6" fill="#f4a6b8" opacity=".55"/>
+<path d="M20 108 Q64 124 108 108 L112 128 L16 128Z" fill="url(#itartan)"/></g></svg>

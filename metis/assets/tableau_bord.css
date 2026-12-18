@@ -1,5 +1,5 @@
 /* Tableau de bord : repris d'AIPM-ECE (frontend/components/Dashboard.jsx et Charts.jsx, graphiques
-   en SVG pur, sans dépendance), adapté aux variables de thème de Mêtis (--aipm-…). */
+   en SVG pur, sans dépendance), adapté aux variables de thème de Marcus (--aipm-…). */
 .tb { --acc: var(--aipm-accent, #8fadeb); --ok: var(--aipm-ok, #7cc6a2); --warn: #e8b75a; --bad: #e07a8b;
   --txt: var(--aipm-fort, #e3e6ec); --mut: var(--aipm-muted, #9aa2b0); --bord: var(--aipm-bord, #2a2f3a);
   --carte: var(--aipm-carte, #1b1f28);

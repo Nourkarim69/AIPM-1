@@ -10,7 +10,7 @@ import unicodedata
 
 CHEF = "Chef de projet"
 
-# Rôle -> (mots qui le désignent dans les compétences, agent Mêtis qui l'épaule, icône, couleur)
+# Rôle -> (mots qui le désignent dans les compétences, agent Marcus qui l'épaule, icône, couleur)
 ROLES = {
     CHEF: (
         (
@@ -208,7 +208,7 @@ def attribuer(membres: list[dict], chef: str = "") -> list[dict]:
 
 
 def roles_manquants(membres: list[dict]) -> list[str]:
-    """Rôles utiles que personne ne tient : l'agent Mêtis correspondant prend le relais."""
+    """Rôles utiles que personne ne tient : l'agent Marcus correspondant prend le relais."""
     tenus = {m["role"] for m in membres}
     return [
         r

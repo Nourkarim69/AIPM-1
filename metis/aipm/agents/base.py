@@ -178,7 +178,7 @@ def ligne_sources(texte: str, extraits: list[Hit]) -> str:
             )
         else:
             origine = langue.traduire(
-                "importé par ton équipe" if h.chunk.get("type") == "projet" else "fiche Mêtis"
+                "importé par ton équipe" if h.chunk.get("type") == "projet" else "fiche Marcus"
             )
             morceaux.append(f"[S{i}] {h.chunk['titre']} ({origine})")
     return f"\n\n**{langue.traduire('Sources :')}** " + " · ".join(morceaux) if morceaux else ""
@@ -227,7 +227,7 @@ class Agent:
         """Réponse de l'agent.
 
         `au_fil(texte_partiel)` : appelé pendant l'écriture (affichage en direct).
-        `contexte` : ce que Mêtis sait déjà (projet de l'utilisateur, question précédente) ;
+        `contexte` : ce que Marcus sait déjà (projet de l'utilisateur, question précédente) ;
         l'agent adapte sa réponse à ce projet au lieu de répondre en général.
         `sous_agent` : nom du sous-agent à utiliser (mission du tableau de bord) ; sinon choisi par mots-clés.
         `verifier` : applique le seuil de confiance (pas pour les missions du bureau, toujours traitées).
@@ -243,7 +243,7 @@ class Agent:
         # Documents importés par l'équipe pour CE projet (aipm/documents.py) : passés en premier
         try:
             extraits = documents.chercher(memoire.charger(), question) + extraits
-        except Exception:  # fichier projet absent ou illisible : on garde les fiches de Mêtis
+        except Exception:  # fichier projet absent ou illisible : on garde les fiches de Marcus
             pass
         termes = fiabilite.termes_dans(question)
         confiance = fiabilite.confiance(question, extraits, recherche().idf, termes)
@@ -273,7 +273,7 @@ class Agent:
                 + (f" Modèle de l'école : *{g['modele_ece']}*." if g["modele_ece"] else "")
                 for g in termes
             )
-            resultat["texte"] += "\n\n*Source : glossaire ECE de Mêtis.*"
+            resultat["texte"] += "\n\n*Source : glossaire ECE de Marcus.*"
             resultat["confiance"], resultat["alerte"] = 1.0, ""
             if au_fil:
                 au_fil(resultat["texte"])
@@ -289,12 +289,12 @@ class Agent:
         if calcul := calculer(self.outils, question, contexte):
             resultat["calcul"] = calcul.nom
             resultat["texte"] = (
-                f"**{calcul.nom}** · calcul exact fait par Mêtis\n\n{calcul.texte}\n\n"
+                f"**{calcul.nom}** · calcul exact fait par Marcus\n\n{calcul.texte}\n\n"
                 f"{calcul.conseil}\n\n*Formule : {calcul.source}.*"
                 + (
                     f"\n\n**Sources :** {calcul.liens}"
                     if calcul.liens
-                    else "\n\n**Sources :** fiche planning projet (fiche Mêtis)"
+                    else "\n\n**Sources :** fiche planning projet (fiche Marcus)"
                 )
             )
             if au_fil:

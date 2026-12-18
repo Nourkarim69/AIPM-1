@@ -1,4 +1,4 @@
-"""Évaluation de Mêtis sur le jeu de questions eval/questions.json.
+"""Évaluation de Marcus sur le jeu de questions eval/questions.json.
 
 Usage :
     python -m eval.run_eval              # recherche seulement (gratuit, sans IA)

@@ -1,8 +1,8 @@
-"""Réponses validées (« skills ») : Mêtis apprend des 👍, comme les skills de Hermes Agent.
+"""Réponses validées (« skills ») : Marcus apprend des 👍, comme les skills de Hermes Agent.
 
 Quand l'utilisateur met 👍 à une réponse, elle est gardée comme réponse validée pour ce projet.
 Si une question presque identique revient (même agent, même sous-agent, mêmes mots importants),
-Mêtis redonne la réponse validée tout de suite, avec la mention « réponse validée », au lieu de
+Marcus redonne la réponse validée tout de suite, avec la mention « réponse validée », au lieu de
 laisser Hermes 3B en écrire une nouvelle, peut-être moins bonne. Un 👎 retire la réponse.
 
 Rien n'est envoyé en ligne : fichier data/cache/skills.json (non versionné, car il contient

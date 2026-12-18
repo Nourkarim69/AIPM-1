@@ -1,21 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 128" role="img" aria-label="Mêtis, ton conseil d'agents IA">
-<defs><linearGradient id="logo_clair_mot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#26272b"/><stop offset=".55" stop-color="#26272b"/><stop offset="1" stop-color="#4a62c4"/></linearGradient></defs>
-<defs>
-<linearGradient id="logo_clair_tuile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a62c4"/><stop offset="1" stop-color="#2f3f86"/></linearGradient>
-<linearGradient id="logo_clair_corps" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdd5f3"/><stop offset="1" stop-color="#8a98dc"/></linearGradient>
-<radialGradient id="logo_clair_iris" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f6dc94"/><stop offset="1" stop-color="#dca545"/></radialGradient>
-</defs>
-<rect width="128" height="128" rx="30" fill="url(#logo_clair_tuile)"/>
-<rect x="1" y="1" width="126" height="126" rx="29" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="2"/>
-<path d="M30 30 L46 42 Q64 36 82 42 L98 30 L97 70 Q96 104 64 116 Q32 104 31 70 Z" fill="url(#logo_clair_corps)"/>
-<path d="M64 76 Q48 84 46 100 Q56 110 64 112 Q72 110 82 100 Q80 84 64 76 Z" fill="#34437f"/>
-<circle cx="64" cy="100" r="3.6" fill="#3f62c2"/><circle cx="52" cy="95" r="3.6" fill="#23799c"/><circle cx="76" cy="95" r="3.6" fill="#b04a78"/><circle cx="58" cy="106" r="3.6" fill="#2f7e5d"/><circle cx="70" cy="106" r="3.6" fill="#7155bd"/>
-<circle cx="47" cy="62" r="17" fill="#f4f2fb"/><circle cx="81" cy="62" r="17" fill="#f4f2fb"/>
-<circle cx="48" cy="63" r="9.5" fill="url(#logo_clair_iris)"/><circle cx="80" cy="63" r="9.5" fill="url(#logo_clair_iris)"/>
-<circle cx="48" cy="63" r="4.6" fill="#14171e"/><circle cx="80" cy="63" r="4.6" fill="#14171e"/>
-<circle cx="51" cy="59.5" r="2.4" fill="#ffffff"/><circle cx="83" cy="59.5" r="2.4" fill="#ffffff"/>
-<path d="M58 74 L64 86 L70 74 Q64 71 58 74 Z" fill="#e8b75a"/>
-<text x="150" y="76" font-family="'Segoe UI','Inter','Helvetica Neue',Arial,sans-serif" font-size="60" font-weight="800" letter-spacing="1" fill="url(#logo_clair_mot)">Mêtis</text>
-<text x="152" y="102" font-family="'Segoe UI','Inter','Helvetica Neue',Arial,sans-serif" font-size="15.5" font-weight="500" letter-spacing="1.6" fill="#55534e">TON CONSEIL D'AGENTS IA</text>
-<g transform="translate(153 114)"><rect x="0" y="0" width="16" height="3.5" rx="1.75" fill="#3f62c2"/><rect x="22" y="0" width="16" height="3.5" rx="1.75" fill="#23799c"/><rect x="44" y="0" width="16" height="3.5" rx="1.75" fill="#b04a78"/><rect x="66" y="0" width="16" height="3.5" rx="1.75" fill="#2f7e5d"/><rect x="88" y="0" width="16" height="3.5" rx="1.75" fill="#7155bd"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 128" role="img" aria-label="Marcus, ton conseil d'agents IA">
+<defs><pattern id="ltartan" width="12" height="12" patternUnits="userSpaceOnUse">
+<rect width="12" height="12" fill="#1f5a45"/>
+<rect x="0" y="4" width="12" height="4" fill="#24344f" opacity=".9"/>
+<rect x="4" y="0" width="4" height="12" fill="#24344f" opacity=".75"/>
+<rect x="0" y="5.5" width="12" height="1" fill="#d94a3d"/>
+<rect x="5.5" y="0" width="1" height="12" fill="#d94a3d"/>
+<rect x="0" y="10.5" width="12" height=".6" fill="#f2e6b8"/>
+<rect x="10.5" y="0" width=".6" height="12" fill="#f2e6b8"/>
+</pattern></defs>
+<rect width="128" height="128" rx="30" fill="#e8eefc"/>
+<rect x="1" y="1" width="126" height="126" rx="29" fill="none" stroke="#2f6bff" stroke-width="2"/>
+<g transform="translate(8 6) scale(.95)"><g transform="rotate(-16 60 60)">
+  <rect x="82" y="8" width="8" height="104" rx="4" fill="#5aa84a"/>
+  <rect x="82" y="36" width="8" height="3" fill="#3f7f33"/><rect x="82" y="68" width="8" height="3" fill="#3f7f33"/>
+  <path d="M90 32 Q104 20 112 24 Q102 34 90 36Z" fill="#7cc35f"/>
+  <path d="M90 64 Q106 58 113 64 Q101 70 90 68Z" fill="#7cc35f"/>
+</g>
+<ellipse cx="38" cy="112" rx="11" ry="6.5" fill="#1f1f24"/><ellipse cx="72" cy="112" rx="11" ry="6.5" fill="#1f1f24"/>
+<ellipse cx="38" cy="112" rx="5" ry="3" fill="#8a5a3c"/><ellipse cx="72" cy="112" rx="5" ry="3" fill="#8a5a3c"/>
+<path d="M27 80 Q27 66 42 64 L68 64 Q83 66 83 80 L84 88 L26 88Z" fill="#1f1f24"/>
+<ellipse cx="55" cy="84" rx="13" ry="7" fill="#f6f6f2"/>
+<path d="M25 86 L85 86 L90 106 Q55 112 20 106Z" fill="url(#ltartan)"/>
+<path d="M25 86 L85 86 L86 90 L24 90Z" fill="#14141a" opacity=".55"/>
+<path d="M33 90 L30 106 M45 90 L44 108 M57 90 L57 109 M69 90 L70 108 M80 90 L83 106" stroke="#000" stroke-opacity=".18" stroke-width="1.2"/>
+<rect x="49" y="89" width="13" height="12" rx="4" fill="#efe9dc" stroke="#6b5a48" stroke-width="1.2"/>
+<path d="M49 93 Q55.5 97 62 93" stroke="#6b5a48" stroke-width="1.2" fill="none"/>
+<circle cx="31" cy="19" r="11" fill="#1f1f24"/><circle cx="79" cy="19" r="11" fill="#1f1f24"/>
+<ellipse cx="55" cy="40" rx="31" ry="27" fill="#fbfbf8"/>
+<ellipse cx="42" cy="40" rx="8.5" ry="10.5" transform="rotate(25 42 40)" fill="#1f1f24"/>
+<ellipse cx="68" cy="40" rx="8.5" ry="10.5" transform="rotate(-25 68 40)" fill="#1f1f24"/>
+<circle cx="43" cy="39" r="3.8" fill="#fff"/><circle cx="67" cy="39" r="3.8" fill="#fff"/>
+<circle cx="44" cy="39.5" r="2.1" fill="#1f1f24"/><circle cx="66" cy="39.5" r="2.1" fill="#1f1f24"/>
+<circle cx="45" cy="38.2" r=".8" fill="#fff"/><circle cx="67" cy="38.2" r=".8" fill="#fff"/>
+<ellipse cx="55" cy="51" rx="5" ry="3.3" fill="#1f1f24"/>
+<path d="M50 56 Q55 61 60 56" stroke="#1f1f24" stroke-width="2" fill="none" stroke-linecap="round"/>
+<circle cx="35" cy="52" r="4" fill="#f4a6b8" opacity=".55"/><circle cx="75" cy="52" r="4" fill="#f4a6b8" opacity=".55"/>
+<ellipse cx="22" cy="80" rx="8" ry="12" transform="rotate(18 22 80)" fill="#1f1f24"/>
+<ellipse cx="84" cy="70" rx="9" ry="8" fill="#1f1f24"/></g>
+<text x="148" y="76" font-family="'Inter Tight', Inter, 'Segoe UI', system-ui, sans-serif" font-size="58" font-weight="800" fill="#1d1d1b" letter-spacing="-1">Marcus</text>
+<text x="150" y="104" font-family="Inter, 'Segoe UI', system-ui, sans-serif" font-size="15" font-weight="600" fill="#6f6f6a" letter-spacing="2.4">TON CONSEIL D'AGENTS IA</text>
+<g transform="translate(150 114)"><rect width="22" height="4" rx="2" fill="#d94a3d"/><rect x="28" width="22" height="4" rx="2" fill="#1f5a45"/><rect x="56" width="22" height="4" rx="2" fill="#2f6bff"/><rect x="84" width="22" height="4" rx="2" fill="#f2e6b8"/></g>
 </svg>

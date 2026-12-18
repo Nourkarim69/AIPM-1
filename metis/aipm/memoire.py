@@ -1,6 +1,6 @@
-"""Mémoire de Mêtis : le projet de l'utilisateur, le tableau de bord et le journal des agents.
+"""Mémoire de Marcus : le projet de l'utilisateur, le tableau de bord et le journal des agents.
 
-Comme Hermes Agent, Mêtis se souvient des projets d'une fois sur l'autre : chaque projet a son
+Comme Hermes Agent, Marcus se souvient des projets d'une fois sur l'autre : chaque projet a son
 fichier dans data/projets/comptes/<compte>/<id>.json (lisible, sur le PC, rien en ligne) avec son propre plan et
 son journal ; data/projets/actif.txt dit sur quel projet on travaille (liste « Mes projets »).
 Les agents lisent resume_projet() avant chaque réponse : ils répondent pour CE projet.
@@ -269,7 +269,7 @@ def resume_projet(memoire: dict | None = None) -> str:
     return resume
 
 
-# ------------------------------------------------------------------ ce que Mêtis retient
+# ------------------------------------------------------------------ ce que Marcus retient
 # Comme la mémoire de Hermes Agent : les décisions et contraintes que l'utilisateur donne dans
 # ses questions (« on a choisi la SASU », « notre budget est de 500 € ») sont retenues pour ce
 # projet et relues avant chaque réponse. Repérées par le code (règles simples, rien d'inventé),
@@ -338,7 +338,7 @@ def noter(memoire: dict, qui: str, quoi: str) -> None:
 
 def remplir_case(memoire: dict, reponse: dict, question: str, cle: str) -> None:
     """Range la réponse d'un agent dans la case `cle` du tableau de bord (la plus récente gagne)."""
-    if reponse.get("hors_ligne") or reponse["agent"] == "Équipe Mêtis":
+    if reponse.get("hors_ligne") or reponse["agent"] == "Équipe Marcus":
         return
     memoire["tableau"][cle] = {
         "agent": reponse["agent"],

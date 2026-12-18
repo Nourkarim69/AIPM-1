@@ -151,7 +151,7 @@ _AIDE = (
 SALUTATION = re.compile(rf"^(?:(?:{_POLITESSE}|{_AIDE}|aipm)[\s,;:.!?-]*)+$")
 
 ACCUEIL = (
-    "Salut ! Je suis l'agent d'accueil de Mêtis. Notre équipe t'aide à lancer ton projet :\n\n"
+    "Salut ! Je suis l'agent d'accueil de Marcus. Notre équipe t'aide à lancer ton projet :\n\n"
     "- **Chef de projet** : par où commencer, planning, risques ;\n"
     "- **Ingénieur technique** : est-ce faisable, quelles technologies, le prototype ;\n"
     "- **Marketing** : trouver tes clients, les concurrents, ton pitch ;\n"

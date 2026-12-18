@@ -1,8 +1,8 @@
-# Fusion AIPM – Mêtis, l'assistant de gestion de projet de l'ECE
+# Fusion AIPM – Marcus, l'assistant de gestion de projet de l'ECE
 
 Groupe M1 PBP – ECE – Sponsor : Mark Gray
 
-**Fusion AIPM** assemble en une seule application les travaux de plusieurs équipes du projet AIPM. **Mêtis** (une équipe de 5 agents IA) étudie la faisabilité du projet ; ensuite, l'étudiant pilote son projet avec un Gantt relié à Jira, les étapes à suivre, des questions-réponses sourcées, un registre des risques et un tableau de bord.
+**Fusion AIPM** assemble en une seule application les travaux de plusieurs équipes du projet AIPM. **Marcus** (une équipe de 5 agents IA) étudie la faisabilité du projet ; ensuite, l'étudiant pilote son projet avec un Gantt relié à Jira, les étapes à suivre, des questions-réponses sourcées, un registre des risques et un tableau de bord.
 
 Tout tourne **sur le PC**, gratuitement : Python, Streamlit et le modèle Hermes 3 (3B) via Ollama. Le code fait tout ce qui doit être exact (dates, scores, calculs, choix de l'agent) ; le modèle ne fait que rédiger.
 
@@ -12,7 +12,7 @@ Tout tourne **sur le PC**, gratuitement : Python, Streamlit et le modèle Hermes
                  Projet
                    │
             ┌──────┴──────┐
-            │    Mêtis    │  faisabilité : 5 agents, 16 sous-tâches
+            │    Marcus    │  faisabilité : 5 agents, 16 sous-tâches
             └──────┬──────┘
        [ Lancer ]  │  [ Réinitialiser projet ]
                    │
@@ -26,11 +26,11 @@ Tout tourne **sur le PC**, gratuitement : Python, Streamlit et le modèle Hermes
 
 | Case du schéma | Dans l'appli | Repris de |
 |---|---|---|
-| Faisabilité, Lancer, Réinitialiser projet | Page **2. Étude de faisabilité** : « Lancer l'étude », verdict du Chef de projet ; s'il n'est pas faisable, « Réinitialiser » renvoie à la fiche projet ; s'il l'est, **3. Gestion de projet** s'ouvre | Mêtis |
-| Diagramme de Gantt + JIRA | **3. Gestion de projet**, rubriques **Gantt** et **Outils** : Gantt modifiable, retards, fichier CSV pour Jira ; connecteur Jira Cloud : création des tickets, lien tâche ↔ ticket, synchronisation des statuts dans les deux sens | Gantt de [PMA_Project](https://github.com/ayoubbelmaati/PMA_Project) ; connecteur Jira d'[aipm-rag](https://github.com/eniolaomotee/aipm-rag) ; étapes du rétroplanning de Mêtis |
-| Étapes pour mener le projet | **3. Gestion de projet**, rubriques **Plan** (synthèse, 5 actions, 16 sous-tâches), **Charte** (assemblée par le code) et **WBS** (phases et lots tirés de la base de connaissances) | Mêtis |
-| Outils de l'équipe | **3. Gestion de projet**, rubrique **Outils** : Jira, Slack (webhook `AIPM_SLACK_WEBHOOK`, point d'avancement), Google Agenda (fichier .ics et liens par jalon, sans compte Google) | Mêtis |
-| Q&R | **Assistant** flottant (bouton « Une question ? » en bas à droite, sur toutes les pages) : le bon agent répond avec ses sources | Mêtis (RAG BM25, sources officielles) |
+| Faisabilité, Lancer, Réinitialiser projet | Page **2. Étude de faisabilité** : « Lancer l'étude », verdict du Chef de projet ; s'il n'est pas faisable, « Réinitialiser » renvoie à la fiche projet ; s'il l'est, **3. Gestion de projet** s'ouvre | Marcus |
+| Diagramme de Gantt + JIRA | **3. Gestion de projet**, rubriques **Gantt** et **Outils** : Gantt modifiable, retards, fichier CSV pour Jira ; connecteur Jira Cloud : création des tickets, lien tâche ↔ ticket, synchronisation des statuts dans les deux sens | Gantt de [PMA_Project](https://github.com/ayoubbelmaati/PMA_Project) ; connecteur Jira d'[aipm-rag](https://github.com/eniolaomotee/aipm-rag) ; étapes du rétroplanning de Marcus |
+| Étapes pour mener le projet | **3. Gestion de projet**, rubriques **Plan** (synthèse, 5 actions, 16 sous-tâches), **Charte** (assemblée par le code) et **WBS** (phases et lots tirés de la base de connaissances) | Marcus |
+| Outils de l'équipe | **3. Gestion de projet**, rubrique **Outils** : Jira, Slack (webhook `AIPM_SLACK_WEBHOOK`, point d'avancement), Google Agenda (fichier .ics et liens par jalon, sans compte Google) | Marcus |
+| Q&R | **Assistant** flottant (bouton « Une question ? » en bas à droite, sur toutes les pages) : le bon agent répond avec ses sources | Marcus (RAG BM25, sources officielles) |
 | Gestion des risques | **1. Démarrer un projet**, rubrique **Risques** : risques proposés d'après la fiche projet, probabilité × impact de 1 à 3, actions préventives et correctives, statuts | Barème et catégories de [PMA_Project](https://github.com/ayoubbelmaati/PMA_Project) |
 | Visualisation risques / données | **Tableau de bord** (admins seulement) : cartes chiffrées animées, activité sur 14 jours, anneaux de santé du projet, activité heure par heure, fil des dernières actions ; matrice des risques ; rapport Word | Tableau de bord d'[AIPM-ECE/AIPM](https://github.com/AIPM-ECE/AIPM) ; matrice et export Word de [PMA_Project](https://github.com/ayoubbelmaati/PMA_Project) | Graphiques de [PMA_Project](https://github.com/ayoubbelmaati/PMA_Project) |
 
@@ -50,7 +50,7 @@ Tout tourne **sur le PC**, gratuitement : Python, Streamlit et le modèle Hermes
   Un clic pour parler, un 2e clic pour envoyer ; la question part automatiquement. La langue
   reconnue suit le bouton FR/EN. Fonctionne dans **Edge ou Chrome** (Web Speech API du
   navigateur) et demande l'autorisation du micro. La reconnaissance passe par le service vocal du
-  navigateur : il faut Internet, contrairement au reste de Mêtis.
+  navigateur : il faut Internet, contrairement au reste de Marcus.
 
 ## Une technologie reprise de chaque projet
 
@@ -65,7 +65,7 @@ Tout tourne **sur le PC**, gratuitement : Python, Streamlit et le modèle Hermes
 
 ### Fiabilité des réponses
 
-- **Confiance** : sous chaque réponse, un badge (vert, orange, rouge) donne la part de la question couverte par les documents trouvés (mots pondérés par leur rareté). Sous **35 %** (`AIPM_SEUIL_CONFIANCE` dans `.env`), Mêtis ne fait pas appel au modèle : il dit qu'il n'a pas de réponse fiable et renvoie vers le tuteur. Les missions du bureau ne sont pas concernées.
+- **Confiance** : sous chaque réponse, un badge (vert, orange, rouge) donne la part de la question couverte par les documents trouvés (mots pondérés par leur rareté). Sous **35 %** (`AIPM_SEUIL_CONFIANCE` dans `.env`), Marcus ne fait pas appel au modèle : il dit qu'il n'a pas de réponse fiable et renvoie vers le tuteur. Les missions du bureau ne sont pas concernées.
 - **Glossaire ECE** : « c'est quoi un RACI ? » est reconnu, même sans autre mot-clé ; la définition et le modèle de l'école à utiliser (ex. `RAM_Template`) sont donnés au modèle et affichés dans « Glossaire ECE ». Pour ajouter un terme : une ligne dans `data/glossaire_ece.csv`.
 - **Documents du projet** (page *Démarrer un projet*, rubrique Documents) : déposer un cahier des charges, un compte rendu ou une présentation (8 documents, 10 Mo chacun). Les agents les lisent en premier et les citent « importé par ton équipe ». Tout reste sur le PC.
 
@@ -75,7 +75,7 @@ Lancer les tests : `.venv\Scripts\python -m pytest -q tests`
 
 | Dépôt | Ce qu'il apporte | Technologies |
 |---|---|---|
-| Mêtis (Nourkarim69/aipm, groupe G2.5) | La base : agents, bureau, plan, questions, comptes, thèmes | Python, Streamlit, Ollama (Hermes 3), BM25 |
+| Marcus (Nourkarim69/aipm, groupe G2.5) | La base : agents, bureau, plan, questions, comptes, thèmes | Python, Streamlit, Ollama (Hermes 3), BM25 |
 | [ayoubbelmaati/PMA_Project](https://github.com/ayoubbelmaati/PMA_Project) | Gantt, registre des risques, graphiques, export Word (python-docx) | Streamlit, ChromaDB, Gemini, Supabase |
 | [eniolaomotee/aipm-rag](https://github.com/eniolaomotee/aipm-rag) | Connecteur Jira (httpx) | FastAPI, React, PostgreSQL + pgvector |
 | [AIPM-ECE/AIPM](https://github.com/AIPM-ECE/AIPM) | Tableau de bord ; pistes pour la suite : seuil de confiance, glossaire ECE, rôle tuteur, 60 questions de test | Next.js, FastAPI, PostgreSQL + pgvector |
@@ -100,9 +100,9 @@ Le jeton se crée sur id.atlassian.com (Sécurité > Jetons d'API). Ne jamais le
 
 ---
 
-## Ouvrir Mêtis sur son PC (pour l'équipe)
+## Ouvrir Marcus sur son PC (pour l'équipe)
 
-Mêtis tourne en local : chacun l'installe sur son propre PC (Windows). Compter 15 minutes la première fois.
+Marcus tourne en local : chacun l'installe sur son propre PC (Windows). Compter 15 minutes la première fois.
 
 > Le dépôt est privé : il faut avoir accepté l'invitation de collaborateur reçue par e-mail.
 
@@ -150,20 +150,20 @@ Puis double-cliquer sur `lancer_agents.bat`.
 - Les comptes et les projets restent sur le PC de chacun : ils ne sont ni partagés ni envoyés sur GitHub.
 - Une **visite guidée** s'ouvre à la première connexion : une bulle explique chaque rubrique de l'écran (Suivant, Précédent, Passer). On la relance avec le bouton **Voir le tuto** de l'accueil.
 
-### 4. Tuto : prendre Mêtis en main
+### 4. Tuto : prendre Marcus en main
 
 Le menu de gauche suit le projet étape par étape : une étape s'ouvre quand la précédente est faite (🔒 sinon).
 
-1. **Démarrer un projet** : raconter son idée dans le chat (« une appli pour… avec 4 amis, sur 3 mois, 500 € »). Mêtis remplit la fiche et demande ce qui manque. Vérifier, puis **Enregistrer et passer à l'étude**. Les rubriques **Documents** et **Risques** complètent la fiche.
-2. **Étude de faisabilité** : **Lancer l'étude**. Le Chef de projet confie le travail à 4 sous-chefs et 16 sous-tâches (environ 3 minutes), puis rend un verdict. *Non faisable* : **Réinitialiser** efface l'étude et renvoie à la fiche projet. *Faisable* : Mêtis prépare le Gantt et les risques de départ et ouvre l'étape 3.
+1. **Démarrer un projet** : raconter son idée dans le chat (« une appli pour… avec 4 amis, sur 3 mois, 500 € »). Marcus remplit la fiche et demande ce qui manque. Vérifier, puis **Enregistrer et passer à l'étude**. Les rubriques **Documents** et **Risques** complètent la fiche.
+2. **Étude de faisabilité** : **Lancer l'étude**. Le Chef de projet confie le travail à 4 sous-chefs et 16 sous-tâches (environ 3 minutes), puis rend un verdict. *Non faisable* : **Réinitialiser** efface l'étude et renvoie à la fiche projet. *Faisable* : Marcus prépare le Gantt et les risques de départ et ouvre l'étape 3.
 3. **Gestion de projet** : rubriques **Plan** (synthèse, 5 actions, un onglet par service, **Refaire**, **Plan en PDF**), **Charte**, **Gantt** (modifier dates, responsables, statuts), **WBS** et **Outils** (Jira, Slack, Google Agenda).
 4. **Une question ?** (en bas à droite) : l'assistant s'ouvre sur toutes les pages ; le bon agent répond pour ce projet, avec ses sources. Les décisions dites (« on a choisi la SASU ») sont retenues.
 5. **Tableau de bord** (admins) : matrice des risques, risques par catégorie, avancement de l'équipe et du Gantt.
 
 Astuces :
-- **Chouettes de l'accueil** : un clic sur une chouette pose directement une question à cet agent.
+- **Marcus le panda** : la mascotte (logo, pied de page) ; les agents sont de petits pandas à leur couleur.
 - **Mode clair / sombre** : le bouton soleil / lune, en haut à droite ; le choix est gardé. Couleurs et polices : charte « Lumière » du frontend AIPM-ECE.
-- **Barre de gauche** : compte (mot de passe, déconnexion), projets, équipe. Un clic sur un agent permet de couper une sous-tâche ou tout l'agent ; les petits hiboux en couleur sont les sous-tâches faites.
+- **Barre de gauche** : compte (mot de passe, déconnexion), projets, équipe. Un clic sur un agent permet de couper une sous-tâche ou tout l'agent ; les petits pandas en couleur sont les sous-tâches faites.
 - **Mode démo (jury)**, à l'accueil : charge le projet exemple GreenBox, plan déjà rempli.
 - **Admin** : page Administration (comptes, rôles, ordre de l'interface par glisser-déposer).
 
@@ -183,7 +183,7 @@ Le détail de chaque page est dans le [guide utilisateur](docs/guide_utilisateur
 
 ## Version agents (hackathon du 18 décembre)
 
-Mêtis devient une **équipe de 5 agents** pour aider un jeune ingénieur à créer son projet. Le modèle **Hermes 3 (3B)** tourne en local avec **Ollama** : c'est gratuit, sans clé API.
+Marcus devient une **équipe de 5 agents** pour aider un jeune ingénieur à créer son projet. Le modèle **Hermes 3 (3B)** tourne en local avec **Ollama** : c'est gratuit, sans clé API.
 
 | Agent | Fichier | Dossier de documents | Responsable |
 |---|---|---|---|
@@ -206,7 +206,7 @@ streamlit run app_agents.py
 **Ensuite, à chaque fois : double-cliquer sur `lancer_agents.bat`.** Il démarre Ollama s'il ne tourne pas, construit l'index la première fois, puis ouvre l'appli dans le navigateur (http://localhost:8501). Fermer sa fenêtre arrête l'appli.
 
 **Comme un vrai agent (inspiré de Hermes Agent) :**
-- 🧠 **Mémoire** : l'étudiant décrit son projet une fois (page « Mon projet ») ; Mêtis s'en souvient même après fermeture (`data/projets/<projet>.json`, `aipm/memoire.py`) et chaque agent adapte sa réponse à ce projet. Les questions de suivi (« et pour le budget ? ») tiennent compte de la question précédente.
+- 🧠 **Mémoire** : l'étudiant décrit son projet une fois (page « Mon projet ») ; Marcus s'en souvient même après fermeture (`data/projets/<projet>.json`, `aipm/memoire.py`) et chaque agent adapte sa réponse à ce projet. Les questions de suivi (« et pour le budget ? ») tiennent compte de la question précédente.
 - 🗂️ **Mes projets** : plusieurs projets en mémoire, chacun avec son plan et son journal ; on passe de l'un à l'autre avec la liste en haut à droite (`lister`, `ouvrir`, `nouveau` dans `memoire.py`).
 - 🏢 **Le bureau (délégation en 3 niveaux)** : le Chef de projet (direction) confie chaque service à un sous-chef (Ingénieur technique, Marketing, Comptable, Juriste) ; chaque sous-chef répartit les sous-tâches entre ses 3 sous-agents, puis remet au Chef un bilan de son service (Décision / D'abord / Attention) ; le Chef écrit le verdict et les 5 prochaines actions à partir de ces bilans. 16 sous-tâches, une par sous-agent, environ 3 minutes ; le bureau qui travaille clignote en direct (`SERVICES`, `CASES` dans `aipm/tableau.py`, `bilan_service()` et `synthese()` dans `chef_projet.py`, page « Le bureau »).
 - 🎚️ **Agents actifs** : dans « Le bureau », un interrupteur par spécialiste (Ingénieur, Marketing, Comptable, Juriste) ; un agent désactivé ne travaille plus et ne répond plus pour ce projet (le Chef de projet répond à sa place), et son service disparaît du plan, de la synthèse et de l'export. Le Chef de projet reste toujours actif (`inactifs`, `activer` dans `memoire.py`).
@@ -216,7 +216,7 @@ streamlit run app_agents.py
 - 🛟 **Démo sans risque** : bouton « Charger le projet exemple » (GreenBox, tableau déjà rempli : `data/exemples/greenbox.json`) ; si Ollama plante, l'agent redonne la dernière réponse obtenue pour la même question (`aipm/cache.py`).
 - 👥 **Accueil** : le parcours en 3 étapes et les 5 agents, leurs sous-agents et leur travail sur le projet. Thème sombre (`.streamlit/config.toml`).
 - 🛎️ **Agent d'accueil** (`aipm/agents/accueil.py`) : il lit le message avant les spécialistes. Il déchiffre le langage SMS (« c koi », « pr », « thunes »), reconnaît les intentions courantes (« gagner de l'argent » → Comptable · Rentabilité, « se faire voler l'idée » → Juriste · Propriété intellectuelle, « la paperasse » → Statut juridique…), puis confie la question au bon agent et affiche « Compris : … ». Écrit en code et non confié à Hermes 3B : testé le 14/12, le modèle choisissait mal parmi 16 sujets et réécrivait mal les questions. Pour l'enrichir, on ajoute une ligne dans `SMS` ou `INTENTIONS`.
-- 🧠 **Mémoire de l'utilisateur** (comme Hermes Agent) : les décisions dites dans une question (« on a choisi la SASU », « notre budget est de 500 € ») sont repérées par le code (`extraire_faits` dans `memoire.py`), retenues pour le projet et relues par tous les agents avant chaque réponse. On les voit, on les ajoute et on les efface dans la barre latérale (« Ce que Mêtis retient »).
+- 🧠 **Mémoire de l'utilisateur** (comme Hermes Agent) : les décisions dites dans une question (« on a choisi la SASU », « notre budget est de 500 € ») sont repérées par le code (`extraire_faits` dans `memoire.py`), retenues pour le projet et relues par tous les agents avant chaque réponse. On les voit, on les ajoute et on les efface dans la barre latérale (« Ce que Marcus retient »).
 - 🧮 **Outils de calcul exacts** (`aipm/outils.py`) : seuil de rentabilité (formule Bpifrance Création), cotisations micro-entrepreneur (taux 2026 de service-public) et rétroplanning daté (étapes de la fiche planning). Quand la question donne ses chiffres, c'est le code qui répond, pas le modèle : Hermes 3B se trompe dans les calculs et contredit même un résultat exact qu'on lui donne (testé le 14/12). Réponse exacte, avec la prochaine étape et le lien officiel, en 0 s.
 - 🔁 **Modèle au choix** : un autre modèle Ollama (`AIPM_HERMES_MODEL`, ou la liste « Modèle » de la barre latérale si plusieurs sont installés), ou toute API compatible OpenAI (`AIPM_LLM_API=openai`, `AIPM_LLM_URL`, `AIPM_LLM_KEY` : LM Studio, OpenRouter…). Voir `.env.example`. Par défaut : Hermes 3 3B en local, gratuit.
 - 💬 **Bot Telegram** (`python -m aipm.telegram_bot`) : les mêmes agents et la même mémoire depuis son téléphone (le bot tourne sur le PC). Créer le bot avec @BotFather, mettre `AIPM_TELEGRAM_TOKEN` dans `.env`, lancer, écrire `/start` au bot, puis mettre l'identifiant qu'il donne dans `AIPM_TELEGRAM_AUTORISES` : seules ces personnes peuvent l'utiliser. Commandes : `/projet`, `/agents`, `/memoire`, `/plan`, `/lancer` (toute l'équipe prépare le plan depuis le téléphone).
@@ -226,7 +226,7 @@ streamlit run app_agents.py
 - 📄 **Plan en PDF** (`export_pdf` dans `tableau.py`, via Microsoft Edge sans fenêtre) et **mode démo** pour le jury (accueil : 7 questions qui montrent chacune une capacité).
 - 🔎 **Veille des sources** (`python -m aipm.veille`) : relit les 48 pages officielles citées et signale celles qui ont changé depuis la dernière lecture (fiche à relire). `--rapide` : seulement les pages dont un calcul recopie des chiffres.
 - 📝 **Notes humaines et tests utilisateurs** : `python -m eval.notes preparer|bilan|retours`, `docs/grille_notation.md`, `docs/protocole_test_utilisateurs.md`.
-- 🔗 **Sources officielles citées** : les fiches des agents sont rédigées à partir de pages officielles lues le 13/12/2026 (entreprendre.service-public.gouv.fr, service-public.gouv.fr, INPI, CNIL, Bpifrance Création, INSEE, Initiative France, Réseau Entreprendre, Pépite France, Scrum Guide, Kanban Guide, Manifeste agile, Arduino, Espressif, Raspberry Pi, MQTT, Flutter, React Native, Firebase, Streamlit, ANSSI ; Wikipédia pour les notions générales de gestion de projet, signalé comme à recouper), avec le lien exact dans chaque partie. À l'indexation, le lien est gardé à part (`liens` de chaque extrait, `extraire_liens` dans `ingest.py`) ; à la fin de chaque réponse, le code ajoute « Sources : » avec le vrai lien des sources citées [S1]… (`ligne_sources` dans `base.py`) : le modèle ne recopie jamais une adresse, elle est donc toujours exacte. Les fiches encore sans page officielle sont marquées « fiche Mêtis ».
+- 🔗 **Sources officielles citées** : les fiches des agents sont rédigées à partir de pages officielles lues le 13/12/2026 (entreprendre.service-public.gouv.fr, service-public.gouv.fr, INPI, CNIL, Bpifrance Création, INSEE, Initiative France, Réseau Entreprendre, Pépite France, Scrum Guide, Kanban Guide, Manifeste agile, Arduino, Espressif, Raspberry Pi, MQTT, Flutter, React Native, Firebase, Streamlit, ANSSI ; Wikipédia pour les notions générales de gestion de projet, signalé comme à recouper), avec le lien exact dans chaque partie. À l'indexation, le lien est gardé à part (`liens` de chaque extrait, `extraire_liens` dans `ingest.py`) ; à la fin de chaque réponse, le code ajoute « Sources : » avec le vrai lien des sources citées [S1]… (`ligne_sources` dans `base.py`) : le modèle ne recopie jamais une adresse, elle est donc toujours exacte. Les fiches encore sans page officielle sont marquées « fiche Marcus ».
 - 🛡️ **Garde-fous** : tout montant (€, %) qui ne figure pas avec la même unité dans les sources est remplacé par « à estimer (devis) », et tout lien internet absent des sources est retiré.
 - ⚡ **Rapide** : réponse affichée au fil de l'écriture ; environ 8 s par mission, 1 min 45 pour les 10 missions et la synthèse (RTX 2050).
 
@@ -251,7 +251,7 @@ Questions de test de la version agents : `eval/questions_agents.json` (les noms 
 
 ## Installation détaillée (Windows, PowerShell)
 
-Version courte pour l'équipe : voir [Ouvrir Mêtis sur son PC](#ouvrir-mêtis-sur-son-pc-pour-léquipe). Prérequis : Python 3.11 ou plus récent, et [Ollama](https://ollama.com) avec le modèle Hermes 3 (`ollama pull hermes3:3b`).
+Version courte pour l'équipe : voir [Ouvrir Marcus sur son PC](#ouvrir-mêtis-sur-son-pc-pour-léquipe). Prérequis : Python 3.11 ou plus récent, et [Ollama](https://ollama.com) avec le modèle Hermes 3 (`ollama pull hermes3:3b`).
 
 ```powershell
 cd aipm-prototype
@@ -294,7 +294,7 @@ Puis double-cliquer sur **`lancer_agents.bat`** (ou `streamlit run app_agents.py
 | Données | Registre CSV des sources | Seules les sources approuvées sont indexées (traçabilité) | Indexer tout le dossier : risque de documents non autorisés |
 | Avis | Fichier JSONL | Simple à analyser, aucune base de données à installer | Base SQL : inutile pour un prototype |
 
-L'orchestration se fait directement en Python dans Streamlit. Une API FastAPI séparée, prévue dans le Technical Outline, pourra être ajoutée après le hackathon si plusieurs interfaces doivent utiliser Mêtis.
+L'orchestration se fait directement en Python dans Streamlit. Une API FastAPI séparée, prévue dans le Technical Outline, pourra être ajoutée après le hackathon si plusieurs interfaces doivent utiliser Marcus.
 
 ## Ajouter un document
 

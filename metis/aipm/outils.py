@@ -2,7 +2,7 @@
 
 Hermes 3B se trompe dans les calculs et, testé le 14/12/2026, contredit même un résultat exact
 qu'on lui donne (« 30 000 ÷ 10 000 = 3 », « pas de cotisations à payer »). Comme Hermes Agent qui
-appelle des outils, Mêtis repère une demande de calcul avec ses chiffres et répond par le code :
+appelle des outils, Marcus repère une demande de calcul avec ses chiffres et répond par le code :
 le calcul, ce qu'il faut en retenir et la prochaine étape, tirés des fiches officielles, avec le
 lien de la source. Exact et instantané.
 
@@ -293,7 +293,7 @@ def retroplanning(
         "Les dates officielles (soutenance, rendu) se demandent au tuteur."
     )
     return Calcul(
-        "Rétroplanning daté", texte, "étapes et proportions de la fiche planning de Mêtis", conseil
+        "Rétroplanning daté", texte, "étapes et proportions de la fiche planning de Marcus", conseil
     )
 
 

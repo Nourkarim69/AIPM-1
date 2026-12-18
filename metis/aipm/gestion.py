@@ -5,7 +5,7 @@ Repris et adapté de :
 - PMA_Project (ayoubbelmaati) : notation des risques probabilité × impact de 1 à 3, catégories,
   statuts, niveaux de criticité, diagramme de Gantt numéroté ;
 - aipm-rag (eniolaomotee) : le connecteur Jira est dans aipm/jira.py ;
-- Mêtis : étapes et proportions du rétroplanning (aipm/outils.py).
+- Marcus : étapes et proportions du rétroplanning (aipm/outils.py).
 """
 
 from __future__ import annotations
@@ -44,7 +44,7 @@ def duree_jours(duree: str) -> int:
 
 
 def gantt_initial(projet: dict, debut: date | None = None) -> list[dict]:
-    """Un Gantt de départ : les 6 étapes de Mêtis réparties sur la durée du projet, à partir d'aujourd'hui."""
+    """Un Gantt de départ : les 6 étapes de Marcus réparties sur la durée du projet, à partir d'aujourd'hui."""
     debut = debut or date.today()
     total = duree_jours(projet.get("duree", ""))
     poids = sum(e[1] for e in ETAPES)
@@ -128,7 +128,7 @@ def _risque(titre, categorie, p, i, description, preventif, correctif) -> dict:
         "correctif": correctif,
         "responsable": "À définir",
         "statut": "Ouvert",
-        "source": "Mêtis",
+        "source": "Marcus",
     }
 
 
@@ -406,7 +406,7 @@ def donnees_tableau(
 
 
 # ------------------------------------------------------------------ WBS (découpage du travail)
-# Les lots de chaque phase viennent de la base de connaissances de Mêtis (fiche planning projet,
+# Les lots de chaque phase viennent de la base de connaissances de Marcus (fiche planning projet,
 # fiche méthodes de travail, fiche MVP) ; `etude` relie un lot à la sous-tâche de l'étude de
 # faisabilité qui l'a déjà préparé (son texte sert de point de départ).
 LOTS = {

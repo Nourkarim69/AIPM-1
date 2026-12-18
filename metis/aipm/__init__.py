@@ -1,1 +1,1 @@
-"""Mêtis - AI-driven Project Management Assistant (prototype RAG, groupe G2.5)."""
+"""Marcus - AI-driven Project Management Assistant (prototype RAG, groupe G2.5)."""

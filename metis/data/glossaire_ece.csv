@@ -13,7 +13,7 @@ Partie prenante,stakeholder|parties prenantes|stakeholders,"Personne ou groupe c
 Sponsor,commanditaire,"Personne qui soutient le projet, en défend l'intérêt et valide les grandes décisions.",
 Plan de communication,communication plan,"Qui reçoit quelle information, quand, par quel moyen et de qui. Il évite que des parties prenantes soient oubliées.",Communication_Plan_Template
 Registre des risques,risk register|gestion des risques|risk management plan,"Liste des risques du projet avec leur probabilité, leur impact, leur criticité, leur responsable et les actions prévues.",Risk_Management_Plan_Template
-Criticité,risk score|score de risque,"Probabilité × impact d'un risque. Dans Mêtis, notés de 1 à 3 : 6 et plus = critique, 3 à 5 = modéré.",Planning_Risk_Evaluation_Checklist
+Criticité,risk score|score de risque,"Probabilité × impact d'un risque. Dans Marcus, notés de 1 à 3 : 6 et plus = critique, 3 à 5 = modéré.",Planning_Risk_Evaluation_Checklist
 Registre des problèmes,issue log|journal des problèmes|issue,"Liste des problèmes déjà survenus (contrairement aux risques, qui peuvent arriver), avec responsable et date de résolution.",Issue_Log_Template
 Demande de changement,change request|change log|gestion du changement,"Demande formelle de modifier le périmètre, le planning ou le budget. Elle est évaluée puis acceptée ou refusée, et tracée.",Change Request Form
 Rapport d'avancement,status report|rapport de statut|point d'avancement,"Point régulier sur ce qui est fait, ce qui reste, les retards, les risques et les décisions attendues.",Monthly_Status_Report_Template

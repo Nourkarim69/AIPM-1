@@ -1,11 +1,11 @@
 # Protocole de test avec de vrais utilisateurs
 
-But : vérifier, avant la soutenance du 18/12/2026, que Mêtis aide vraiment un étudiant ingénieur qui lance un projet.
+But : vérifier, avant la soutenance du 18/12/2026, que Marcus aide vraiment un étudiant ingénieur qui lance un projet.
 Durée : 20 minutes par personne. Objectif : **5 étudiants** extérieurs au groupe (d'autres groupes PBP, d'autres promos).
 
 ## Avant
 
-- Lancer Mêtis (`lancer_agents.bat`), cliquer **Nouveau** pour un projet vide : le testeur décrit **son propre** projet.
+- Lancer Marcus (`lancer_agents.bat`), cliquer **Nouveau** pour un projet vide : le testeur décrit **son propre** projet.
 - Un membre anime, un autre note (ne pas aider le testeur, sauf s'il est bloqué plus de 2 minutes).
 
 ## Pendant (3 tâches)
@@ -23,7 +23,7 @@ Noter : où le testeur hésite, ce qu'il dit à voix haute, les questions mal co
 | Les réponses concernent bien **mon** projet |  |  |  |  |  |
 | Je fais confiance aux réponses (sources, chiffres) |  |  |  |  |  |
 | Je sais quoi faire ensuite |  |  |  |  |  |
-| J'utiliserais Mêtis pour mon prochain projet |  |  |  |  |  |
+| J'utiliserais Marcus pour mon prochain projet |  |  |  |  |  |
 
 Plus une question ouverte : « Qu'est-ce qui manque le plus ? »
 

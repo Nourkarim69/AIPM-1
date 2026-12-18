@@ -1,10 +1,10 @@
-"""Interface de Mêtis : une équipe d'agents IA qui aide un étudiant ingénieur à lancer son projet.
+"""Interface de Marcus : une équipe d'agents IA qui aide un étudiant ingénieur à lancer son projet.
 
 Lancer : streamlit run app_agents.py
 
 Cinq pages, dans l'ordre du parcours :
-- Accueil : ce que fait Mêtis, en 3 étapes, et les 5 agents de l'équipe.
-- 1. Mon projet : Mêtis retient le projet (mémoire) et tous les agents s'en servent.
+- Accueil : ce que fait Marcus, en 3 étapes, et les 5 agents de l'équipe.
+- 1. Mon projet : Marcus retient le projet (mémoire) et tous les agents s'en servent.
 - 2. Le bureau : le Chef de projet confie chaque service à un sous-chef (Ingénieur, Marketing,
   Comptable, Juriste), qui répartit les sous-tâches entre ses sous-agents et remet un bilan ;
   le Chef écrit la synthèse. Tout se voit en direct.
@@ -91,7 +91,7 @@ if st.session_state.get("langue") not in langue.LANGUES:
 langue.choisir(st.session_state.langue)
 _ = langue.traduire
 st.set_page_config(
-    page_title=_("Mêtis – l'équipe d'agents"),
+    page_title=_("Marcus – l'équipe d'agents"),
     page_icon=str(LOGOS / "logo_icone.svg"),
     layout="wide",
 )
@@ -103,7 +103,7 @@ STYLE = {
     "Marketing": ("MK", "#f472b6"),
     "Comptable": ("CO", "#34d399"),
     "Juriste": ("JU", "#c4a5ff"),
-    "Équipe Mêtis": ("Mê", "#94a3b8"),
+    "Équipe Marcus": ("Mê", "#94a3b8"),
 }
 ROLES = {
     "Chef de projet": "Chef d'orchestre : lit ta demande, confie les missions et rassemble le travail "
@@ -148,7 +148,7 @@ _AGENTS_SOMBRE = {
     "Marketing": "#e39ab9",
     "Comptable": "#7cc6a2",
     "Juriste": "#b6a4e6",
-    "Équipe Mêtis": "#9aa3b2",
+    "Équipe Marcus": "#9aa3b2",
 }
 _AGENTS_CLAIR = {
     "Chef de projet": "#3f62c2",
@@ -156,7 +156,7 @@ _AGENTS_CLAIR = {
     "Marketing": "#b04a78",
     "Comptable": "#2f7e5d",
     "Juriste": "#7155bd",
-    "Équipe Mêtis": "#667085",
+    "Équipe Marcus": "#667085",
 }
 
 
@@ -779,7 +779,7 @@ def afficher_reponse(idx: int, r: dict, question: str) -> None:
                             if liens
                             else "Importé par ton équipe"
                             if h.chunk.get("type") == "projet"
-                            else "Fiche Mêtis, sans page officielle"
+                            else "Fiche Marcus, sans page officielle"
                         )
                     )
                     st.caption(h.chunk["texte"][:280] + "…")
@@ -792,7 +792,7 @@ def afficher_reponse(idx: int, r: dict, question: str) -> None:
             bas[1].markdown(
                 " ".join(infos),
                 help="Confiance : part de ta question couverte par les documents "
-                f"trouvés. Sous {round(fiabilite.SEUIL * 100)} %, Mêtis préfère ne pas répondre.",
+                f"trouvés. Sous {round(fiabilite.SEUIL * 100)} %, Marcus préfère ne pas répondre.",
             )
         if r.get("glossaire"):
             with st.expander(f"Glossaire ECE ({len(r['glossaire'])})", icon=":material/menu_book:"):
@@ -855,7 +855,7 @@ def changer_projet() -> None:
     oublier_ecran()
 
 
-# Scénario de démo pour le jury : chaque question montre une capacité de Mêtis. Les réponses d'Hermes
+# Scénario de démo pour le jury : chaque question montre une capacité de Marcus. Les réponses d'Hermes
 # sont gardées sur le disque (aipm/cache.py) : si Ollama plante, la démo continue avec elles.
 DEMO = [
     (
@@ -1158,7 +1158,7 @@ def fermer_bandeau() -> None:
 
 
 def _accueil_bandeau(mem: dict) -> None:
-    """Bandeau d'accueil : ce que fait Mêtis en une phrase, et l'action suivante du parcours."""
+    """Bandeau d'accueil : ce que fait Marcus en une phrase, et l'action suivante du parcours."""
     if st.session_state.get("bandeau_ferme"):
         return
     with st.container(key="bandeau_carte"):
@@ -1177,7 +1177,7 @@ def _accueil_bandeau(mem: dict) -> None:
         )
         st.markdown(
             f'<h3 class="aipm-bandeau-titre">{_("Ton projet, piloté par l’IA")}</h3>'
-            f'<p class="aipm-bandeau-texte">{_("Mêtis étudie la faisabilité de ton idée, planifie le projet et repère les risques, à partir de sources vérifiées. Tout reste sur ton ordinateur.")}</p>',
+            f'<p class="aipm-bandeau-texte">{_("Marcus étudie la faisabilité de ton idée, planifie le projet et repère les risques, à partir de sources vérifiées. Tout reste sur ton ordinateur.")}</p>',
             unsafe_allow_html=True,
         )
         nom = mem["projet"].get("nom", "mon projet")
@@ -1342,7 +1342,7 @@ VISITE = [
     (
         None,
         "waving_hand",
-        "Bienvenue dans Mêtis !",
+        "Bienvenue dans Marcus !",
         "Je te fais faire le tour en une minute. Clique sur Suivant, ou Passer si tu connais déjà.",
     ),
     (
@@ -1360,8 +1360,8 @@ VISITE = [
     (
         ".st-key-acc_bandeau",
         "auto_awesome",
-        "Mêtis en bref",
-        "Ce que fait Mêtis, et le bouton de l'étape suivante de ton projet.",
+        "Marcus en bref",
+        "Ce que fait Marcus, et le bouton de l'étape suivante de ton projet.",
     ),
     (
         ".st-key-acc_question",
@@ -1391,7 +1391,7 @@ VISITE = [
         ".st-key-sb_recents",
         "history",
         "Éléments récents",
-        "Tes projets. Le ⋮ du projet ouvert montre son avancement et ce que Mêtis retient de tes décisions.",
+        "Tes projets. Le ⋮ du projet ouvert montre son avancement et ce que Marcus retient de tes décisions.",
     ),
     (
         ".st-key-sb_compte",
@@ -1403,7 +1403,7 @@ VISITE = [
         None,
         "rocket_launch",
         "À toi de jouer !",
-        "Commence par « 1. Démarrer un projet » : raconte ton idée dans le chat, Mêtis remplit la fiche pour toi.",
+        "Commence par « 1. Démarrer un projet » : raconte ton idée dans le chat, Marcus remplit la fiche pour toi.",
     ),
 ]
 VISITE_ADMIN = (
@@ -1440,9 +1440,8 @@ def visite_guidee() -> None:
                 {"sel": s, "icone": i, "titre": _(ti), "texte": _(tx)} for s, i, ti, tx in etapes
             ],
             "mots": {m: _(m) for m in ("Passer", "Précédent", "Suivant", "C'est parti !")},
-            "hibou": hibou(STYLE["Chef de projet"][1], 52, titre="Mêtis")
-            .split('src="')[1]
-            .split('"')[0],
+            "hibou": "data:image/svg+xml;base64,"
+            + base64.b64encode((LOGOS / "marcus.svg").read_bytes()).decode(),
             "couleurs": {
                 "accent": c["accent"],
                 "grad": c["grad"],
@@ -1522,11 +1521,11 @@ def liste(cle: str, valeur: str, zone=st) -> str:
 
 
 def chat_projet(projet: dict, brouillon: dict, enregistre: dict | None = None) -> None:
-    """Raconter son projet avec ses mots : Mêtis remplit le formulaire (aipm/description.py)."""
+    """Raconter son projet avec ses mots : Marcus remplit le formulaire (aipm/description.py)."""
     historique = st.session_state.setdefault("chat_projet", [])
     with st.container(border=True):
         st.markdown(
-            "**Raconte ton projet** <span class='aipm-muted'>· Mêtis remplit le formulaire pour toi</span>",
+            "**Raconte ton projet** <span class='aipm-muted'>· Marcus remplit le formulaire pour toi</span>",
             unsafe_allow_html=True,
         )
         if not historique:
@@ -1680,7 +1679,7 @@ def rubrique_equipe(mem: dict) -> None:
     illustration(
         "groups",
         "#3fb37f",
-        "Ajoute ton équipe et ses compétences : Mêtis propose les rôles et un chef.",
+        "Ajoute ton équipe et ses compétences : Marcus propose les rôles et un chef.",
         ("person", "flag", "handshake"),
     )
     membres = equipe.membres_propres(mem.get("equipe", []))
@@ -1720,7 +1719,7 @@ def rubrique_equipe(mem: dict) -> None:
             "role": st.column_config.SelectboxColumn(
                 "Rôle",
                 options=[r for r in roles if r != equipe.CHEF],
-                help="Vide : Mêtis le propose d'après les compétences.",
+                help="Vide : Marcus le propose d'après les compétences.",
             ),
         },
     )
@@ -1742,7 +1741,7 @@ def rubrique_equipe(mem: dict) -> None:
         )
         st.caption(
             ":material/auto_awesome: "
-            + _("Proposé par Mêtis : {}").format(propose)
+            + _("Proposé par Marcus : {}").format(propose)
             + f" ({_(equipe.pourquoi_chef(saisis, propose))})"
         )
     else:
@@ -1762,7 +1761,7 @@ def rubrique_equipe(mem: dict) -> None:
         "Reproposer les rôles",
         icon=":material/auto_awesome:",
         use_container_width=True,
-        help="Efface les rôles choisis à la main et laisse Mêtis les proposer.",
+        help="Efface les rôles choisis à la main et laisse Marcus les proposer.",
     ):
         _enregistrer_equipe(mem, [{**m, "role": ""} for m in saisis], chef)
         st.rerun()
@@ -1779,7 +1778,7 @@ def rubrique_equipe(mem: dict) -> None:
     if manque := equipe.roles_manquants(membres):
         st.caption(
             ":material/smart_toy: "
-            + _("Personne pour : {}. L'agent Mêtis du domaine prend le relais.").format(
+            + _("Personne pour : {}. L'agent Marcus du domaine prend le relais.").format(
                 ", ".join(_(r) for r in manque)
             )
         )
@@ -1817,7 +1816,7 @@ def aide_demarrage(mem: dict, membres: list[dict]) -> None:
         + "</div>",
         unsafe_allow_html=True,
     )
-    if st.button("Demander à Mêtis un plan de démarrage", icon=":material/forum:"):
+    if st.button("Demander à Marcus un plan de démarrage", icon=":material/forum:"):
         st.session_state.question_exemple = (
             "Aide-nous à démarrer le projet : que doit faire chaque membre cette semaine, selon son rôle ? "
             "Équipe : " + equipe.resume(membres) + "."
@@ -2148,7 +2147,7 @@ def popover_reinitialiser(mem: dict, cle: str, zone=st) -> None:
         st.markdown("**Réinitialiser le projet**")
         st.caption(
             "Efface l'étude, le verdict, le Gantt et les risques. La fiche projet et ce que "
-            "Mêtis retient sont gardés."
+            "Marcus retient sont gardés."
         )
         if st.button("Oui, tout réinitialiser", type="primary", key=cle):
             reinitialiser_projet(mem)
@@ -2352,7 +2351,7 @@ def page_faisabilite() -> None:
 
     if f.get("decision") == "go":
         st.success(
-            "Le projet est faisable : la gestion de projet est ouverte. Mêtis a préparé le Gantt et les "
+            "Le projet est faisable : la gestion de projet est ouverte. Marcus a préparé le Gantt et les "
             "risques de départ à partir de la fiche projet et de la base de connaissances.",
             icon=":material/rocket_launch:",
         )
@@ -2753,7 +2752,7 @@ def chatbot_contenu() -> None:
     if st.session_state.get("force") in eteints:
         st.session_state.force = "Automatique"
     tete = st.columns([2.4, 2.4, 0.7], vertical_alignment="center")
-    tete[0].markdown("**Assistant Mêtis**")
+    tete[0].markdown("**Assistant Marcus**")
     tete[1].selectbox(
         "Qui répond ?",
         ["Automatique"] + [a.nom for a in agents],
@@ -3223,7 +3222,7 @@ def page_admin() -> None:
 
 
 # ================================================================== modules de gestion (fusion)
-# Gantt (PMA_Project + Mêtis), Jira (aipm-rag), risques (PMA_Project), tableau de bord.
+# Gantt (PMA_Project + Marcus), Jira (aipm-rag), risques (PMA_Project), tableau de bord.
 def _sans_projet(quoi: str) -> bool:
     mem = memoire.charger()
     if mem["projet"]:
@@ -3554,7 +3553,7 @@ def rubrique_risques(mem: dict) -> None:
     nouveaux = [r for r in gestion.risques_suggeres(mem["projet"]) if r["titre"] not in existants]
     if nouveaux:
         if st.button(
-            f"Ajouter les {len(nouveaux)} risque(s) proposés par Mêtis",
+            f"Ajouter les {len(nouveaux)} risque(s) proposés par Marcus",
             icon=":material/auto_awesome:",
             type="primary" if not mem.get("risques") else "secondary",
         ):
@@ -3954,7 +3953,7 @@ def menu_lateral(mem_barre: dict) -> None:
             disabled=not mem_barre["projet"],
         )
     with st.container(key="sb_outils"):
-        st.markdown('<div class="aipm-sb-titre">Mêtis</div>', unsafe_allow_html=True)
+        st.markdown('<div class="aipm-sb-titre">Marcus</div>', unsafe_allow_html=True)
         st.button(
             "Agents",
             key="sb_agents",
@@ -3983,7 +3982,7 @@ def menu_lateral(mem_barre: dict) -> None:
             st.page_link(PAGE_ADMIN, label="Administration", icon=":material/admin_panel_settings:")
 
 
-@st.dialog("Les agents de Mêtis", width="large")
+@st.dialog("Les agents de Marcus", width="large")
 def fenetre_agents() -> None:
     st.caption(
         "Le Chef de projet répartit le travail entre 4 agents. Éteins ceux dont ton projet n'a pas besoin."
@@ -4067,18 +4066,22 @@ def _barre_recents(mem_barre: dict) -> None:
                 _barre_retient(mem_barre)
 
 
-# Hiboux de la barre de gauche : un par agent, et un petit hibou par sous-tâche (en couleur quand elle est
-# faite). Images SVG en data URI : rien à télécharger, et Streamlit les affiche telles quelles.
+# Petits pandas (comme Marcus) : un par agent, et un petit panda par sous-tâche (en couleur quand elle est
+# faite). Les oreilles et le foulard prennent la couleur de l'agent. Images SVG en data URI : rien à
+# télécharger, et Streamlit les affiche telles quelles.
 _HIBOU = (
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
-    '<path d="M24 30 L20 10 L38 24 Q50 19 62 24 L80 10 L76 30 Q88 48 84 64 Q80 90 50 96 Q20 90 16 64 '
-    'Q12 48 24 30Z" fill="{corps}"/>'
-    '<path d="M50 66 Q36 72 35 86 Q44 94 50 95 Q56 94 65 86 Q64 72 50 66Z" fill="#000" opacity=".16"/>'
-    '<circle cx="37" cy="48" r="14" fill="{blanc}"/><circle cx="63" cy="48" r="14" fill="{blanc}"/>'
-    '<circle cx="38" cy="49" r="7.5" fill="{iris}"/><circle cx="62" cy="49" r="7.5" fill="{iris}"/>'
-    '<circle cx="38" cy="49" r="3.6" fill="#0b0e14"/><circle cx="62" cy="49" r="3.6" fill="#0b0e14"/>'
-    '<circle cx="40" cy="46.5" r="1.8" fill="#fff"/><circle cx="64" cy="46.5" r="1.8" fill="#fff"/>'
-    '<path d="M44 60 L50 71 L56 60 Q50 57 44 60Z" fill="{bec}"/></svg>'
+    '<circle cx="22" cy="24" r="13" fill="{corps}"/><circle cx="78" cy="24" r="13" fill="{corps}"/>'
+    '<ellipse cx="50" cy="54" rx="38" ry="34" fill="{blanc}"/>'
+    '<ellipse cx="35" cy="51" rx="10" ry="13" transform="rotate(25 35 51)" fill="#1f1f24"/>'
+    '<ellipse cx="65" cy="51" rx="10" ry="13" transform="rotate(-25 65 51)" fill="#1f1f24"/>'
+    '<circle cx="36" cy="50" r="4.6" fill="#fff"/><circle cx="64" cy="50" r="4.6" fill="#fff"/>'
+    '<circle cx="37" cy="50.5" r="2.5" fill="#1f1f24"/><circle cx="63" cy="50.5" r="2.5" fill="#1f1f24"/>'
+    '<ellipse cx="50" cy="64" rx="6" ry="4" fill="#1f1f24"/>'
+    '<path d="M44 70 Q50 75 56 70" stroke="#1f1f24" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+    '<circle cx="25" cy="66" r="5" fill="{bec}" opacity=".6"/><circle cx="75" cy="66" r="5" fill="{bec}" opacity=".6"/>'
+    '<path d="M16 84 Q50 96 84 84 L86 96 Q50 104 14 96Z" fill="{corps}"/>'
+    '<path d="M16 84 Q50 96 84 84" stroke="{iris}" stroke-width="1.6" fill="none" opacity=".7"/></svg>'
 )
 
 
@@ -4090,11 +4093,11 @@ def hibou(
     classe: str = "",
     opacite: float = 0.45,
 ) -> str:
-    """Balise <img> d'un hibou SVG. Éteint : gris clair, pour une sous-tâche pas encore faite."""
+    """Balise <img> d'un petit panda SVG. Éteint : gris clair, pour une sous-tâche pas encore faite."""
     if eteint:
         svg = _HIBOU.format(corps="#9ca3af", blanc="#e5e7eb", iris="#d1d5db", bec="#d1d5db")
     else:
-        svg = _HIBOU.format(corps=couleur, blanc="#f8f7ff", iris="#dca545", bec="#e8b75a")
+        svg = _HIBOU.format(corps=couleur, blanc="#fbfbf8", iris="#d94a3d", bec="#f4a6b8")
     src = "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
     return (
         f'<img src="{src}" width="{taille}" height="{taille}" alt="" title="{html.escape(titre)}" '
@@ -4108,9 +4111,11 @@ def basculer_tache(cle: str, cle_widget: str) -> None:
 
 
 def _barre_retient(mem_barre: dict) -> None:
-    # --- Ce que Mêtis retient (mémoire de l'utilisateur)
+    # --- Ce que Marcus retient (mémoire de l'utilisateur)
     if mem_barre["projet"]:
-        st.markdown('<div class="aipm-sb-titre">Ce que Mêtis retient</div>', unsafe_allow_html=True)
+        st.markdown(
+            '<div class="aipm-sb-titre">Ce que Marcus retient</div>', unsafe_allow_html=True
+        )
         with st.expander(
             f"{len(mem_barre['faits'])} décision(s) retenue(s)"
             if mem_barre["faits"]
@@ -4178,13 +4183,13 @@ CONTACT = os.getenv("AIPM_CONTACT", "")
 
 FAQ = [
     (
-        "Mêtis, c'est quoi ?",
+        "Marcus, c'est quoi ?",
         "Une plateforme de gestion de projet par IA : 5 agents étudient ton idée, rendent un "
         "verdict de faisabilité puis t'aident à piloter le projet.",
     ),
     (
         "Par où commencer ?",
-        "Menu « 1. Démarrer un projet » : raconte ton idée, Mêtis remplit la fiche projet.",
+        "Menu « 1. Démarrer un projet » : raconte ton idée, Marcus remplit la fiche projet.",
     ),
     (
         "Mon projet n'est pas faisable : je fais quoi ?",
@@ -4193,7 +4198,7 @@ FAQ = [
     ),
     (
         "Les réponses sont-elles fiables ?",
-        "Chaque réponse cite ses sources ; sans source solide, Mêtis préfère "
+        "Chaque réponse cite ses sources ; sans source solide, Marcus préfère "
         "ne pas répondre. Les calculs (budget, planning) sont faits par le code.",
     ),
     (
@@ -4213,7 +4218,7 @@ PAGES_PIED = {
         "Rien n'est envoyé à un service extérieur sans action de ta part (Jira, Slack, Google Agenda).",
     ],
     "Conditions d'utilisation": [
-        "Mêtis est un projet étudiant de l'ECE (groupe G2.5), fourni tel quel.",
+        "Marcus est un projet étudiant de l'ECE (groupe G2.5), fourni tel quel.",
         "Les réponses aident à décider mais ne remplacent ni un expert-comptable, ni un "
         "juriste, ni ton tuteur : vérifie les points marqués « À valider ».",
     ],
@@ -4225,7 +4230,7 @@ PAGES_PIED = {
 }
 
 
-@st.dialog("Mêtis", width="large")
+@st.dialog("Marcus", width="large")
 def fenetre_pied(titre: str) -> None:
     st.markdown(f"### {_(titre)}")
     if titre == "FAQ":
@@ -4280,7 +4285,7 @@ def pied_de_page() -> None:
                     width="content",
                 )
         st.markdown(
-            f'<div class="aipm-pied-droite">© {date.today().year} Mêtis · {_("Projet ECE, groupe G2.5")} · '
+            f'<div class="aipm-pied-droite">© {date.today().year} Marcus · {_("Projet ECE, groupe G2.5")} · '
             f"{_('Tous droits réservés.')}<br><span>{html.escape(ADRESSE)}</span></div>",
             unsafe_allow_html=True,
             width="content",

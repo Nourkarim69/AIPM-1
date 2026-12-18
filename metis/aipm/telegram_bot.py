@@ -1,4 +1,4 @@
-"""Mêtis sur Telegram : les mêmes agents, la même mémoire, depuis son téléphone.
+"""Marcus sur Telegram : les mêmes agents, la même mémoire, depuis son téléphone.
 
 Comme Hermes Agent, qu'on peut joindre par messagerie. Le bot tourne sur le PC (là où tournent
 Ollama et Hermes) et lit le projet ouvert dans l'appli : une décision donnée sur Telegram
@@ -49,14 +49,14 @@ API = "https://api.telegram.org/bot{jeton}/{methode}"
 LIMITE = 4000  # Telegram refuse les messages de plus de 4096 caractères
 
 AIDE = (
-    "<b>Mêtis</b> : une équipe de 5 agents pour lancer ton projet "
+    "<b>Marcus</b> : une équipe de 5 agents pour lancer ton projet "
     "(Chef de projet, Ingénieur technique, Marketing, Comptable, Juriste).\n\n"
     "Pose ta question, par exemple :\n"
     "• Quel statut choisir si je suis seul ?\n"
     "• Charges fixes 18 000 €, CA prévu 40 000 €, charges variables 10 000 €, quel seuil de rentabilité ?\n"
     "• Fais-moi un rétroplanning pour le 20/03/2027\n\n"
-    "Dis aussi tes décisions (« on a choisi la SASU ») : Mêtis les retient pour ce projet.\n\n"
-    "/projet le projet ouvert · /agents l'équipe · /memoire ce que Mêtis retient · /plan la synthèse · "
+    "Dis aussi tes décisions (« on a choisi la SASU ») : Marcus les retient pour ce projet.\n\n"
+    "/projet le projet ouvert · /agents l'équipe · /memoire ce que Marcus retient · /plan la synthèse · "
     "/lancer toute l'équipe prépare le plan (~10 min)"
 )
 
@@ -150,7 +150,7 @@ def envoyer(jeton: str, chat: int, texte: str) -> None:
             )
 
 
-# ------------------------------------------------------------------ Mêtis
+# ------------------------------------------------------------------ Marcus
 def commande(texte: str) -> str | None:
     mem = memoire.charger()
     nom = mem["projet"].get("nom", "")
@@ -158,7 +158,7 @@ def commande(texte: str) -> str | None:
         return AIDE
     if texte.startswith("/projet"):
         if not mem["projet"]:
-            return "Aucun projet ouvert. Décris-le dans l'appli Mêtis (page « Mon projet »)."
+            return "Aucun projet ouvert. Décris-le dans l'appli Marcus (page « Mon projet »)."
         faites, total = avancement(mem)
         return (
             f"<b>{html.escape(nom or 'Projet')}</b> ({faites}/{total} sous-tâches)\n\n"
@@ -174,7 +174,7 @@ def commande(texte: str) -> str | None:
     if texte.startswith("/memoire"):
         if not mem["faits"]:
             return "Rien de retenu pour l'instant. Dis tes décisions : « on a choisi la SASU »."
-        return "<b>Ce que Mêtis retient</b>\n" + "\n".join(
+        return "<b>Ce que Marcus retient</b>\n" + "\n".join(
             f"• {html.escape(f)}" for f in mem["faits"]
         )
     if texte.startswith("/plan"):
@@ -241,7 +241,7 @@ def lancer_equipe(dire) -> None:
     """
     mem = memoire.charger()
     if not mem["projet"]:
-        dire("Aucun projet ouvert. Décris-le d'abord dans l'appli Mêtis (page « Mon projet »).")
+        dire("Aucun projet ouvert. Décris-le d'abord dans l'appli Marcus (page « Mon projet »).")
         return
     contexte = "Projet de l'utilisateur : " + memoire.resume_projet(mem)
     eteints = memoire.inactifs(mem)
@@ -330,7 +330,7 @@ def main() -> None:
                 envoyer(
                     jeton,
                     chat,
-                    f"Ce bot Mêtis est privé. Ton identifiant est <code>{chat}</code> : "
+                    f"Ce bot Marcus est privé. Ton identifiant est <code>{chat}</code> : "
                     "son propriétaire peut l'ajouter dans .env (AIPM_TELEGRAM_AUTORISES).",
                 )
                 print(f"Message refusé de {chat} (pas dans AIPM_TELEGRAM_AUTORISES)")

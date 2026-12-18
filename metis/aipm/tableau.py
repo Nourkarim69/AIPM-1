@@ -371,7 +371,7 @@ def export_html(memoire: dict) -> str:
             + "</section>"
         )
     return f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
-<title>{nom} – plan Mêtis</title><style>
+<title>{nom} – plan Marcus</title><style>
 body{{font-family:Arial,sans-serif;max-width:820px;margin:32px auto;color:#0f172a;line-height:1.45}}
 h1{{margin-bottom:0}} .sous{{color:#64748b;margin-top:4px}}
 table{{border-collapse:collapse;width:100%;margin:8px 0}} th,td{{border:1px solid #cbd5e1;padding:5px 8px;text-align:left;vertical-align:top}}
@@ -380,7 +380,7 @@ h2 small{{font-weight:400;color:#64748b;font-size:.7em}} .alerte{{background:#fe
 .src,.vide{{color:#64748b;font-size:.85em}} a{{color:#1d4ed8}}
 @media print{{body{{margin:0;max-width:none}} section{{break-inside:avoid}}}} .puce{{margin:2px 0 2px 12px}} .synth{{background:#eff6ff;padding:8px 14px;border-radius:8px}}
 </style></head><body>
-<h1>{nom}</h1><p class="sous">Plan préparé avec Mêtis, l'équipe d'agents IA · mis à jour le {memoire.get("maj", "")}</p>
+<h1>{nom}</h1><p class="sous">Plan préparé avec Marcus, l'équipe d'agents IA · mis à jour le {memoire.get("maj", "")}</p>
 <table>{fiche}</table>{synthese}{"".join(cases)}
 <p class="src">Conseils générés par une IA locale (Hermes 3) à partir de fiches sourcées : à faire valider par ton tuteur ou un professionnel.</p>
 </body></html>"""

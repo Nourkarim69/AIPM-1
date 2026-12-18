@@ -55,7 +55,7 @@ def test_ics_et_lien_google():
 
 def test_message_slack():
     m = slack.message(memoire_test())
-    assert "*Mêtis · GreenBox*" in m and "*Faisabilité :* Faisable avec réserves" in m
+    assert "*Marcus · GreenBox*" in m and "*Faisabilité :* Faisable avec réserves" in m
     assert "1. Interroger 5 utilisateurs (Marketing)" in m and "*Gantt :* 0/6" in m
 
 

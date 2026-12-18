@@ -5,7 +5,7 @@ Word en gardant l'ordre des paragraphes et des tableaux (titres repérés, cellu
 dédoublonnées), PowerPoint diapositive par diapositive avec tableaux et notes, texte brut.
 Découpage en blocs d'environ 1 000 caractères avec chevauchement, comme chez eux.
 
-Différences pour Mêtis : tout reste sur le PC (pas de ChromaDB ni d'embeddings), les blocs sont
+Différences pour Marcus : tout reste sur le PC (pas de ChromaDB ni d'embeddings), les blocs sont
 rangés dans le fichier du projet et cherchés par BM25 ; seuls les agents de CE projet les lisent.
 """
 

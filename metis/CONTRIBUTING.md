@@ -1,4 +1,4 @@
-# Travailler à plusieurs sur Mêtis
+# Travailler à plusieurs sur Marcus
 
 1. Début de séance : `git checkout main` puis `git pull`.
 2. Une branche par tâche : `git checkout -b agent-finance`.

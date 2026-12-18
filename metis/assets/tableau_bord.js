@@ -1,4 +1,4 @@
-/* Mêtis : tableau de bord du projet. Porté d'AIPM-ECE (frontend/components/Dashboard.jsx et Charts.jsx :
+/* Marcus : tableau de bord du projet. Porté d'AIPM-ECE (frontend/components/Dashboard.jsx et Charts.jsx :
    CountUp, Spark, AreaChart, Ring, Bars, HBars, fil d'activité, indicateur « en direct »), réécrit
    sans React pour les composants Streamlit v2. Tout le texte venant du projet est inséré en texte
    (textContent), jamais en HTML. Déclencheurs renvoyés à Streamlit : « aller » (page), « actualiser ». */

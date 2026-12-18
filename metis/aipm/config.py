@@ -1,4 +1,4 @@
-"""Configuration centrale de Mêtis (chemins, modèle, paramètres de recherche).
+"""Configuration centrale de Marcus (chemins, modèle, paramètres de recherche).
 
 Toutes les valeurs peuvent être changées par variables d'environnement
 (voir .env.example) sans toucher au code.

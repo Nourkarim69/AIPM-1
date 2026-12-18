@@ -2,9 +2,9 @@
 (agents/src/aipm_agents/reponse.py et la fonction F4 « Glossaire ECE » de leur README).
 
 - **Seuil de confiance** : avant d'appeler le modèle, le code mesure si les extraits trouvés
-  couvrent vraiment la question. Sous le seuil, Mêtis refuse poliment et renvoie vers le tuteur
+  couvrent vraiment la question. Sous le seuil, Marcus refuse poliment et renvoie vers le tuteur
   au lieu d'inventer (comme `MESSAGE_REFUS` d'AIPM-ECE). AIPM-ECE compare un score d'embeddings
-  e5 ; Mêtis cherche par mots-clés (BM25, scores sans plafond), donc la confiance est ici la part
+  e5 ; Marcus cherche par mots-clés (BM25, scores sans plafond), donc la confiance est ici la part
   des mots de la question (pondérés par leur rareté, IDF) présents dans les extraits : 0 à 1.
 - **Glossaire ECE** : termes, sigles et noms des modèles de l'école (data/glossaire_ece.csv).
   Les termes reconnus dans la question sont définis pour le modèle et montrés sous la réponse.

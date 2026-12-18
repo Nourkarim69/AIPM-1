@@ -1,4 +1,4 @@
-# Architecture de Mêtis – version agents
+# Architecture de Marcus – version agents
 
 Responsable : Membre 4 (avec le Membre 1). À compléter avant le mardi 16.
 

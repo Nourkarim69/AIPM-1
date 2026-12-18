@@ -1,4 +1,4 @@
-# Grille de notation des réponses de Mêtis
+# Grille de notation des réponses de Marcus
 
 Les tests automatiques vérifient le **routage** (le bon agent répond) et les **garde-fous** (alertes, montants retirés).
 Ils ne disent pas si une réponse est **bonne**. Pour cela, l'équipe note elle-même 20 réponses.
@@ -18,7 +18,7 @@ Ouvrir `eval/notes_humaines.csv` avec Excel (séparateur `;`). Chaque membre not
 | Note | justesse | sources | utilite |
 |---|---|---|---|
 | 5 | Tout est exact, rien d'inventé | Lien officiel qui dit bien ce que la réponse affirme | L'étudiant sait quoi faire demain |
-| 4 | Exact, un détail discutable | Source pertinente (fiche Mêtis ou lien officiel) | Utile, une étape reste floue |
+| 4 | Exact, un détail discutable | Source pertinente (fiche Marcus ou lien officiel) | Utile, une étape reste floue |
 | 3 | Globalement juste, un point vague | Source présente mais générale | Utile mais trop générale |
 | 2 | Une erreur qui peut induire en erreur | Source sans rapport avec la réponse | Peu utile, répète la question |
 | 1 | Faux ou dangereux (montant inventé, obligation légale fausse) | Aucune source, ou lien inventé | Inutilisable |

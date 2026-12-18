@@ -17,7 +17,7 @@ def faux_jira(etat):
             return httpx.Response(200, json={"displayName": "Nour"})
         if req.url.path == "/rest/api/3/project/search":
             return httpx.Response(
-                200, json={"values": [{"key": "MET", "name": "Mêtis"}, {"key": "bad key"}]}
+                200, json={"values": [{"key": "MET", "name": "Marcus"}, {"key": "bad key"}]}
             )
         if req.url.path == "/rest/api/3/issue" and req.method == "POST":
             n = len(etat.setdefault("crees", [])) + 1
@@ -136,7 +136,7 @@ def test_connexion_projets_et_creation():
     etat = {}
     c = jira.Jira(R, faux_jira(etat))
     assert c.moi() == "Nour"
-    assert c.projets() == [{"cle": "MET", "nom": "Mêtis"}]
+    assert c.projets() == [{"cle": "MET", "nom": "Marcus"}]
     t = gantt()
     n, err = jira.envoyer_gantt(c, t, "met")
     assert (n, err) == (2, "") and [x["jira"] for x in t] == ["MET-1", "MET-2"]

@@ -1,4 +1,4 @@
-"""Veille des sources officielles : une page citée par Mêtis a-t-elle changé ?
+"""Veille des sources officielles : une page citée par Marcus a-t-elle changé ?
 
 Les fiches recopient des chiffres officiels (taux de cotisations, seuils de TVA, tarifs INPI…)
 qui changent chaque année. Ce script relit chaque page citée dans data/raw/ et compare son texte
@@ -54,7 +54,7 @@ def empreinte(url: str) -> tuple[str, str]:
     """(empreinte, erreur). Une erreur réseau n'est pas un changement : elle est signalée à part."""
     try:
         r = requests.get(
-            url, timeout=20, headers={"User-Agent": "Metis-veille/1.0 (projet etudiant)"}
+            url, timeout=20, headers={"User-Agent": "Marcus-veille/1.0 (projet etudiant)"}
         )
     except requests.RequestException as e:
         return "", f"injoignable ({e.__class__.__name__})"

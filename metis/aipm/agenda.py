@@ -27,7 +27,7 @@ def ics(mem: dict) -> str:
     lignes = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//Metis//Gantt//FR",
+        "PRODID:-//Marcus//Gantt//FR",
         "CALSCALE:GREGORIAN",
         f"X-WR-CALNAME:{_echapper(nom)}",
     ]

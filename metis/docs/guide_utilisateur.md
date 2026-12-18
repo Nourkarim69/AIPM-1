@@ -1,6 +1,6 @@
 # Guide utilisateur
 
-## Lancer Mêtis
+## Lancer Marcus
 Double-cliquer sur **`lancer_agents.bat`** dans le dossier du projet : il démarre Ollama si besoin, puis ouvre l'appli dans le navigateur (http://localhost:8501). Pour arrêter : fermer la fenêtre noire.
 
 À la main : lancer Ollama (icône dans la barre des tâches ; `ollama list` doit afficher `hermes3:3b`), puis dans le dossier du projet `.venv\Scripts\streamlit run app_agents.py`.
@@ -21,20 +21,20 @@ Double-cliquer sur **`lancer_agents.bat`** dans le dossier du projet : il démar
 ## La barre latérale (à gauche, flèche « >> » pour l'ouvrir)
 
 - **Projets** : le projet ouvert et son avancement, « Nouveau » pour en commencer un autre, « Modifier », et « Mes autres projets » pour en rouvrir un en un clic.
-- **L'équipe** : un hibou par agent et un petit hibou par sous-tâche (en couleur : faite ; en gris : à faire ; pâle : coupée). Un clic sur un agent montre ses sous-tâches avec un interrupteur chacune, l'interrupteur de l'agent entier, et « Lui poser une question ». Une sous-tâche coupée sort du bureau, du plan et du PDF.
-- **Ce que Mêtis retient** : les décisions que tu as données (« on a choisi la SASU », « notre budget est de 500 € »). Tous les agents en tiennent compte. La croix en efface une ; le champ « Ajouter une décision » en ajoute une.
+- **L'équipe** : un panda par agent et un petit panda par sous-tâche (en couleur : faite ; en gris : à faire ; pâle : coupée). Un clic sur un agent montre ses sous-tâches avec un interrupteur chacune, l'interrupteur de l'agent entier, et « Lui poser une question ». Une sous-tâche coupée sort du bureau, du plan et du PDF.
+- **Ce que Marcus retient** : les décisions que tu as données (« on a choisi la SASU », « notre budget est de 500 € »). Tous les agents en tiennent compte. La croix en efface une ; le champ « Ajouter une décision » en ajoute une.
 - **Raccourcis** : lancer toute l'équipe, télécharger le plan, poser une question.
 
 ## 0. Accueil
-- **L'équipe** : les 5 agents en chouettes animées, chacune habillée selon son métier ; leurs yeux suivent la souris. Un clic sur une chouette ouvre la page Questions avec cet agent déjà choisi.
+- **L'équipe** : les 5 agents en petits pandas, chacun à sa couleur. Un clic sur un agent ouvre la page Questions avec cet agent déjà choisi.
 - « Le détail de chaque agent » : rôle, sous-agents, fiches et travail fait sur ton projet.
 - Les 3 étapes (cliquables), puis **Commencer** / **Voir le tuto** / **Mode démo (jury)**.
 
 ## 1. Décrire son projet (page « Mon projet »)
 
-Deux façons, au choix : remplir le formulaire, ou **raconter son projet** dans la zone « Raconte ton projet » (ex. : « On est 3, on veut faire une appli pour aider les étudiants à trouver une coloc, on sait faire du Python, on a 3 mois et pas de budget »). Mêtis remplit le formulaire, dit ce qu'il a compris et demande ce qui manque. On peut compléter en plusieurs messages, puis vérifier le formulaire avant d'enregistrer.
+Deux façons, au choix : remplir le formulaire, ou **raconter son projet** dans la zone « Raconte ton projet » (ex. : « On est 3, on veut faire une appli pour aider les étudiants à trouver une coloc, on sait faire du Python, on a 3 mois et pas de budget »). Marcus remplit le formulaire, dit ce qu'il a compris et demande ce qui manque. On peut compléter en plusieurs messages, puis vérifier le formulaire avant d'enregistrer.
 - Choisir dans les listes (type de projet, cible, équipe, compétences, durée, budget, avancement) ; « Autre… » ouvre une zone pour écrire. Seule l'idée est obligatoire. Puis « Enregistrer ».
-- Mêtis s'en souvient, même après avoir fermé l'appli.
+- Marcus s'en souvient, même après avoir fermé l'appli.
 - Plusieurs projets : liste « Mes projets » en haut à droite. « + Nouveau projet » en commence un autre sans effacer les précédents ; choisir un nom pour revenir à son plan. « Supprimer ce projet » n'efface que le projet ouvert.
 
 ## 2. Lancer l'équipe (page « Le bureau »)
@@ -51,7 +51,7 @@ Deux façons, au choix : remplir le formulaire, ou **raconter son projet** dans 
 ## 3. Poser une question (page « Questions »)
 - Écrire la question en bas de la page, ou cliquer sur un exemple.
 - Mode « Automatique » : le Chef de projet choisit 1 ou 2 agents. Pour forcer un agent (démo), le choisir dans « Qui répond ? » en haut de la page.
-- Chaque réponse indique l'agent et le sous-agent, et se termine par « Sources : » avec les liens des pages officielles utilisées (cliquables). « Fiche Mêtis » signale une fiche de bonnes pratiques sans page officielle.
+- Chaque réponse indique l'agent et le sous-agent, et se termine par « Sources : » avec les liens des pages officielles utilisées (cliquables). « Fiche Marcus » signale une fiche de bonnes pratiques sans page officielle.
 - Un encadré jaune « À valider » signifie : vérifier avec un tuteur, un juriste ou un expert-comptable.
 - On peut enchaîner : « et pour le budget ? » (l'agent connaît la question précédente).
 - Un montant sans source est remplacé par « à estimer (devis) ».
@@ -59,7 +59,7 @@ Deux façons, au choix : remplir le formulaire, ou **raconter son projet** dans 
 
 ## Calculs exacts
 
-Donne tes chiffres dans la question et Mêtis fait le calcul lui-même (exact, instantané, avec la source officielle) :
+Donne tes chiffres dans la question et Marcus fait le calcul lui-même (exact, instantané, avec la source officielle) :
 - « Charges fixes 18 000 €, CA prévu 40 000 €, charges variables 10 000 €, quel seuil de rentabilité ? »
 - « Si je fais 2 000 € de prestations, combien de cotisations ? »
 - « Fais-moi un rétroplanning pour le 20/03/2027 » (ou « planning sur 6 semaines »).
@@ -69,12 +69,12 @@ Donne tes chiffres dans la question et Mêtis fait le calcul lui-même (exact, i
 
 ## Réponses validées
 
-Mets 👍 à une bonne réponse : Mêtis la garde pour ce projet et la redonne telle quelle si la même question revient (« Réponse validée par l'équipe »). Un 👎 la retire. Les calculs ne sont pas concernés (ils sont toujours refaits).
+Mets 👍 à une bonne réponse : Marcus la garde pour ce projet et la redonne telle quelle si la même question revient (« Réponse validée par l'équipe »). Un 👎 la retire. Les calculs ne sont pas concernés (ils sont toujours refaits).
 
 ## Plan en PDF et mode démo
 
 - Page « Le plan », bouton **Plan en PDF** : le plan complet avec les liens des sources officielles (le PDF est fait par Microsoft Edge, en 2 s environ).
-- Accueil, bouton **Mode démo (jury)** : charge le projet exemple GreenBox et affiche 7 questions, chacune montrant une capacité de Mêtis (accueil, calcul exact, mémoire, sources officielles…). Pendant les répétitions, chaque réponse est gardée : si Ollama plante le jour J, la démo continue avec elles.
+- Accueil, bouton **Mode démo (jury)** : charge le projet exemple GreenBox et affiche 7 questions, chacune montrant une capacité de Marcus (accueil, calcul exact, mémoire, sources officielles…). Pendant les répétitions, chaque réponse est gardée : si Ollama plante le jour J, la démo continue avec elles.
 
 ## Sur Telegram
 

@@ -1,4 +1,4 @@
-"""Interface web de Mêtis (Streamlit).
+"""Interface web de Marcus (Streamlit).
 
 Lancer : streamlit run app.py
 """
@@ -11,7 +11,7 @@ from aipm.assistant import Assistant
 from aipm.feedback import save_feedback
 from aipm.prompts import ROLES, TASKS
 
-st.set_page_config(page_title="Mêtis – Assistant gestion de projet", page_icon="🎓", layout="wide")
+st.set_page_config(page_title="Marcus – Assistant gestion de projet", page_icon="🎓", layout="wide")
 
 EXAMPLES = {
     "Question libre": "Que doit contenir une charte de projet selon les modèles de l'école ?",
@@ -29,7 +29,7 @@ def get_assistant() -> Assistant:
 
 # ------------------------------------------------------------------ barre latérale
 with st.sidebar:
-    st.title("🎓 Mêtis")
+    st.title("🎓 Marcus")
     st.caption("Assistant de gestion de projet – prototype groupe G2.5")
     role = st.selectbox("Je suis…", list(ROLES))
     task = st.selectbox("Je veux…", list(TASKS))
@@ -50,7 +50,7 @@ with st.sidebar:
         st.rerun()
     st.divider()
     st.caption(
-        "Mêtis aide mais ne décide pas. Vérifie toujours les points importants "
+        "Marcus aide mais ne décide pas. Vérifie toujours les points importants "
         "avec ton tuteur ou ton superviseur."
     )
 
