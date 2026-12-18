@@ -123,3 +123,47 @@ def test_charte():
         assert attendu in texte
     assert "Budget" not in texte  # champ vide : pas de ligne
     assert gestion.charte(mem, t=str.upper).startswith("### CHARTE DE PROJET · GreenBox")
+
+
+def test_raisons_du_verdict():
+    mem = {
+        "bilans": {
+            "Comptable": "- **Décision :** Non faisable : le budget ne couvre pas le prototype.\n- **D'abord :** chiffrer.\n"
+            "- **Attention :** les composants coûtent plus que prévu.",
+            "Marketing": "- **Décision :** Faisable, la cible est claire.\n- **Attention :** concurrence forte.",
+            "Ingénieur technique": "- **Décision :** Faisable avec réserves : l'équipe manque d'électronique.",
+        }
+    }
+    r = gestion.raisons(mem)
+    assert [x["service"] for x in r] == [
+        "Comptable",
+        "Ingénieur technique",
+        "Marketing",
+    ]  # bloquant d'abord
+    assert [x["etat"] for x in r] == ["bloque", "reserve", "ok"]
+    assert "budget" in r[0]["leviers"] and r[0]["attention"].startswith("les composants")
+    assert (
+        gestion.raison_verdict("**Verdict :** Non faisable : 3 mois ne suffisent pas.\n1. x")
+        == "3 mois ne suffisent pas"
+    )
+    assert gestion.raison_verdict("Verdict : faisable") == ""
+
+
+def test_en_bref():
+    texte = (
+        "Pour GreenBox, je recommande Scrum. Les sprints durent 2 semaines.\n\n**Équipe :** 4 rôles clairs. Le reste.\n"
+        "- Un point de suivi chaque lundi.\nExemple : Une réunion de 15 minutes le matin.\n"
+    )
+    b = gestion.en_bref(texte)
+    assert (
+        b["points"][0] == "Pour GreenBox, je recommande Scrum."
+        and b["points"][1] == "Équipe : 4 rôles clairs."
+    )
+    assert len(b["points"]) == 3 and b["exemple"] == "Une réunion de 15 minutes le matin."
+    table = "Intro :\n| A | B |\n| - | - |\n" + "".join(f"| ligne {i} | x |\n" for i in range(8))
+    court = gestion.en_bref(table)
+    assert (
+        court["points"] == []
+        and "… 3 de plus" in court["table"]
+        and court["table"].count("ligne") == 5
+    )

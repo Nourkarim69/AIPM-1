@@ -638,3 +638,155 @@ def charte(mem: dict, t=lambda s: s) -> str:
         f"- {t('Les utilisateurs visés')} : {p.get('cible') or t('à préciser')}",
     ]
     return re.sub(r"\n{3,}", "\n\n", "\n".join(x for x in parties if x is not None))
+
+
+# ------------------------------------------------------------------ pourquoi ce verdict
+# Chaque sous-chef écrit « Décision : … / D'abord : … / Attention : … » (CONSIGNE_BILAN). On en tire,
+# service par service, s'il bloque le projet, s'il émet une réserve, et ce qu'il faudrait changer.
+BLOQUE = re.compile(
+    r"non[\s-]faisable|pas faisable|infaisable|impossible|irr[ée]a(?:lisable|liste)|insuffisant|"
+    r"pas assez|manque d|trop (?:court|cher|[ée]lev[ée]|ambitieux|juste|faible)|d[ée]passe|"
+    r"incompatible|bloqu",
+    re.IGNORECASE,
+)
+RESERVE = re.compile(
+    r"r[ée]serve|sous condition|[àa] condition|risqu|limit[ée]|serr[ée]|difficile|incertain",
+    re.IGNORECASE,
+)
+# Paramètres de départ que chaque service regarde (champs de la fiche projet)
+LEVIERS = {
+    "Ingénieur technique": ["competences", "taille", "duree"],
+    "Marketing": ["cible", "type"],
+    "Comptable": ["budget", "duree"],
+    "Juriste": ["type"],
+    "Chef de projet": ["duree", "taille"],
+}
+ETATS = {"bloque": "Bloque le projet", "reserve": "Réserve", "ok": "Faisable"}
+
+
+def _ligne_bilan(bilan: str, mot: str) -> str:
+    m = re.search(rf"{mot}\W*:\W*(.+)", bilan or "", re.IGNORECASE)
+    return m.group(1).strip(" *-") if m else ""
+
+
+def raisons(mem: dict) -> list[dict]:
+    """Pour chaque service : son état (bloque / reserve / ok), sa décision, son point d'attention et les
+    paramètres de la fiche qui le font bouger."""
+    sortie = []
+    for service, bilan in (mem.get("bilans") or {}).items():
+        decision, attention = _ligne_bilan(bilan, "D[ée]cision"), _ligne_bilan(bilan, "Attention")
+        debut = decision[
+            :70
+        ].lower()  # le sous-chef annonce d'abord faisable / réserves / non faisable
+        dit = (
+            "bloque"
+            if re.search(r"non[\s-]faisable|pas faisable|infaisable", debut)
+            else "reserve"
+            if re.search(r"r[ée]serve", debut)
+            else "ok"
+            if "faisable" in debut
+            else ""
+        )
+        etat = dit or (
+            "bloque"
+            if BLOQUE.search(decision) or BLOQUE.search(attention)
+            else "reserve"
+            if RESERVE.search(decision)
+            else "ok"
+        )
+        sortie.append(
+            {
+                "service": service,
+                "etat": etat,
+                "decision": decision or bilan.strip()[:240],
+                "attention": attention,
+                "leviers": LEVIERS.get(service, []),
+            }
+        )
+    ordre = {"bloque": 0, "reserve": 1, "ok": 2}
+    return sorted(sortie, key=lambda r: ordre[r["etat"]])
+
+
+def raison_verdict(synthese: str) -> str:
+    """La raison principale donnée par le Chef sur la ligne « Verdict : … », sans le mot du verdict."""
+    m = re.search(r"verdict\W*:?\W*(.+)", synthese or "", re.IGNORECASE)
+    if not m:
+        return ""
+    texte = re.sub(
+        r"^\W*(?:non[\s-]faisable|pas faisable|faisable avec r[ée]serves?|faisable)\W*",
+        "",
+        m.group(1).strip(" *"),
+        flags=re.IGNORECASE,
+    )
+    return texte.strip(" *.:-–—,")
+
+
+# ------------------------------------------------------------------ lecture rapide
+def _phrase(texte: str, maxi: int = 120) -> str:
+    """Première phrase, sans mise en forme Markdown, coupée proprement si elle est trop longue."""
+    texte = re.sub(r"\*\*|__|`|\[S\d+\]", "", texte).strip(" -•*")
+    phrase = re.split(r"(?<=[.!?])\s", texte, maxsplit=1)[0].strip()
+    return phrase if len(phrase) <= maxi else phrase[:maxi].rsplit(" ", 1)[0] + "…"
+
+
+def _tableau_court(lignes: list[str], rangs: int = 5, cellule: int = 60) -> str:
+    """Un tableau Markdown réduit : 5 lignes au plus, cellules coupées."""
+
+    def couper(c: str) -> str:
+        c = re.sub(r"\*\*|<br\s*/?>", " ", c).strip(" -")
+        c = re.split(r"(?<=[.!?])\s|\s-\s", c, maxsplit=1)[0]
+        return c if len(c) <= cellule else c[:cellule].rsplit(" ", 1)[0] + "…"
+
+    entete, sep, *corps = lignes
+    garder = [entete, sep] + corps[:rangs]
+    sortie = []
+    for i, l in enumerate(garder):
+        cellules = [x for x in l.strip().strip("|").split("|")]
+        sortie.append(
+            "| " + " | ".join(x.strip() if i == 1 else couper(x) for x in cellules) + " |"
+        )
+    if len(corps) > rangs:
+        sortie.append(
+            f"| … {len(corps) - rangs} de plus |"
+            + " |" * (len(garder[0].strip().strip("|").split("|")) - 1)
+        )
+    return "\n".join(sortie)
+
+
+def en_bref(texte: str) -> dict:
+    """La réponse d'un sous-agent en lecture rapide : un tableau réduit s'il y en a un, sinon 3 points courts,
+    et un exemple s'il en cite un. Le texte complet reste disponible à côté."""
+    lignes = (texte or "").splitlines()
+    table = [l for l in lignes if l.strip().startswith("|")]
+    points = []
+    for l in lignes:
+        s = l.strip()
+        if not s or s.startswith("|") or re.match(r"(?i)sources?\s*:", s.strip("* ")):
+            continue
+        titre = re.match(r"^[-•*\s]*\*\*(.+?)\*\*\s*:?\s*(.*)$", s)
+        point = (
+            f"{titre.group(1).rstrip(' :')} : {_phrase(titre.group(2), 110)}"
+            if titre and titre.group(2)
+            else _phrase(s)
+            if titre is None
+            else ""
+        )
+        if point and len(point) > 12 and not point.endswith(":") and point not in points:
+            points.append(point)
+    exemple = next(
+        (
+            m.group(1).strip()
+            for l in lignes
+            if (
+                m := re.search(
+                    r"(?:^|[\s*(])(?:[Pp]ar exemple|[Ee]xemple)\s*[:,]\s*([A-ZÀ-Ý«\"].{15,})", l
+                )
+            )
+        ),
+        "",
+    )
+    return {
+        "table": _tableau_court(table) if len(table) >= 3 else "",
+        "points": [] if len(table) >= 3 else points[:3],
+        "exemple": _phrase(exemple, 150),
+    }

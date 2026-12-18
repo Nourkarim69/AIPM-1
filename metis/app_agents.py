@@ -17,6 +17,7 @@ from __future__ import annotations
 import base64
 import html
 import json
+import os
 import re
 import time
 from datetime import date
@@ -371,6 +372,36 @@ st.markdown(
 .st-key-question_boite .stColumn:last-child {display:flex; justify-content:flex-end;}
 .st-key-sb_discussion button {color:var(--aipm-accent); font-weight:600; padding-left:.55rem;}
 .st-key-sb_discussion button p {color:var(--aipm-accent);}
+.aipm-raison {display:flex; gap:.7rem; align-items:flex-start; padding:.65rem 0; border-top:1px solid var(--aipm-bord);
+    line-height:1.5;}
+.aipm-raison .material-symbols-rounded {font-family:"Material Symbols Rounded"; font-size:1.4rem; margin-top:.1rem;}
+/* Plan en lecture rapide */
+.aipm-actions {display:grid; grid-template-columns:repeat(auto-fit, minmax(10.5rem, 1fr)); gap:.7rem; margin:.3rem 0 1.2rem;}
+.aipm-action {display:flex; gap:.6rem; align-items:flex-start; background:var(--aipm-carte); border:1px solid var(--aipm-bord);
+    border-radius:12px; padding:.7rem .8rem; font-size:.9rem; line-height:1.4;}
+.aipm-action small {color:var(--aipm-muted);}
+.aipm-num {flex:none; width:1.6rem; height:1.6rem; border-radius:50%; background:var(--aipm-accent); color:var(--aipm-sur-accent) !important;
+    display:grid; place-items:center; font-weight:700; font-size:.85rem;}
+.aipm-tuiles {display:grid; grid-template-columns:repeat(auto-fit, minmax(12rem, 1fr)); gap:.7rem; margin:.4rem 0 1rem;}
+.aipm-tuile {display:flex; flex-direction:column; gap:.25rem; border-radius:12px; padding:.75rem .9rem; font-size:.9rem;
+    line-height:1.45; background:color-mix(in srgb, var(--aipm-accent) 9%, var(--aipm-carte)); border:1px solid var(--aipm-bord);}
+.aipm-tuile .material-symbols-rounded, .aipm-case-titre .material-symbols-rounded, .aipm-exemple .material-symbols-rounded {
+    font-family:"Material Symbols Rounded"; font-size:1.35rem; color:var(--aipm-accent);}
+.aipm-case-titre {display:flex; align-items:center; gap:.55rem; font-size:1.02rem;}
+.aipm-case-titre .material-symbols-rounded {background:color-mix(in srgb, var(--aipm-accent) 14%, transparent);
+    border-radius:10px; padding:.3rem;}
+.aipm-points {margin:.2rem 0 .4rem 1.1rem; padding:0; font-size:.92rem; line-height:1.5;}
+.aipm-points li {margin:.15rem 0;}
+.aipm-exemple {display:flex; gap:.5rem; align-items:flex-start; font-size:.88rem; border-left:3px solid var(--aipm-accent);
+    padding:.4rem .7rem; margin:.3rem 0; background:color-mix(in srgb, var(--aipm-accent) 6%, transparent); border-radius:0 8px 8px 0;}
+[class*="st-key-case_"] table {font-size:.82rem;}
+/* Pied de page */
+.st-key-pied {border-top:1px solid var(--aipm-bord); margin-top:3rem; padding-top:.6rem;}
+.st-key-pied button {font-size:.88rem; white-space:nowrap; padding:0;}
+.st-key-pied button p {font-size:.88rem; color:var(--aipm-texte2);}
+.st-key-pied button:hover p {color:var(--aipm-accent);}
+.aipm-pied-droite {text-align:right; font-size:.85rem; color:var(--aipm-texte2); line-height:1.5;}
+.aipm-pied-droite span {color:var(--aipm-muted); font-size:.8rem;}
 .aipm-pres-grille {display:grid; grid-template-columns:repeat(auto-fit, minmax(11rem, 1fr)); gap:1rem; margin:.2rem 0 1.2rem;}
 .aipm-services {grid-template-columns:repeat(auto-fit, minmax(14rem, 1fr));}
 .aipm-pres {border:1px solid var(--aipm-bord); border-radius:12px; padding:.9rem 1rem; background:var(--aipm-carte);}
@@ -1849,6 +1880,126 @@ def popover_reinitialiser(mem: dict, cle: str, zone=st) -> None:
             st.switch_page(PAGE_CAHIER)
 
 
+ICONES_ETAT = {
+    "bloque": ("block", "#e5534b"),
+    "reserve": ("warning", "#e0a83a"),
+    "ok": ("check_circle", "#3fb37f"),
+}
+NOMS_CHAMPS = {c: l for c, l, _ in memoire.CHAMPS}
+
+
+def pourquoi_verdict(mem: dict, f: dict) -> None:
+    """Pourquoi ce verdict : la raison du Chef, puis service par service ce qui bloque ou fait réserve."""
+    raisons = gestion.raisons(mem)
+    with st.container(border=True, key="pourquoi"):
+        st.markdown("**" + _("Pourquoi ce verdict ?") + "**")
+        if motif := gestion.raison_verdict(mem["synthese"]):
+            st.markdown(f"{_('Raison principale (Chef de projet) :')} {motif}")
+        lignes = []
+        for r in raisons:
+            icone, couleur = ICONES_ETAT[r["etat"]]
+            a_revoir = (
+                ", ".join(_(NOMS_CHAMPS[c]).lower() for c in r["leviers"])
+                if r["etat"] != "ok"
+                else ""
+            )
+            lignes.append(
+                f'<div class="aipm-raison"><span class="material-symbols-rounded" style="color:{couleur}">{icone}</span>'
+                f'<div><b>{_(r["service"])}</b> · <span style="color:{couleur}">{_(gestion.ETATS[r["etat"]])}</span>'
+                f"<br>{html.escape(r['decision'])}"
+                + (
+                    f'<br><span class="aipm-muted">{_("Attention :")} {html.escape(r["attention"])}</span>'
+                    if r["attention"]
+                    else ""
+                )
+                + (
+                    f'<br><span class="aipm-muted">{_("À revoir :")} {a_revoir}</span>'
+                    if a_revoir
+                    else ""
+                )
+                + "</div></div>"
+            )
+        if lignes:
+            st.markdown("".join(lignes), unsafe_allow_html=True)
+        elif not motif:
+            st.caption(
+                "Les bilans des services ne sont pas disponibles : relance l'étude pour les obtenir."
+            )
+
+
+PARAMETRES = [
+    ("idee", "Périmètre"),
+    ("duree", ""),
+    ("budget", ""),
+    ("taille", ""),
+    ("competences", ""),
+    ("cible", ""),
+    ("type", ""),
+]
+
+
+def changer_parametres(mem: dict, ouvert: bool) -> None:
+    """Changer les paramètres de départ de la fiche projet, puis relancer l'étude avec eux."""
+    a_revoir = {c for r in gestion.raisons(mem) if r["etat"] != "ok" for c in r["leviers"]}
+    p = mem["projet"]
+    with st.expander(
+        "Changer les paramètres de départ et relancer l'étude",
+        icon=":material/tune:",
+        expanded=ouvert,
+    ):
+        if a_revoir:
+            st.caption(
+                _("Les services signalent surtout :")
+                + " "
+                + ", ".join(_(NOMS_CHAMPS[c]).lower() for c in a_revoir)
+                + "."
+            )
+        valeurs = {
+            "idee": st.text_input(
+                "L'idée en une phrase (réduire le périmètre si besoin)",
+                p.get("idee", ""),
+                key=cle_champ("idee"),
+            )
+        }
+        c1, c2, c3 = st.columns(3)
+        valeurs["duree"] = liste("duree", p.get("duree", ""), c1)
+        valeurs["budget"] = liste("budget", p.get("budget", ""), c2)
+        valeurs["taille"] = liste("taille", p.get("taille", ""), c3)
+        c1, c2 = st.columns(2)
+        valeurs["competences"] = liste("competences", p.get("competences", ""), c1)
+        valeurs["cible"] = liste("cible", p.get("cible", ""), c2)
+        valeurs["type"] = liste("type", p.get("type", ""), st)
+        changes = {
+            c: v for c, v in valeurs.items() if (v or "").strip() != (p.get(c) or "").strip()
+        }
+        if st.button(
+            "Enregistrer et relancer l'étude",
+            type="primary",
+            icon=":material/restart_alt:",
+            disabled=not changes or not valeurs["idee"].strip(),
+            help="Garde la fiche projet avec ces nouveaux paramètres, efface l'ancienne étude et la relance.",
+        ):
+            memoire.sauver_projet({**p, **valeurs})
+            mem = memoire.charger()
+            memoire.noter(
+                mem,
+                "Chef de projet",
+                "Paramètres changés : "
+                + "; ".join(
+                    f"{NOMS_CHAMPS[c]} : {p.get(c) or '—'} → {v or '—'}" for c, v in changes.items()
+                ),
+            )
+            reinitialiser_projet(mem)
+            st.session_state.version_formulaire = st.session_state.get("version_formulaire", 0) + 1
+            st.session_state.lancer = "tout"
+            st.session_state.message_flash = (
+                "Nouveaux paramètres enregistrés : l'étude est relancée."
+            )
+            st.rerun()
+        if not changes:
+            st.caption("Change au moins un paramètre pour relancer l'étude.")
+
+
 def decider(mem: dict, decision: str) -> None:
     mem["faisabilite"] = {
         **(mem.get("faisabilite") or gestion.decision_etude(mem["synthese"])),
@@ -1920,6 +2071,9 @@ def page_faisabilite() -> None:
                 entete(agent, "bilan du service")
                 st.markdown(bilan)
 
+    if f["verdict"] != "faisable":
+        pourquoi_verdict(mem, f)
+
     if f.get("decision") == "go":
         st.success(
             "Le projet est faisable : la gestion de projet est ouverte. Mêtis a préparé le Gantt et les "
@@ -1934,17 +2088,15 @@ def page_faisabilite() -> None:
             "Journal de l'étude", icon=":material/history:", use_container_width=True
         ):
             journal(mem, 40)
+        if f["verdict"] == "reserves":
+            changer_parametres(mem, ouvert=False)
     elif f["verdict"] == "non_faisable":
         st.error(
-            "Le projet n'est pas faisable en l'état. Réinitialise-le, ajuste la fiche projet (durée, "
-            "budget, périmètre, équipe) puis relance l'étude.",
+            "Le projet n'est pas faisable en l'état : change les paramètres de départ ci-dessous "
+            "(durée, budget, périmètre, équipe) et relance l'étude.",
             icon=":material/block:",
         )
-        if st.button(
-            "Réinitialiser et revoir la fiche projet", type="primary", icon=":material/restart_alt:"
-        ):
-            reinitialiser_projet(mem)
-            st.switch_page(PAGE_CAHIER)
+        changer_parametres(mem, ouvert=True)
     else:
         st.warning(
             "Le Chef de projet n'a pas tranché clairement. Lis la synthèse, puis décide avec ton équipe.",
@@ -1964,17 +2116,44 @@ def page_faisabilite() -> None:
         ):
             reinitialiser_projet(mem)
             st.switch_page(PAGE_CAHIER)
+        changer_parametres(mem, ouvert=False)
 
 
 # ================================================================== Plan du projet
 
 
+ICONES_CASE = {
+    "cadrage": "target",
+    "planning": "calendar_month",
+    "methode": "groups",
+    "risques": "warning",
+    "faisabilite": "fact_check",
+    "technologies": "memory",
+    "mvp": "build",
+    "marche": "storefront",
+    "concurrence": "compare_arrows",
+    "pitch": "campaign",
+    "budget": "euro",
+    "financement": "savings",
+    "rentabilite": "trending_up",
+    "statut": "account_balance",
+    "propriete": "verified_user",
+    "rgpd": "shield_lock",
+}
+
+
 def carte_mission(c: dict, case: dict | None) -> None:
-    with st.container(border=True):
-        tete = st.columns([6, 1], vertical_alignment="center")
-        tete[0].markdown(f"#### {c['titre']}")
+    """Une sous-tâche en lecture rapide : icône, titre, 3 points (ou un tableau court), un exemple ;
+    le texte complet et les sources sont dans « Lire tout »."""
+    with st.container(border=True, key=f"case_{c['cle']}"):
+        tete = st.columns([8, 1], vertical_alignment="center")
+        tete[0].markdown(
+            f'<div class="aipm-case-titre"><span class="material-symbols-rounded">'
+            f"{ICONES_CASE.get(c['cle'], 'task_alt')}</span><b>{_(c['titre'])}</b></div>",
+            unsafe_allow_html=True,
+        )
         if tete[1].button(
-            "Refaire",
+            "",
             key=f"refaire_{c['cle']}",
             type="tertiary",
             icon=":material/refresh:",
@@ -1983,17 +2162,85 @@ def carte_mission(c: dict, case: dict | None) -> None:
             st.session_state.lancer = c["cle"]
             st.switch_page(PAGE_FAISA)
         if not case:
-            st.caption(f"{c['sous_agent']} · pas encore traité")
+            st.caption(_("Pas encore traité"))
             return
-        details = [c["sous_agent"], case["date"]]
-        if case.get("lus"):
-            details.append("s'appuie sur " + ", ".join(sans_emoji(t) for t in case["lus"]))
-        st.caption(" · ".join(details))
+        bref = gestion.en_bref(case["texte"])
+        if bref["table"]:
+            st.markdown(propre(bref["table"]))
+        if bref["points"]:
+            st.markdown(
+                '<ul class="aipm-points">'
+                + "".join(f"<li>{html.escape(x)}</li>" for x in bref["points"])
+                + "</ul>",
+                unsafe_allow_html=True,
+            )
+        if bref["exemple"]:
+            st.markdown(
+                f'<div class="aipm-exemple"><span class="material-symbols-rounded">lightbulb</span>'
+                f"<span><b>{_('Exemple :')}</b> {html.escape(bref['exemple'])}</span></div>",
+                unsafe_allow_html=True,
+            )
         if case["alerte"]:
-            st.warning(case["alerte"])
-        st.markdown(propre(case["texte"]))
-        if case["sources"]:
-            st.caption(_("Sources :") + " " + " · ".join(dict.fromkeys(case["sources"])))
+            st.caption(":material/warning: " + case["alerte"])
+        with st.expander("Lire tout", icon=":material/article:"):
+            st.markdown(propre(case["texte"]))
+            st.caption(
+                " · ".join(
+                    [c["sous_agent"], case["date"]]
+                    + (
+                        [_("Sources :") + " " + " · ".join(dict.fromkeys(case["sources"]))]
+                        if case["sources"]
+                        else []
+                    )
+                )
+            )
+
+
+ICONES_BILAN = (
+    ("D[ée]cision", "gavel", "Décision"),
+    ("D'abord", "flag", "D'abord"),
+    ("Attention", "warning", "Attention"),
+)
+
+
+def tuiles_bilan(bilan: str) -> None:
+    """Le bilan d'un sous-chef en 3 tuiles courtes : Décision, D'abord, Attention."""
+    tuiles = []
+    for motif, icone, titre in ICONES_BILAN:
+        if texte := gestion._ligne_bilan(bilan, motif):
+            tuiles.append(
+                f'<div class="aipm-tuile"><span class="material-symbols-rounded">{icone}</span>'
+                f"<b>{_(titre)}</b><span>{html.escape(gestion._phrase(texte, 140))}</span></div>"
+            )
+    if tuiles:
+        st.markdown(
+            '<div class="aipm-tuiles">' + "".join(tuiles) + "</div>", unsafe_allow_html=True
+        )
+    else:
+        st.markdown(bilan)
+
+
+def actions_synthese(synthese: str) -> None:
+    """La synthèse du Chef en cartes : le verdict, puis les 5 prochaines actions numérotées."""
+    actions = []
+    for l in synthese.splitlines():
+        if m := re.match(r"^\s*(\d)[.)]\s*(.+)$", l):
+            texte = re.sub(r"\*\*", "", m.group(2))
+            qui = re.search(r"[\[(]([^\[\]()]{4,25})[\])]\s*\.?$", texte)
+            agent = agents_en_gras(qui.group(0)).replace("— ", "").replace("**", "") if qui else ""
+            actions.append(
+                (m.group(1), texte[: qui.start()].strip(" .—-") if qui else texte, agent)
+            )
+    if not actions:
+        st.markdown(agents_en_gras(synthese))
+        return
+    cartes = "".join(
+        f'<div class="aipm-action"><span class="aipm-num">{n}</span><span>{html.escape(texte)}'
+        + (f"<br><small>{html.escape(_(agent))}</small>" if agent else "")
+        + "</span></div>"
+        for n, texte, agent in actions
+    )
+    st.markdown(f'<div class="aipm-actions">{cartes}</div>', unsafe_allow_html=True)
 
 
 RUBRIQUES_PROJET = ["Plan", "Charte", "Gantt", "WBS", "Outils"]
@@ -2046,9 +2293,8 @@ def page_gestion() -> None:
 def rubrique_plan(mem: dict, nom: str) -> None:
     faites, total = avancement(mem)
     st.progress(faites / total, text=f"{faites} sous-tâches sur {total} traitées par l'étude")
-    with st.container(border=True):
-        entete("Chef de projet", "Synthèse et prochaines étapes")
-        st.markdown(agents_en_gras(mem["synthese"]))
+    st.markdown("**" + _("Tes 5 prochaines actions") + "**")
+    actions_synthese(mem["synthese"])
 
     domaines = [(d, a) for d, a in DOMAINES if a not in memoire.inactifs(mem)]
     onglets = st.tabs(
@@ -2058,16 +2304,17 @@ def rubrique_plan(mem: dict, nom: str) -> None:
             for domaine, agent in domaines
         ]
     )
-    for onglet, (_, agent) in zip(onglets, domaines):
+    for onglet, (_domaine, agent) in zip(onglets, domaines):
         with onglet:
             entete(agent, ROLES.get(agent, ""))
             if bilan := mem.get("bilans", {}).get(agent):
-                with st.container(border=True):
-                    st.caption(f"Bilan du sous-chef ({agent})")
-                    st.markdown(bilan)
-            for c in CASES:
-                if c["agent"] == agent and tache_active(mem, c["cle"]):
-                    carte_mission(c, mem["tableau"].get(c["cle"]))
+                tuiles_bilan(bilan)
+            cases = [c for c in CASES if c["agent"] == agent and tache_active(mem, c["cle"])]
+            for i in range(0, len(cases), 2):
+                cols = st.columns(2)
+                for col, c in zip(cols, cases[i : i + 2]):
+                    with col:
+                        carte_mission(c, mem["tableau"].get(c["cle"]))
             coupees = [
                 c["titre"] for c in CASES if c["agent"] == agent and not tache_active(mem, c["cle"])
             ]
@@ -3551,6 +3798,113 @@ with st.sidebar:
             modele_pret.clear()
             st.rerun()
 
+# ================================================================== pied de page
+# Adresse et e-mail de contact : à régler dans .env (AIPM_ADRESSE, AIPM_CONTACT).
+ADRESSE = os.getenv("AIPM_ADRESSE") or "ECE Paris · 10 rue Sextius Michel, 75015 Paris"
+CONTACT = os.getenv("AIPM_CONTACT", "")
+
+FAQ = [
+    (
+        "Mêtis, c'est quoi ?",
+        "Une plateforme de gestion de projet par IA : 5 agents étudient ton idée, rendent un "
+        "verdict de faisabilité puis t'aident à piloter le projet.",
+    ),
+    (
+        "Par où commencer ?",
+        "Menu « 1. Démarrer un projet » : raconte ton idée, Mêtis remplit la fiche projet.",
+    ),
+    (
+        "Mon projet n'est pas faisable : je fais quoi ?",
+        "L'étude dit pourquoi, service par service. Change les "
+        "paramètres de départ (durée, budget, équipe…) sur la même page et relance.",
+    ),
+    (
+        "Les réponses sont-elles fiables ?",
+        "Chaque réponse cite ses sources ; sans source solide, Mêtis préfère "
+        "ne pas répondre. Les calculs (budget, planning) sont faits par le code.",
+    ),
+    (
+        "Mes données partent-elles sur Internet ?",
+        "Non : le modèle (Hermes 3) tourne sur ton ordinateur et les "
+        "projets y restent. Seuls Jira, Slack ou Google Agenda envoient ce que tu choisis.",
+    ),
+    (
+        "Ça marche en anglais ?",
+        "Oui : bouton EN / FR en haut à droite. La dictée vocale marche dans Edge ou Chrome.",
+    ),
+]
+PAGES_PIED = {
+    "Confidentialité": [
+        "Tes projets, tes comptes et tes avis restent sur cet ordinateur (dossier `data/`).",
+        "Les mots de passe sont enregistrés chiffrés (empreinte salée), jamais en clair.",
+        "Rien n'est envoyé à un service extérieur sans action de ta part (Jira, Slack, Google Agenda).",
+    ],
+    "Conditions d'utilisation": [
+        "Mêtis est un projet étudiant de l'ECE (groupe G2.5), fourni tel quel.",
+        "Les réponses aident à décider mais ne remplacent ni un expert-comptable, ni un "
+        "juriste, ni ton tuteur : vérifie les points marqués « À valider ».",
+    ],
+    "Accessibilité": [
+        "Mode clair ou sombre (soleil / lune), contrastes de la charte AIPM.",
+        "Interface en français et en anglais ; dictée vocale à la place du clavier.",
+        "Visite guidée (« Voir le tuto ») et navigation au clavier.",
+    ],
+}
+
+
+@st.dialog("Mêtis", width="large")
+def fenetre_pied(titre: str) -> None:
+    st.markdown(f"### {_(titre)}")
+    if titre == "FAQ":
+        for question, reponse in FAQ:
+            with st.expander(question):
+                st.markdown(reponse)
+    elif titre == "Contact":
+        st.markdown(f":material/location_on: **{_('Adresse')}** : {ADRESSE}")
+        if CONTACT:
+            st.markdown(f":material/mail: **{_('E-mail')}** : [{CONTACT}](mailto:{CONTACT})")
+        else:
+            st.caption("E-mail de contact à renseigner dans .env (AIPM_CONTACT).")
+        st.markdown(
+            ":material/forum: "
+            + _("Une question sur ton projet ? L'assistant répond tout de suite.")
+        )
+        if st.button("Ouvrir l'assistant", icon=":material/forum:", type="primary"):
+            st.session_state.chat_ouvert = True
+            st.rerun()
+    else:
+        for ligne in PAGES_PIED[titre]:
+            st.markdown(f"- {_(ligne)}")
+
+
+def pied_de_page() -> None:
+    """Bas de page : liens utiles à gauche, adresse et droits à droite (toutes les pages)."""
+    with st.container(key="pied"):
+        gauche, droite = st.columns([3, 2], vertical_alignment="center")
+        with gauche.container(horizontal=True, gap="medium"):
+            for titre in [
+                "FAQ",
+                "Contact",
+                "Confidentialité",
+                "Conditions d'utilisation",
+                "Accessibilité",
+            ]:
+                st.button(
+                    titre,
+                    key=f"pied_{titre}",
+                    type="tertiary",
+                    on_click=fenetre_pied,
+                    args=(titre,),
+                    width="content",
+                )
+        droite.markdown(
+            f'<div class="aipm-pied-droite">© {date.today().year} Mêtis · {_("Projet ECE, groupe G2.5")}. '
+            f"{_('Tous droits réservés.')}<br><span>{html.escape(ADRESSE)}</span></div>",
+            unsafe_allow_html=True,
+        )
+
+
 selecteur_theme()
 chatbot()
 navigation.run()
+pied_de_page()

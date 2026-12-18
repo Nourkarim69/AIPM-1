@@ -396,7 +396,8 @@ CONSIGNE_BILAN = (
     "Tu es {agent}, responsable du service {service} d'une équipe qui aide un étudiant ingénieur. "
     "Tes sous-agents viennent de finir leurs sous-tâches. Écris en français le bilan de ton service pour le "
     "chef de projet en EXACTEMENT 3 lignes d'une seule phrase courte chacune :\n"
-    "Décision : …\nD'abord : …\nAttention : …\n"
+    "Décision : faisable, faisable avec réserves ou non faisable pour ton service, puis pourquoi\n"
+    "D'abord : …\nAttention : …\n"
     "N'ajoute aucun chiffre, prix ou nom d'organisme absent du travail de tes sous-agents."
 )
 
