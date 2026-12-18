@@ -377,7 +377,7 @@ st.markdown(
 [data-testid="stSidebar"] .st-key-sb_menu [data-testid="stElementContainer"] {margin:0 !important;}
 .st-key-sb_actions button, .st-key-sb_menu button, .st-key-sb_outils button,
 .st-key-sb_menu a[data-testid="stPageLink-NavLink"], [class*="st-key-sb_recent_"] button[kind="tertiary"] {
-    display:flex; justify-content:flex-start !important; align-items:center; width:100%; min-height:2.3rem;
+    display:flex; justify-content:flex-start !important; align-items:center; width:100%; min-height:2.1rem;
     padding:.3rem .65rem !important; margin:0; border-radius:8px; border:none; text-align:left;}
 .st-key-sb_actions button > div, .st-key-sb_menu button > div, .st-key-sb_outils button > div,
 [class*="st-key-sb_recent_"] button[kind="tertiary"] > div {justify-content:flex-start; width:100%; min-width:0;}
@@ -391,7 +391,7 @@ st.markdown(
 .st-key-sb_menu p, .st-key-sb_outils p {color:var(--aipm-fort); font-weight:500;}
 .st-key-sb_actions button:hover, .st-key-sb_menu button:hover, .st-key-sb_outils button:hover,
 .st-key-sb_menu a[data-testid="stPageLink-NavLink"]:hover, [class*="st-key-sb_recent_"]:hover {background:var(--aipm-survol);}
-.st-key-sb_actions {padding-bottom:.8rem; border-bottom:1px solid var(--aipm-bord);}
+.st-key-sb_actions {padding-bottom:.5rem; border-bottom:1px solid var(--aipm-bord);}
 [class*="st-key-sb_recent_"] {border-radius:8px; padding-right:.2rem;}
 [class*="st-key-sb_recent_"] button[kind="tertiary"] p {white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
 .st-key-sb_recent_actif {background:color-mix(in srgb, var(--aipm-accent) 16%, transparent);}
@@ -399,9 +399,13 @@ st.markdown(
 .st-key-sb_recent_actif button[kind="tertiary"]:disabled p {color:var(--aipm-fort) !important;}
 [class*="st-key-sb_recent_"] [data-testid="stPopover"] button, .st-key-sb_compte [data-testid="stPopover"] button
     {border:none; background:transparent; padding:.2rem; min-height:auto;}
-[data-testid="stSidebarUserContent"] > div > [data-testid="stVerticalBlock"] {min-height:calc(100vh - 4.5rem);}
+/* Barre remontée : moins de vide au-dessus du logo et en bas, le compte reste visible */
+[data-testid="stSidebarHeader"] {height:2.4rem !important; min-height:0 !important; padding:.3rem .6rem 0 !important;
+    margin-bottom:0 !important;}
+[data-testid="stSidebarUserContent"] {padding-top:0 !important; padding-bottom:.4rem !important; margin-top:-.4rem;}
+[data-testid="stSidebarUserContent"] > div > [data-testid="stVerticalBlock"] {min-height:calc(100vh - 2.9rem); gap:.55rem;}
 [data-testid="stLayoutWrapper"]:has(> .st-key-sb_compte) {margin-top:auto; position:sticky; bottom:0; z-index:5;}
-.st-key-sb_compte {padding:.8rem 0 .5rem; background:var(--aipm-barre, var(--secondary-background-color));
+.st-key-sb_compte {padding:.55rem 0 .35rem; background:var(--aipm-barre, var(--secondary-background-color));
     border-top:1px solid var(--aipm-bord);}
 .aipm-compte {line-height:1.25;} .aipm-compte b {display:block; font-size:.93rem;}
 .aipm-compte span {font-size:.78rem; color:var(--aipm-muted);}
@@ -508,7 +512,7 @@ st.markdown(
 .aipm-num {color:var(--aipm-accent); font-weight:700; font-size:.8rem; letter-spacing:.06em;}
 .aipm-journal {font-size:.84rem; color:var(--aipm-texte2); margin:.15rem 0;}
 div[data-testid="stButton"] button p {text-align:left;}
-.aipm-sb-titre {font-size:.7rem; letter-spacing:.09em; text-transform:uppercase; color:var(--aipm-muted); margin:1.1rem 0 .3rem .65rem; font-weight:600;}
+.aipm-sb-titre {font-size:.7rem; letter-spacing:.09em; text-transform:uppercase; color:var(--aipm-muted); margin:.5rem 0 .2rem .65rem; font-weight:600;}
 .aipm-sb-etat {display:flex; align-items:center; gap:.4rem; font-size:.74rem; color:var(--aipm-muted); margin:-.55rem 0 .45rem .2rem;}
 .aipm-sb-petits {gap:.18rem; flex-wrap:wrap; margin-top:-.35rem;}
 .aipm-sb-petits span {margin-left:.3rem;}
@@ -1483,7 +1487,7 @@ def cle_champ(nom: str) -> str:
 
 def liste(cle: str, valeur: str, zone=st) -> str:
     """Liste déroulante des choix connus + « Autre… » qui ouvre une zone de texte."""
-    libelle = {c: l for c, l, _ in memoire.CHAMPS}[cle]
+    libelle = dict((c, l) for c, l, _ in memoire.CHAMPS)[cle]
     options = memoire.CHOIX[cle]
     if cle in memoire.MULTIPLES:
         valeurs = [v.strip() for v in valeur.split(",") if v.strip()] if valeur else []
@@ -2159,7 +2163,7 @@ ICONES_ETAT = {
     "reserve": ("warning", "#e0a83a"),
     "ok": ("check_circle", "#3fb37f"),
 }
-NOMS_CHAMPS = {c: l for c, l, _ in memoire.CHAMPS}
+NOMS_CHAMPS = dict((c, l) for c, l, _ in memoire.CHAMPS)
 
 
 def pourquoi_verdict(mem: dict, f: dict) -> None:
