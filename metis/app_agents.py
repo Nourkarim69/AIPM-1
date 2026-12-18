@@ -1487,7 +1487,7 @@ def cle_champ(nom: str) -> str:
 
 def liste(cle: str, valeur: str, zone=st) -> str:
     """Liste déroulante des choix connus + « Autre… » qui ouvre une zone de texte."""
-    libelle = dict((c, l) for c, l, _ in memoire.CHAMPS)[cle]
+    libelle = {c: l for c, l, _ in memoire.CHAMPS}[cle]
     options = memoire.CHOIX[cle]
     if cle in memoire.MULTIPLES:
         valeurs = [v.strip() for v in valeur.split(",") if v.strip()] if valeur else []
@@ -2163,7 +2163,7 @@ ICONES_ETAT = {
     "reserve": ("warning", "#e0a83a"),
     "ok": ("check_circle", "#3fb37f"),
 }
-NOMS_CHAMPS = dict((c, l) for c, l, _ in memoire.CHAMPS)
+NOMS_CHAMPS = {c: l for c, l, _ in memoire.CHAMPS}
 
 
 def pourquoi_verdict(mem: dict, f: dict) -> None:
