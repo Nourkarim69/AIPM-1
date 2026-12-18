@@ -350,6 +350,27 @@ st.markdown(
 [class*="st-key-pas_"]:hover .aipm-aller {opacity:1;}
 .aipm-pas.ferme {opacity:.55;}
 [class*="st-key-pas_"]:hover .aipm-pas.ferme {transform:none; border-color:var(--aipm-bord); background:var(--aipm-carte);}
+/* Accueil : bandeau et grande zone de question */
+.st-key-bandeau_carte {background: color-mix(in srgb, var(--aipm-accent) 13%, var(--aipm-carte));
+    border: 1px solid color-mix(in srgb, var(--aipm-accent) 35%, var(--aipm-bord)); border-radius: 20px;
+    padding: 1.4rem 2rem 1.3rem; margin-bottom: 1.4rem;}
+.aipm-etincelle {font-family:"Material Symbols Rounded"; font-size:2.1rem; color:var(--aipm-accent);}
+.aipm-bandeau-titre {margin:.1rem 0 .4rem; font-size:1.7rem; font-weight:700; padding:0;}
+.aipm-bandeau-texte {color:var(--aipm-texte2); font-size:1.02rem; line-height:1.6; max-width:46rem; margin:0;}
+.st-key-bandeau_action a {background:var(--aipm-accent); border-radius:999px; padding:.45rem 1.1rem; justify-content:center;}
+.st-key-bandeau_action a p, .st-key-bandeau_action a span {color:var(--aipm-sur-accent) !important; font-weight:600;}
+.st-key-acc_question {background: var(--aipm-carte); border: 1px solid var(--aipm-bord); border-radius: 20px;
+    min-height: 21rem; justify-content: flex-end; padding: 2rem clamp(1rem, 6vw, 4.5rem) 2.2rem; margin-bottom: 1.6rem;}
+.aipm-question-titre {text-align:center; font-size:2rem; font-weight:700; margin:0 0 1.1rem; padding:0;}
+.st-key-question_boite {border:1px solid var(--aipm-bord); border-radius:16px; background:var(--aipm-fond);
+    padding:.5rem .8rem .55rem; gap:.2rem;}
+.st-key-question_boite [data-testid="stTextInputRootElement"] {border:none; background:transparent;}
+.st-key-question_boite input {font-size:1.05rem; background:transparent;}
+.st-key-question_boite button[data-testid="stBaseButton-primary"] {border-radius:999px; width:2.7rem; height:2.7rem;
+    padding:0; min-height:0;}
+.st-key-question_boite .stColumn:last-child {display:flex; justify-content:flex-end;}
+.st-key-sb_discussion button {color:var(--aipm-accent); font-weight:600; padding-left:.55rem;}
+.st-key-sb_discussion button p {color:var(--aipm-accent);}
 .aipm-pres-grille {display:grid; grid-template-columns:repeat(auto-fit, minmax(11rem, 1fr)); gap:1rem; margin:.2rem 0 1.2rem;}
 .aipm-services {grid-template-columns:repeat(auto-fit, minmax(14rem, 1fr));}
 .aipm-pres {border:1px solid var(--aipm-bord); border-radius:12px; padding:.9rem 1rem; background:var(--aipm-carte);}
@@ -800,6 +821,11 @@ def demander_a(nom: str) -> None:
     st.session_state.chat_ouvert = True
 
 
+def nouvelle_discussion() -> None:
+    st.session_state.messages = []
+    st.session_state.chat_ouvert = True
+
+
 def ouvrir_chat() -> None:
     st.session_state.chat_ouvert = True
 
@@ -867,10 +893,9 @@ ZONES = {
     "accueil": (
         "Blocs de la page d'accueil",
         {
-            "intro": "Logo et présentation",
-            "presentation": "Mêtis en bref",
+            "bandeau": "Bandeau (présentation, action suivante)",
+            "question": "Zone de question",
             "services": "Les services",
-            "actions": "Boutons (commencer, mode démo)",
         },
         False,
     ),
@@ -1005,32 +1030,96 @@ def editeur_zone(zone: str) -> None:
         st.rerun()
 
 
-def _accueil_intro(mem: dict) -> None:
-    gauche, droite = st.columns([3, 1], vertical_alignment="bottom")
-    gauche.image(str(LOGOS / THEME["logo"]), width=380)
-    mes_projets(droite)
-    st.markdown(
-        '<p class="aipm-muted" style="font-size:1.05rem;margin-top:-.6rem">De l\'idée au projet piloté, '
-        "en 3 étapes. Sources vérifiées, calculs exacts, tout reste sur ton ordinateur.</p>",
-        unsafe_allow_html=True,
-    )
+def fermer_bandeau() -> None:
+    st.session_state.bandeau_ferme = True
 
 
-# Présentation de Mêtis : 2 cartes courtes (icône Material, titre, texte), dans une grille CSS pour
-# qu'elles aient toujours la même taille sans couper le texte.
-PRESENTATION = [
-    ("lightbulb", "C'est quoi ?", "La plateforme intelligente de gestion de projet."),
-    ("groups", "Pour qui ?", "Toute personne qui veut monter son projet."),
-]
+def _accueil_bandeau(mem: dict) -> None:
+    """Bandeau d'accueil : ce que fait Mêtis en une phrase, et l'action suivante du parcours."""
+    if st.session_state.get("bandeau_ferme"):
+        return
+    with st.container(key="bandeau_carte"):
+        haut = st.columns([12, 1])
+        haut[0].markdown(
+            '<span class="material-symbols-rounded aipm-etincelle">auto_awesome</span>',
+            unsafe_allow_html=True,
+        )
+        haut[1].button(
+            "",
+            key="bandeau_fermer",
+            icon=":material/close:",
+            type="tertiary",
+            on_click=fermer_bandeau,
+            help="Masquer ce bandeau",
+        )
+        st.markdown(
+            f'<h3 class="aipm-bandeau-titre">{_("Ton projet, piloté par l’IA")}</h3>'
+            f'<p class="aipm-bandeau-texte">{_("Mêtis étudie la faisabilité de ton idée, planifie le projet et repère les risques, à partir de sources vérifiées. Tout reste sur ton ordinateur.")}</p>',
+            unsafe_allow_html=True,
+        )
+        nom = mem["projet"].get("nom", "mon projet")
+        page, libelle = {
+            0: (PAGE_CAHIER, "Créer ton premier projet"),
+            1: (PAGE_FAISA, "Lancer l'étude de faisabilité"),
+            2: (PAGE_FAISA, "Voir le verdict de l'étude"),
+            3: (PAGE_GESTION, f"Ouvrir le projet {nom}"),
+        }[gestion.phase(mem)]
+        bas = st.columns([1.4, 1, 1, 1.2], vertical_alignment="center")
+        with bas[0].container(key="bandeau_action"):
+            st.page_link(page, label=libelle, icon=":material/arrow_forward:")
+        bas[1].button(
+            "Voir le tuto",
+            icon=":material/tour:",
+            on_click=lancer_visite,
+            type="tertiary",
+            help="Une visite guidée : une bulle explique chaque rubrique de l'écran.",
+        )
+        if memoire.exemple_disponible():
+            bas[2].button(
+                "Mode démo",
+                icon=":material/slideshow:",
+                on_click=lancer_demo,
+                type="tertiary",
+                help="Charge le projet exemple GreenBox et propose un scénario de questions.",
+            )
+        with bas[3]:
+            mes_projets()
 
 
-def _accueil_presentation(mem: dict) -> None:
-    cartes = "".join(
-        f'<div class="aipm-pres"><span class="material-symbols-rounded">{icone}</span>'
-        f'<b>{_(titre)}</b><span class="aipm-muted">{_(texte)}</span></div>'
-        for icone, titre, texte in PRESENTATION
-    )
-    st.markdown(f'<div class="aipm-pres-grille">{cartes}</div>', unsafe_allow_html=True)
+def envoyer_question_accueil() -> None:
+    question = (st.session_state.get("question_accueil") or "").strip()
+    if question:
+        st.session_state.question_exemple = question
+        st.session_state.chat_ouvert = True
+    st.session_state.question_accueil = ""
+
+
+def _accueil_question(mem: dict) -> None:
+    """La grande zone de question : la question part à l'assistant, qui s'ouvre en bas à droite."""
+    compte = utilisateur() or {}
+    prenom = (compte.get("nom") or "").split(" ")[0]
+    titre = _("Sur quoi avances-tu aujourd'hui") + (f", {prenom}" if prenom else "") + " ?"
+    st.markdown(f'<h2 class="aipm-question-titre">{titre}</h2>', unsafe_allow_html=True)
+    with st.container(key="question_boite"):
+        st.text_input(
+            "Ta question",
+            key="question_accueil",
+            label_visibility="collapsed",
+            placeholder=_("Pose-moi une question sur ton projet"),
+            on_change=envoyer_question_accueil,
+        )
+        bas = st.columns([1, 12, 1], vertical_alignment="center")
+        bas[0].page_link(
+            PAGE_CAHIER, label="", icon=":material/add:", help="Démarrer ou compléter un projet"
+        )
+        bas[2].button(
+            "",
+            key="question_envoyer",
+            icon=":material/send:",
+            type="primary",
+            on_click=envoyer_question_accueil,
+            help="Envoyer à l'assistant",
+        )
 
 
 # Les services de la plateforme : (icône Material, titre, texte court)
@@ -1053,31 +1142,6 @@ def _accueil_services(mem: dict) -> None:
     st.markdown(
         f'<div class="aipm-pres-grille aipm-services">{cartes}</div>', unsafe_allow_html=True
     )
-
-
-def _accueil_actions(mem: dict) -> None:
-    actions = st.columns([1.3, 1, 1.7])
-    nom = mem["projet"].get("nom", "mon projet")
-    page, libelle = {
-        0: (PAGE_CAHIER, "Commencer"),
-        1: (PAGE_FAISA, "Lancer l'étude de faisabilité"),
-        2: (PAGE_FAISA, "Voir le verdict de l'étude"),
-        3: (PAGE_GESTION, f"Ouvrir le projet {nom}"),
-    }[gestion.phase(mem)]
-    actions[0].page_link(page, label=libelle, icon=":material/arrow_forward:")
-    actions[1].button(
-        "Voir le tuto",
-        icon=":material/tour:",
-        on_click=lancer_visite,
-        help="Une visite guidée : une bulle explique chaque rubrique de l'écran.",
-    )
-    if memoire.exemple_disponible():
-        actions[2].button(
-            "Mode démo (jury)",
-            icon=":material/slideshow:",
-            on_click=lancer_demo,
-            help="Charge le projet exemple GreenBox et propose un scénario de questions.",
-        )
 
 
 # ================================================================== visite guidée
@@ -1164,18 +1228,23 @@ VISITE = [
         "Le menu",
         "3 étapes : démarrer, étudier la faisabilité, gérer. Chacune s'ouvre quand la précédente est faite.",
     ),
-    (".st-key-acc_presentation", "info", "Mêtis en bref", "Ce qu'est Mêtis et pour qui."),
+    (
+        ".st-key-acc_bandeau",
+        "auto_awesome",
+        "Mêtis en bref",
+        "Ce que fait Mêtis, et le bouton de l'étape suivante de ton projet.",
+    ),
+    (
+        ".st-key-acc_question",
+        "chat",
+        "Ta question",
+        "Écris ici : l'assistant s'ouvre et le bon agent te répond.",
+    ),
     (
         ".st-key-acc_services",
         "apps",
         "Les services",
         "Ce que fait la plateforme pour ton projet, de l'étude aux outils de l'équipe.",
-    ),
-    (
-        ".st-key-acc_actions",
-        "bolt",
-        "Pour démarrer",
-        "« Commencer » ouvre « Démarrer un projet ». « Voir le tuto » relance cette visite quand tu veux.",
     ),
     (
         ".st-key-chatbot_bouton",
@@ -1269,10 +1338,9 @@ def visite_guidee() -> None:
 def page_accueil() -> None:
     mem = memoire.charger()
     blocs = {
-        "intro": _accueil_intro,
-        "presentation": _accueil_presentation,
+        "bandeau": _accueil_bandeau,
+        "question": _accueil_question,
         "services": _accueil_services,
-        "actions": _accueil_actions,
     }
     for bloc in ordre("accueil"):
         with st.container(key=f"acc_{bloc}"):
@@ -3281,6 +3349,14 @@ def menu_lateral(mem_barre: dict) -> None:
         ),
     ]
     with st.container(key="sb_menu"):
+        st.button(
+            "Nouvelle discussion",
+            key="sb_discussion",
+            icon=":material/edit_square:",
+            type="tertiary",
+            on_click=nouvelle_discussion,
+            help="Ouvre l'assistant avec une conversation vide.",
+        )
         st.page_link(PAGE_ACCUEIL, label="Accueil", icon=":material/home:")
         st.markdown(
             '<div class="aipm-sb-titre">Mon projet, étape par étape</div>', unsafe_allow_html=True
