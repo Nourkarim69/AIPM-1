@@ -487,29 +487,58 @@ def wbs(mem: dict) -> list[dict]:
     return lignes
 
 
+COULEURS_PHASES = ["#5b8def", "#22a6b3", "#8e6bd8", "#e07a5f", "#3fb37f", "#e0a83a"]
+
+
+def _html(texte: str) -> str:
+    return (
+        texte.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+    )
+
+
+def _couper(texte: str, largeur: int = 24) -> str:
+    """Retour à la ligne tous les ~24 caractères, pour des cases étroites."""
+    lignes, ligne = [], ""
+    for mot in texte.split():
+        if ligne and len(ligne) + len(mot) > largeur:
+            lignes.append(ligne)
+            ligne = mot
+        else:
+            ligne = f"{ligne} {mot}".strip()
+    return "<BR/>".join(_html(x) for x in lignes + [ligne])
+
+
 def wbs_dot(
     lignes: list[dict], bord: str = "#5b7bd5", texte: str = "#1f2937", fond: str = "#ffffff"
 ) -> str:
-    """Arbre du WBS au format Graphviz (affiché par st.graphviz_chart), aux couleurs du thème."""
-
-    def nom(texte: str) -> str:
-        return texte.replace("\\", "").replace('"', "'")
-
-    noeuds = [
+    """WBS compact au format Graphviz : le projet en haut, une colonne colorée par phase,
+    et les lots de la phase listés dans sa colonne (✓ : préparé par l'étude)."""
+    racine = next((l for l in lignes if l["niveau"] == 1), {"code": "1", "intitule": "Projet"})
+    phases = [l for l in lignes if l["niveau"] == 2]
+    sortie = [
         "digraph wbs {",
-        'rankdir=LR; bgcolor="transparent"; splines=ortho; nodesep=.18; ranksep=.5;',
-        f'node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="{bord}", '
-        f'fillcolor="{fond}", fontcolor="{texte}"]; edge [color="{bord}", arrowhead=none];',
+        'rankdir=TB; bgcolor="transparent"; nodesep=.15; ranksep=.35; splines=ortho;',
+        f'node [shape=plain, fontname="Helvetica", fontcolor="{texte}"]; edge [color="{bord}", arrowhead=none, penwidth=1.4];',
+        f'"r" [label=<<TABLE BORDER="2" COLOR="{bord}" CELLPADDING="8" STYLE="ROUNDED" BGCOLOR="{fond}">'
+        f'<TR><TD><B><FONT POINT-SIZE="13">{_html(racine["intitule"])}</FONT></B></TD></TR></TABLE>>];',
     ]
-    for l in lignes:
-        epais = {1: 2.2, 2: 1.4, 3: 1}[l["niveau"]]
-        coche = " ✓" if l.get("etude") else ""
-        noeuds.append(
-            f'"{l["code"]}" [label="{l["code"]}  {nom(l["intitule"])}{coche}", penwidth={epais}];'
+    for k, p in enumerate(phases):
+        couleur = COULEURS_PHASES[k % len(COULEURS_PHASES)]
+        titre = re.sub(r"\s*\(.*?\)", "", p["intitule"])
+        lots = [l for l in lignes if l["niveau"] == 3 and l["code"].startswith(p["code"] + ".")]
+        cases = "".join(
+            f'<TR><TD ALIGN="LEFT" BALIGN="LEFT"><FONT POINT-SIZE="9">'
+            f"{_couper(l['intitule'])}{' ✓' if l.get('etude') else ''}</FONT></TD></TR>"
+            for l in lots
         )
-        if "." in l["code"]:
-            noeuds.append(f'"{l["code"].rsplit(".", 1)[0]}" -> "{l["code"]}";')
-    return "\n".join(noeuds + ["}"])
+        sortie.append(
+            f'"{p["code"]}" [label=<<TABLE BORDER="1" COLOR="{couleur}" CELLBORDER="0" CELLSPACING="0" '
+            f'CELLPADDING="4" STYLE="ROUNDED" BGCOLOR="{fond}"><TR><TD BGCOLOR="{couleur}">'
+            f'<FONT COLOR="white" POINT-SIZE="10"><B>{p["code"]}  {_couper(titre, 18)}</B></FONT></TD></TR>'
+            f"{cases}</TABLE>>];"
+        )
+        sortie.append(f'"r" -> "{p["code"]}";')
+    return "\n".join(sortie + ["}"])
 
 
 def wbs_csv(lignes: list[dict]) -> str:
@@ -790,3 +819,50 @@ def en_bref(texte: str) -> dict:
         "points": [] if len(table) >= 3 else points[:3],
         "exemple": _phrase(exemple, 150),
     }
+
+
+# ------------------------------------------------------------------ chemin critique
+def predecesseurs(taches: list[dict]) -> dict[str, list[str]]:
+    """Tâches qui doivent finir avant chacune. Colonne « Après » (n° séparés par des virgules) ;
+    vide : la tâche suit celle d'avant dans la liste (les 6 étapes s'enchaînent)."""
+    nums = [str(t["num"]) for t in taches]
+    sortie = {}
+    for i, t in enumerate(taches):
+        dit = [x.strip() for x in re.split(r"[,; ]+", str(t.get("apres") or "")) if x.strip()]
+        dit = [
+            n
+            for n in (x.zfill(2) if x.isdigit() else x for x in dit)
+            if n in nums and n != str(t["num"])
+        ]
+        sortie[str(t["num"])] = (
+            dit if dit or str(t.get("apres") or "").strip() == "-" else nums[i - 1 : i]
+        )
+    return sortie
+
+
+def chemin_critique(taches: list[dict]) -> dict:
+    """Méthode du chemin critique sur les dates du Gantt : marge (en jours) de chaque tâche, c'est-à-dire de
+    combien elle peut glisser sans retarder la fin du projet. Marge 0 = tâche critique."""
+    valides = sorted(taches_valides(taches), key=lambda t: (t["debut"], str(t["num"])))
+    if not valides:
+        return {"marges": {}, "critiques": [], "jours": 0}
+    preds = predecesseurs(valides)
+    succ = {str(t["num"]): [] for t in valides}
+    for n, ps in preds.items():
+        for p in ps:
+            succ[p].append(n)
+    par_num = {str(t["num"]): t for t in valides}
+    fin_projet = max(t["fin"] for t in valides)
+    tard = {}  # fin au plus tard de chaque tâche
+    for t in reversed(valides):
+        n = str(t["num"])
+        suivantes = [
+            tard[s] - (par_num[s]["fin"] - par_num[s]["debut"]) - timedelta(days=1)
+            for s in succ[n]
+            if s in tard
+        ]
+        tard[n] = min(suivantes) if suivantes else fin_projet
+    marges = {n: (tard[n] - par_num[n]["fin"]).days for n in par_num}
+    critiques = [str(t["num"]) for t in valides if marges[str(t["num"])] <= 0]
+    debut = min(t["debut"] for t in valides)
+    return {"marges": marges, "critiques": critiques, "jours": (fin_projet - debut).days + 1}

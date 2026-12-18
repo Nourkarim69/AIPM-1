@@ -30,7 +30,11 @@ def test_wbs_phases_et_lots():
     # un lot est marqué « préparé » seulement si la sous-tâche de l'étude existe
     assert {l["etude"] for l in lots} == {None, "marche", "mvp"}
     dot = gestion.wbs_dot(lignes)
-    assert dot.startswith("digraph") and '"1.2" -> "1.2.1"' in dot
+    assert (
+        dot.startswith("digraph")
+        and '"r" -> "1.2"' in dot
+        and dot.count("<TR><TD ALIGN") == len(lots)
+    )
     assert gestion.wbs_csv(lignes).count("\n") == len(lignes) + 1
 
 
@@ -167,3 +171,12 @@ def test_en_bref():
         and "… 3 de plus" in court["table"]
         and court["table"].count("ligne") == 5
     )
+
+
+def test_chemin_critique():
+    g = gestion.gantt_initial({"duree": "1 mois"}, date(2026, 12, 18))
+    cc = gestion.chemin_critique(g)
+    assert cc["critiques"] == ["01", "02", "03", "04", "05", "06"] and cc["jours"] == 30
+    g[2]["apres"], g[3]["apres"] = "01", "02"  # la conception ne bloque plus le prototype
+    cc = gestion.chemin_critique(g)
+    assert "03" not in cc["critiques"] and cc["marges"]["03"] > 0 and cc["critiques"][-1] == "06"

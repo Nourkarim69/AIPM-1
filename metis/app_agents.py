@@ -377,18 +377,21 @@ st.markdown(
 .aipm-raison .material-symbols-rounded {font-family:"Material Symbols Rounded"; font-size:1.4rem; margin-top:.1rem;}
 /* Plan en lecture rapide */
 .aipm-actions {display:grid; grid-template-columns:repeat(auto-fit, minmax(10.5rem, 1fr)); gap:.7rem; margin:.3rem 0 1.2rem;}
-.aipm-action {display:flex; gap:.6rem; align-items:flex-start; background:var(--aipm-carte); border:1px solid var(--aipm-bord);
+.aipm-action {display:flex; gap:.6rem; align-items:flex-start; border:1px solid var(--aipm-bord); border-top:4px solid var(--c);
+    background:color-mix(in srgb, var(--c) 7%, var(--aipm-carte));
     border-radius:12px; padding:.7rem .8rem; font-size:.9rem; line-height:1.4;}
 .aipm-action small {color:var(--aipm-muted);}
-.aipm-num {flex:none; width:1.6rem; height:1.6rem; border-radius:50%; background:var(--aipm-accent); color:var(--aipm-sur-accent) !important;
+.aipm-num {flex:none; width:1.6rem; height:1.6rem; border-radius:50%; background:var(--c); color:var(--aipm-sur-accent) !important;
     display:grid; place-items:center; font-weight:700; font-size:.85rem;}
 .aipm-tuiles {display:grid; grid-template-columns:repeat(auto-fit, minmax(12rem, 1fr)); gap:.7rem; margin:.4rem 0 1rem;}
 .aipm-tuile {display:flex; flex-direction:column; gap:.25rem; border-radius:12px; padding:.75rem .9rem; font-size:.9rem;
-    line-height:1.45; background:color-mix(in srgb, var(--aipm-accent) 9%, var(--aipm-carte)); border:1px solid var(--aipm-bord);}
+    line-height:1.45; background:color-mix(in srgb, var(--c) 10%, var(--aipm-carte)); border:1px solid var(--aipm-bord);
+    border-left:4px solid var(--c);}
+.aipm-tuile .material-symbols-rounded {color:var(--c) !important;}
 .aipm-tuile .material-symbols-rounded, .aipm-case-titre .material-symbols-rounded, .aipm-exemple .material-symbols-rounded {
     font-family:"Material Symbols Rounded"; font-size:1.35rem; color:var(--aipm-accent);}
 .aipm-case-titre {display:flex; align-items:center; gap:.55rem; font-size:1.02rem;}
-.aipm-case-titre .material-symbols-rounded {background:color-mix(in srgb, var(--aipm-accent) 14%, transparent);
+.aipm-case-titre .material-symbols-rounded {color:var(--c) !important; background:color-mix(in srgb, var(--c) 16%, transparent);
     border-radius:10px; padding:.3rem;}
 .aipm-points {margin:.2rem 0 .4rem 1.1rem; padding:0; font-size:.92rem; line-height:1.5;}
 .aipm-points li {margin:.15rem 0;}
@@ -402,6 +405,22 @@ st.markdown(
 .st-key-pied button:hover p {color:var(--aipm-accent);}
 .aipm-pied-droite {text-align:right; font-size:.85rem; color:var(--aipm-texte2); line-height:1.5;}
 .aipm-pied-droite span {color:var(--aipm-muted); font-size:.8rem;}
+.aipm-legende {display:flex; align-items:center; gap:.5rem; font-size:.85rem; color:var(--aipm-muted); margin:-.4rem 0 1rem;}
+.aipm-legende span {display:inline-block; width:1.6rem; height:.8rem; border-radius:4px;}
+.aipm-legende .pointille {border-left:2px dashed #e39ab9; width:.1rem; height:1rem; margin-left:1rem; border-radius:0;}
+/* Bandeaux illustrés des pages */
+.aipm-ill {display:flex; align-items:center; gap:1.1rem; margin:.2rem 0 1rem; padding:.75rem 1.1rem; border-radius:16px;
+    background:linear-gradient(110deg, color-mix(in srgb, var(--c) 18%, var(--aipm-carte)), var(--aipm-carte) 70%);
+    border:1px solid color-mix(in srgb, var(--c) 30%, var(--aipm-bord));}
+.aipm-ill p {margin:0; font-size:1.02rem; font-weight:500; color:var(--aipm-fort);}
+.aipm-ill-dessin {position:relative; flex:none; width:5.2rem; height:3.6rem;}
+.aipm-ill-rond {position:absolute; left:.4rem; top:.1rem; width:3.4rem; height:3.4rem; border-radius:50%;
+    background:color-mix(in srgb, var(--c) 30%, transparent);}
+.aipm-ill-rond.b {left:2.9rem; top:1.9rem; width:1.5rem; height:1.5rem; background:color-mix(in srgb, var(--c) 55%, transparent);}
+.aipm-ill .material-symbols-rounded {font-family:"Material Symbols Rounded"; position:absolute; line-height:1;}
+.aipm-ill-grand {left:1.05rem; top:.75rem; font-size:2.1rem; color:var(--c);}
+.aipm-ill-petit {font-size:.95rem; color:var(--c); opacity:.8; left:calc(3.5rem + var(--i) * .2rem);
+    top:calc(var(--i) * .85rem - .1rem);}
 .aipm-pres-grille {display:grid; grid-template-columns:repeat(auto-fit, minmax(11rem, 1fr)); gap:1rem; margin:.2rem 0 1.2rem;}
 .aipm-services {grid-template-columns:repeat(auto-fit, minmax(14rem, 1fr));}
 .aipm-pres {border:1px solid var(--aipm-bord); border-radius:12px; padding:.9rem 1rem; background:var(--aipm-carte);}
@@ -513,6 +532,22 @@ def mes_projets(zone=st) -> None:
         on_change=changer_projet,
         format_func=lambda i: "+ Nouveau projet" if i == NOUVEAU else noms[i],
         help="Chaque projet garde son plan et son journal. Passe de l'un à l'autre sans rien perdre.",
+    )
+
+
+def illustration(icone: str, couleur: str, texte: str, icones: tuple[str, ...] = ()) -> None:
+    """Bandeau illustré d'une page : un grand pictogramme coloré, des formes décoratives, une phrase courte.
+    Remplace les longs paragraphes d'introduction (lecture en un coup d'œil)."""
+    petits = "".join(
+        f'<span class="material-symbols-rounded aipm-ill-petit" style="--i:{k}">{x}</span>'
+        for k, x in enumerate(icones)
+    )
+    st.markdown(
+        f'<div class="aipm-ill" style="--c:{couleur}"><div class="aipm-ill-dessin">'
+        f'<span class="aipm-ill-rond"></span><span class="aipm-ill-rond b"></span>'
+        f'<span class="material-symbols-rounded aipm-ill-grand">{icone}</span>{petits}</div>'
+        f"<p>{_(texte)}</p></div>",
+        unsafe_allow_html=True,
     )
 
 
@@ -1548,10 +1583,11 @@ def page_cahier() -> None:
 
 
 def cahier_description(mem: dict) -> None:
-    st.markdown(
-        '<p class="aipm-muted">Décris ton projet une seule fois : chaque agent adaptera ses réponses '
-        "à ton équipe, ta durée et ton budget. Seule l'idée est obligatoire.</p>",
-        unsafe_allow_html=True,
+    illustration(
+        "edit_note",
+        "#5b8def",
+        "Décris ton projet une fois : les 5 agents s'y adaptent.",
+        ("lightbulb", "groups", "euro"),
     )
     # Ce que l'étudiant a raconté dans le chat (pas encore enregistré) passe avant le projet enregistré
     brouillon = st.session_state.setdefault("brouillon_projet", {})
@@ -1627,12 +1663,7 @@ def documents_projet(mem: dict) -> None:
     """Documents de l'équipe (cahier des charges, comptes rendus…), lus par les agents (repris de PMA_Project)."""
     with st.container(border=True):
         st.markdown("**Documents du projet**")
-        st.markdown(
-            '<p class="aipm-muted">Ajoute ton cahier des charges, un compte rendu ou ta présentation : '
-            "les agents s'en servent pour répondre à tes questions sur CE projet, et le citent. "
-            "Tout reste sur ton ordinateur.</p>",
-            unsafe_allow_html=True,
-        )
+        st.caption("PDF, Word, PowerPoint : les agents les lisent et les citent.")
         n = st.session_state.get("docs_n", 0)
         fichiers = st.file_uploader(
             "Ajouter des documents",
@@ -2025,12 +2056,13 @@ def page_faisabilite() -> None:
 
     faites, total = avancement(mem)
     haut = st.columns([3, 1.6, 1.2], vertical_alignment="center")
-    haut[0].markdown(
-        f'<p class="aipm-muted">Le Chef de projet confie l\'étude à 4 sous-chefs (technique, marketing, '
-        f"finances, juridique). Leurs sous-agents traitent {total} sous-tâches en s'appuyant sur la base "
-        "de connaissances, puis le Chef rend un verdict. Environ 3 minutes.</p>",
-        unsafe_allow_html=True,
-    )
+    with haut[0]:
+        illustration(
+            "fact_check",
+            "#22a6b3",
+            f"4 services, {total} sous-tâches, 1 verdict. Environ 3 min.",
+            ("memory", "storefront", "euro", "gavel"),
+        )
     lancer = haut[1].button(
         "Relancer l'étude" if faites else "Lancer l'étude de faisabilité",
         type="primary",
@@ -2148,7 +2180,7 @@ def carte_mission(c: dict, case: dict | None) -> None:
     with st.container(border=True, key=f"case_{c['cle']}"):
         tete = st.columns([8, 1], vertical_alignment="center")
         tete[0].markdown(
-            f'<div class="aipm-case-titre"><span class="material-symbols-rounded">'
+            f'<div class="aipm-case-titre" style="--c:{STYLE.get(c["agent"], ("", "#5b8def"))[1]}"><span class="material-symbols-rounded">'
             f"{ICONES_CASE.get(c['cle'], 'task_alt')}</span><b>{_(c['titre'])}</b></div>",
             unsafe_allow_html=True,
         )
@@ -2197,19 +2229,19 @@ def carte_mission(c: dict, case: dict | None) -> None:
 
 
 ICONES_BILAN = (
-    ("D[ée]cision", "gavel", "Décision"),
-    ("D'abord", "flag", "D'abord"),
-    ("Attention", "warning", "Attention"),
+    ("D[ée]cision", "gavel", "Décision", "#5b8def"),
+    ("D'abord", "flag", "D'abord", "#3fb37f"),
+    ("Attention", "warning", "Attention", "#e0a83a"),
 )
 
 
 def tuiles_bilan(bilan: str) -> None:
     """Le bilan d'un sous-chef en 3 tuiles courtes : Décision, D'abord, Attention."""
     tuiles = []
-    for motif, icone, titre in ICONES_BILAN:
+    for motif, icone, titre, couleur in ICONES_BILAN:
         if texte := gestion._ligne_bilan(bilan, motif):
             tuiles.append(
-                f'<div class="aipm-tuile"><span class="material-symbols-rounded">{icone}</span>'
+                f'<div class="aipm-tuile" style="--c:{couleur}"><span class="material-symbols-rounded">{icone}</span>'
                 f"<b>{_(titre)}</b><span>{html.escape(gestion._phrase(texte, 140))}</span></div>"
             )
     if tuiles:
@@ -2227,7 +2259,11 @@ def actions_synthese(synthese: str) -> None:
         if m := re.match(r"^\s*(\d)[.)]\s*(.+)$", l):
             texte = re.sub(r"\*\*", "", m.group(2))
             qui = re.search(r"[\[(]([^\[\]()]{4,25})[\])]\s*\.?$", texte)
-            agent = agents_en_gras(qui.group(0)).replace("— ", "").replace("**", "") if qui else ""
+            agent = (
+                agents_en_gras(qui.group(0)).replace("— ", "").replace("**", "").strip(" .()[]")
+                if qui
+                else ""
+            )
             actions.append(
                 (m.group(1), texte[: qui.start()].strip(" .—-") if qui else texte, agent)
             )
@@ -2235,7 +2271,8 @@ def actions_synthese(synthese: str) -> None:
         st.markdown(agents_en_gras(synthese))
         return
     cartes = "".join(
-        f'<div class="aipm-action"><span class="aipm-num">{n}</span><span>{html.escape(texte)}'
+        f'<div class="aipm-action" style="--c:{STYLE.get(agent, ("", "#5b8def"))[1]}">'
+        f'<span class="aipm-num">{n}</span><span>{html.escape(texte)}'
         + (f"<br><small>{html.escape(_(agent))}</small>" if agent else "")
         + "</span></div>"
         for n, texte, agent in actions
@@ -2267,10 +2304,11 @@ def page_gestion() -> None:
         mem["faisabilite"] = {**f, "demarre": date.today().isoformat()}
         memoire.noter(mem, "Chef de projet", "Gestion de projet démarrée")
         memoire.sauver(mem)
-    st.markdown(
-        '<p class="aipm-muted">Construit à partir de l\'étude de faisabilité et de la base de connaissances '
-        "de Mêtis (fiches vérifiées, avec leurs sources). Tout se modifie.</p>",
-        unsafe_allow_html=True,
+    illustration(
+        "rocket_launch",
+        "#8e6bd8",
+        "Ton projet, piloté pas à pas. Tout se modifie.",
+        ("view_timeline", "account_tree", "warning", "hub"),
     )
     if demande := st.session_state.pop("rubrique_projet_demandee", None):
         st.session_state.rubrique_projet = demande
@@ -2342,12 +2380,7 @@ def rubrique_plan(mem: dict, nom: str) -> None:
 
 
 def rubrique_charte(mem: dict, nom: str) -> None:
-    st.markdown(
-        "<p class=\"aipm-muted\">La charte rassemble ce que l'équipe s'engage à faire : le cahier des "
-        "charges, le verdict de l'étude, les jalons du Gantt, les risques principaux et les décisions "
-        "prises. Elle se met à jour toute seule.</p>",
-        unsafe_allow_html=True,
-    )
+    st.caption(_("Les engagements de l'équipe, mis à jour tout seuls."))
     texte = gestion.charte(mem, _)
     with st.container(border=True):
         st.markdown(texte)
@@ -2361,12 +2394,7 @@ def rubrique_charte(mem: dict, nom: str) -> None:
 
 
 def rubrique_wbs(mem: dict, nom: str) -> None:
-    st.markdown(
-        '<p class="aipm-muted">Le découpage du travail (WBS) : le projet, ses 6 phases (celles du Gantt) et '
-        "les lots de chaque phase, tirés de la base de connaissances (fiches planning, méthodes de travail, "
-        "MVP). ✓ : lot déjà préparé par l'étude de faisabilité.</p>",
-        unsafe_allow_html=True,
-    )
+    st.caption(_("Le travail découpé par phase. ✓ : déjà préparé par l'étude."))
     lignes = [
         {
             **l,
@@ -2380,21 +2408,22 @@ def rubrique_wbs(mem: dict, nom: str) -> None:
         gestion.wbs_dot(lignes, bord=c["accent"], texte=c["fort"], fond=c["carte"]),
         use_container_width=True,
     )
-    st.dataframe(
-        [
-            {
-                "Code": l["code"],
-                "Lot": ("    " * (l["niveau"] - 1)) + l["intitule"],
-                "Livrable": l["livrable"],
-                "Responsable": _(l["responsable"]),
-                "Statut": _(l["statut"]),
-                "Préparé par l'étude": "✓" if l.get("etude") else "",
-            }
-            for l in lignes
-        ],
-        hide_index=True,
-        use_container_width=True,
-    )
+    with st.expander("Détail : livrables, responsables, statuts", icon=":material/table_rows:"):
+        st.dataframe(
+            [
+                {
+                    "Code": l["code"],
+                    "Lot": ("    " * (l["niveau"] - 1)) + l["intitule"],
+                    "Livrable": l["livrable"],
+                    "Responsable": _(l["responsable"]),
+                    "Statut": _(l["statut"]),
+                    "Préparé par l'étude": "✓" if l.get("etude") else "",
+                }
+                for l in lignes
+            ],
+            hide_index=True,
+            use_container_width=True,
+        )
     st.download_button(
         "Télécharger le WBS (CSV)",
         gestion.wbs_csv(gestion.wbs(mem)),
@@ -2428,11 +2457,7 @@ def rubrique_outils(mem: dict, nom: str) -> None:
                 )
             st.rerun()
     else:
-        st.caption(
-            "Pour poster directement dans le canal de l'équipe, crée un webhook entrant Slack "
-            "(api.slack.com/messaging/webhooks) et ajoute dans `.env` : `AIPM_SLACK_WEBHOOK`. En "
-            "attendant, copie le message ci-dessous."
-        )
+        st.caption("Pas de webhook Slack (`AIPM_SLACK_WEBHOOK` dans `.env`) : copie le message.")
     st.code(texte, language=None, wrap_lines=True)
 
     st.subheader("Google Agenda")
@@ -2443,10 +2468,7 @@ def rubrique_outils(mem: dict, nom: str) -> None:
         mime="text/calendar",
         icon=":material/calendar_month:",
     )
-    st.caption(
-        "Dans Google Agenda : Paramètres > Importer et exporter > Importer. Le fichier marche aussi avec "
-        "Outlook et l'agenda du téléphone. Ou ajoute les jalons un par un :"
-    )
+    st.caption("Google Agenda > Paramètres > Importer. Ou jalon par jalon :")
     for j in agenda.jalons(mem):
         ligne = st.columns([1, 4, 2], vertical_alignment="center")
         ligne[0].markdown(f"**{j['jour']:%d/%m/%Y}**")
@@ -2976,10 +2998,8 @@ def _sans_projet(quoi: str) -> bool:
 def rubrique_gantt(mem: dict, nom: str) -> None:
     if not mem.get("gantt"):
         duree = mem["projet"].get("duree") or "3 mois par défaut"
-        st.markdown(
-            f"<p class='aipm-muted'>Mêtis répartit les 6 étapes d'un projet sur sa durée ({duree}), "
-            "à partir d'aujourd'hui. Tu pourras ensuite tout modifier.</p>",
-            unsafe_allow_html=True,
+        illustration(
+            "view_timeline", "#e07a5f", f"6 étapes réparties sur {duree}, à partir d'aujourd'hui."
         )
         if st.button(
             "Créer le Gantt de mon projet", type="primary", icon=":material/view_timeline:"
@@ -2991,11 +3011,16 @@ def rubrique_gantt(mem: dict, nom: str) -> None:
         return
 
     av = gestion.avancement_gantt(mem["gantt"])
+    cc = gestion.chemin_critique(mem["gantt"])
     m = st.columns(4)
     m[0].metric("Tâches", av["total"])
     m[1].metric("Terminées", av["terminees"])
-    m[2].metric("En cours", av["en_cours"])
-    m[3].metric("En retard", len(av["retard"]))
+    m[2].metric("En retard", len(av["retard"]))
+    m[3].metric(
+        "Chemin critique",
+        f"{len(cc['critiques'])} · {cc['jours']} j",
+        help="Tâches sans marge : si l'une glisse, tout le projet finit plus tard.",
+    )
     if av["retard"]:
         st.warning(
             "En retard : " + ", ".join(f"{t['num']} {t['tache']}" for t in av["retard"]),
@@ -3015,6 +3040,8 @@ def rubrique_gantt(mem: dict, nom: str) -> None:
                     "Fin": pd.Timestamp(t["fin"]) + pd.Timedelta(days=1),
                     "Statut": _(t.get("statut", "À faire")),
                     "Responsable": _(t.get("responsable", "")),
+                    "Critique": str(t["num"]) in cc["critiques"],
+                    "Marge": f"{cc['marges'].get(str(t['num']), 0)} j",
                 }
                 for t in valides
             ]
@@ -3022,8 +3049,11 @@ def rubrique_gantt(mem: dict, nom: str) -> None:
         ordre_taches = list(df["Tâche"])
         barres = (
             alt.Chart(df)
-            .mark_bar(cornerRadius=5, height=22)
+            .mark_bar(cornerRadius=5, height=22, strokeWidth=3)
             .encode(
+                stroke=alt.condition(
+                    "datum.Critique", alt.value("#e5534b"), alt.value("transparent")
+                ),
                 x=alt.X("Début:T", title=None, axis=alt.Axis(format="%d/%m")),
                 x2="Fin:T",
                 y=alt.Y("Tâche:N", sort=ordre_taches, title=None, axis=alt.Axis(labelLimit=320)),
@@ -3040,8 +3070,14 @@ def rubrique_gantt(mem: dict, nom: str) -> None:
                     alt.Tooltip("Début:T", format="%d/%m/%Y"),
                     "Statut",
                     "Responsable",
+                    "Marge",
                 ],
             )
+        )
+        etoiles = (
+            alt.Chart(df[df["Critique"]])
+            .mark_text(align="left", dx=6, color="#e5534b", fontWeight="bold", text="critique")
+            .encode(x="Fin:T", y=alt.Y("Tâche:N", sort=ordre_taches))
         )
         auj = (
             alt.Chart(pd.DataFrame({"x": [pd.Timestamp(date.today())]}))
@@ -3049,13 +3085,21 @@ def rubrique_gantt(mem: dict, nom: str) -> None:
             .encode(x="x:T")
         )
         st.altair_chart(
-            (barres + auj).properties(height=46 * len(df) + 40), use_container_width=True
+            (barres + etoiles + auj).properties(height=46 * len(df) + 40), use_container_width=True
         )
-        st.caption("La ligne pointillée marque aujourd'hui.")
+        st.markdown(
+            '<div class="aipm-legende"><span style="border:3px solid #e5534b"></span>'
+            + _("Chemin critique (aucune marge)")
+            + '<span class="pointille"></span>'
+            + _("Aujourd'hui")
+            + "</div>",
+            unsafe_allow_html=True,
+        )
 
     st.subheader("Modifier les tâches")
     lignes = [
         {
+            "apres": "",
             **t,
             "debut": date.fromisoformat(t["debut"][:10]) if t.get("debut") else None,
             "fin": date.fromisoformat(t["fin"][:10]) if t.get("fin") else None,
@@ -3070,12 +3114,28 @@ def rubrique_gantt(mem: dict, nom: str) -> None:
         num_rows="dynamic",
         use_container_width=True,
         key="gantt_edit",
-        column_order=["num", "tache", "debut", "fin", "responsable", "statut", "jalon", "jira"],
+        column_order=[
+            "num",
+            "tache",
+            "debut",
+            "fin",
+            "apres",
+            "responsable",
+            "statut",
+            "jalon",
+            "jira",
+        ],
         column_config={
             "num": st.column_config.TextColumn("N°", width="small"),
             "tache": st.column_config.TextColumn("Tâche", required=True, width="large"),
             "debut": st.column_config.DateColumn("Début", format="DD/MM/YYYY", required=True),
             "fin": st.column_config.DateColumn("Fin", format="DD/MM/YYYY", required=True),
+            "apres": st.column_config.TextColumn(
+                "Après",
+                width="small",
+                help="N° des tâches à finir avant (ex. 01, 02). "
+                "Vide : après la tâche précédente. « - » : aucune.",
+            ),
             "responsable": st.column_config.TextColumn("Responsable"),
             "statut": st.column_config.SelectboxColumn(
                 "Statut", options=[_(s) for s in gestion.STATUTS_TACHE], required=True
@@ -3099,6 +3159,7 @@ def rubrique_gantt(mem: dict, nom: str) -> None:
                     "responsable": t.get("responsable") or "À définir",
                     "statut": t.get("statut") or "À faire",
                     "jalon": t.get("jalon") or "",
+                    "apres": t.get("apres") or "",
                     **({"jira": t["jira"]} if t.get("jira") else {}),
                 }
             )
@@ -3237,11 +3298,11 @@ def section_jira(mem: dict, nom: str) -> None:
 def rubrique_risques(mem: dict) -> None:
     if _sans_projet("le registre des risques"):
         return
-    st.markdown(
-        '<p class="aipm-muted">Chaque risque est noté de 1 à 3 en probabilité et en impact ; la criticité '
-        "est leur produit (6 et plus : critique). Mêtis propose les risques courants d'après ta fiche "
-        "projet ; tu les ajustes.</p>",
-        unsafe_allow_html=True,
+    illustration(
+        "warning",
+        "#e5534b",
+        "Probabilité × impact = criticité. 6 et plus : critique.",
+        ("trending_up", "shield"),
     )
     existants = {r.get("titre") for r in mem.get("risques", [])}
     nouveaux = [r for r in gestion.risques_suggeres(mem["projet"]) if r["titre"] not in existants]
