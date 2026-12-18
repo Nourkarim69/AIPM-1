@@ -5,10 +5,10 @@ toolbarMode = "minimal"
 [theme]
 base = "dark"
 primaryColor = "#7aa2ff"
-backgroundColor = "#0f1218"
-secondaryBackgroundColor = "#181c24"
-textColor = "#e5e7eb"
-borderColor = "#2a303c"
+backgroundColor = "#141416"
+secondaryBackgroundColor = "#1b1b1e"
+textColor = "#ededed"
+borderColor = "#2a2a2e"
 showWidgetBorder = true
 baseRadius = "0.6rem"
 

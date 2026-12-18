@@ -162,7 +162,7 @@ Le menu de gauche suit le projet étape par étape : une étape s'ouvre quand la
 
 Astuces :
 - **Chouettes de l'accueil** : un clic sur une chouette pose directement une question à cet agent.
-- **Mode clair / sombre** : le bouton soleil / lune, en haut à droite ; le choix est gardé.
+- **Mode clair / sombre** : le bouton soleil / lune, en haut à droite ; le choix est gardé. Couleurs et polices : charte « Lumière » du frontend AIPM-ECE.
 - **Barre de gauche** : compte (mot de passe, déconnexion), projets, équipe. Un clic sur un agent permet de couper une sous-tâche ou tout l'agent ; les petits hiboux en couleur sont les sous-tâches faites.
 - **Mode démo (jury)**, à l'accueil : charge le projet exemple GreenBox, plan déjà rempli.
 - **Admin** : page Administration (comptes, rôles, ordre de l'interface par glisser-déposer).

@@ -227,53 +227,54 @@ def _theme(
     }
 
 
-_OMBRE_SOMBRE = "0 1px 0 rgba(255,255,255,.025) inset, 0 6px 18px rgba(0,0,0,.22)"
+# Charte « Lumière » du frontend AIPM-ECE (frontend/app/globals.css du dépôt AIPM-ECE/AIPM) :
+# jour = blanc et gris très doux, nuit = graphite profond ; un seul bleu pour les actions et les sources.
 THEMES = {
     "Sombre": _theme(
-        "Ardoise et bleu brume",
+        "Graphite et bleu (charte AIPM)",
         "logo.svg",
         _AGENTS_SOMBRE,
         "dark",
-        fond="#14171e",
-        carte="#1b1f28",
-        barre="#171a22",
-        texte="#e3e6ec",
-        accent="#8fadeb",
-        accent2="#a99de3",
-        bord="#2a2f3a",
-        muted="#9aa2b0",
-        texte2="#bcc3ce",
-        sur_accent="#14171e",
-        halo1="rgba(143,173,235,.08)",
-        halo2="rgba(169,157,227,.06)",
-        ok="#7cc6a2",
-        led="#3a404d",
-        eteint="#6c7380",
-        survol="#222836",
-        ombre=_OMBRE_SOMBRE,
+        fond="#141416",
+        carte="#1b1b1e",
+        barre="#0f0f11",
+        texte="#ededed",
+        accent="#7aa2ff",
+        accent2="#7aa2ff",
+        bord="#2a2a2e",
+        muted="#9a9aa0",
+        texte2="#cfcfd2",
+        sur_accent="#0f1424",
+        halo1="transparent",
+        halo2="transparent",
+        ok="#5fd4a4",
+        led="#3a3a40",
+        eteint="#76767c",
+        survol="#212125",
+        ombre="0 1px 2px rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.35)",
     ),
     "Clair": _theme(
-        "Porcelaine, gris chaud, bleu ardoise",
+        "Blanc et bleu (charte AIPM)",
         "logo_clair.svg",
         _AGENTS_CLAIR,
         "light",
-        fond="#f6f5f2",
-        carte="#fdfcfa",
-        barre="#efede8",
-        texte="#26272b",
-        accent="#4a62c4",
-        accent2="#6670c6",
-        bord="#e2dfd8",
-        muted="#75736d",
-        texte2="#55534e",
+        fond="#ffffff",
+        carte="#ffffff",
+        barre="#f8f8f7",
+        texte="#1d1d1b",
+        accent="#2f6bff",
+        accent2="#2f6bff",
+        bord="#e6e6e3",
+        muted="#6f6f6a",
+        texte2="#3c3c39",
         sur_accent="#ffffff",
-        halo1="rgba(74,98,196,.04)",
-        halo2="rgba(180,160,120,.05)",
-        ok="#2f7e5d",
-        led="#d4d0c7",
-        eteint="#a6a299",
-        survol="#eef0f7",
-        ombre="0 1px 2px rgba(38,39,43,.04), 0 3px 10px rgba(38,39,43,.05)",
+        halo1="transparent",
+        halo2="transparent",
+        ok="#1a7f5a",
+        led="#d9d9d5",
+        eteint="#9a9a94",
+        survol="#efefed",
+        ombre="0 1px 2px rgba(0,0,0,.04), 0 8px 28px rgba(0,0,0,.06)",
     ),
 }
 CLAIRS = {
@@ -314,8 +315,14 @@ st.markdown(
 st.markdown(
     """
 <style>
+/* Polices de la charte AIPM (Inter, sinon celle du système : rien n'est téléchargé) */
+.stApp, .stApp p, .stApp li, .stApp label, .stApp input, .stApp textarea, .stApp button, .stApp td, .stApp th {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;}
+.stApp h1, .stApp h2, .stApp h3, .stApp h4, .aipm-pres b, .aipm-pas b {
+    font-family: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    letter-spacing: -.02em;}
+.stApp {font-size: 15.5px;}
 .block-container {padding-top: 3.4rem; max-width: 1040px;}
-h1, h2, h3 {letter-spacing: -0.01em;}
 .aipm-muted {color:var(--aipm-muted); font-size:.9rem;}
 .aipm-etape {color:var(--aipm-muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.08em; margin-bottom:-.4rem;}
 .aipm-badge {display:inline-flex; align-items:center; gap:.45rem; font-size:.85rem; font-weight:600;}
@@ -386,21 +393,22 @@ div[data-testid="stButton"] button p {text-align:left;}
 header[data-testid="stHeader"] {background: var(--aipm-entete); backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--aipm-bord);}
 section[data-testid="stSidebar"] {border-right: 1px solid var(--aipm-bord);}
-.block-container h1 {background: var(--aipm-grad); -webkit-background-clip: text; background-clip: text;
-    color: transparent; padding-bottom: .1rem;}
+.block-container h1 {color: var(--aipm-fort); font-weight: 800; padding-bottom: .1rem;}
 div[data-testid="stVerticalBlockBorderWrapper"], .aipm-pas {box-shadow: var(--aipm-ombre);}
 div[data-testid="stVerticalBlockBorderWrapper"]:has(> div > div > [data-testid="stVerticalBlock"]) {background: var(--aipm-carte);}
 button[data-testid="stBaseButton-primary"], button[data-testid="stBaseButton-primaryFormSubmit"] {
-    background-image: var(--aipm-grad); color: var(--aipm-sur-accent); border: none; font-weight: 600;
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--aipm-accent) 30%, transparent);
-    transition: transform .12s, box-shadow .12s, filter .12s;}
+    background: var(--aipm-accent); color: var(--aipm-sur-accent); border: none; font-weight: 600;
+    border-radius: 10px; box-shadow: none; transition: background .15s, filter .15s;}
 button[data-testid="stBaseButton-primary"] p, button[data-testid="stBaseButton-primaryFormSubmit"] p {color: var(--aipm-sur-accent);}
 button[data-testid="stBaseButton-primary"]:hover, button[data-testid="stBaseButton-primaryFormSubmit"]:hover {
-    transform: translateY(-1px); filter: brightness(1.06); color: var(--aipm-sur-accent);
-    box-shadow: 0 6px 20px color-mix(in srgb, var(--aipm-accent) 40%, transparent);}
+    filter: brightness(1.08); color: var(--aipm-sur-accent);}
 button[data-testid="stBaseButton-secondary"], button[data-testid="stBaseButton-secondaryFormSubmit"] {
     transition: border-color .12s, transform .12s, background .12s;}
-button[data-testid="stBaseButton-secondary"]:hover {transform: translateY(-1px); background: var(--aipm-survol);}
+button[data-testid="stBaseButton-secondary"] {border-radius: 10px;}
+button[data-testid="stBaseButton-secondary"]:hover {background: var(--aipm-survol);}
+[data-testid="stSidebar"] a[data-testid="stPageLink-NavLink"] {border-radius: 10px;}
+[data-testid="stSidebar"] a[data-testid="stPageLink-NavLink"]:hover {background: var(--aipm-survol);}
+.stApp a {color: var(--aipm-accent);}
 [data-testid="stMetric"] {background: var(--aipm-carte); border: 1px solid var(--aipm-bord); border-radius: .8rem;
     padding: .7rem .9rem; box-shadow: var(--aipm-ombre);}
 [data-testid="stProgress"] [role="progressbar"] > div > div > div {background-image: var(--aipm-grad);}
