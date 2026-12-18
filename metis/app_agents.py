@@ -432,9 +432,26 @@ st.markdown(
     padding:.4rem .7rem; margin:.3rem 0; background:color-mix(in srgb, var(--aipm-accent) 6%, transparent); border-radius:0 8px 8px 0;}
 [class*="st-key-case_"] table {font-size:.82rem;}
 /* Pied de page */
-.st-key-pied {border-top:1px solid var(--aipm-bord); margin-top:3rem; padding-top:.6rem;}
-.st-key-pied button {font-size:.88rem; white-space:nowrap; padding:0;}
-.st-key-pied button p {font-size:.88rem; color:var(--aipm-texte2);}
+/* Pied de page fixe : il reste en bas de l'écran pendant le défilement */
+[data-testid="stLayoutWrapper"]:has(> .st-key-pied), [data-testid="stElementContainer"]:has(> .st-key-pied) {
+    position:sticky; bottom:0; z-index:50; margin-top:2.5rem;}
+.st-key-pied {border-top:1px solid var(--aipm-bord); padding:.35rem 0 .45rem;
+    background:color-mix(in srgb, var(--aipm-fond, var(--background-color)) 94%, transparent); backdrop-filter:blur(6px);
+    box-shadow:0 -6px 18px -14px rgba(0,0,0,.35);}
+.st-key-pied [data-testid="stColumn"] {min-width:0;}
+.st-key-pied_liens {flex-wrap:wrap !important; column-gap:.9rem !important; row-gap:0 !important;}
+@media (max-width: 1100px) {
+    .st-key-pied [data-testid="stElementContainer"]:has(.aipm-pied-droite), .aipm-marcus b {display:none;}
+    .aipm-marcus img {width:34px; height:34px;}
+}
+.aipm-marcus {display:flex; align-items:center; gap:.4rem; white-space:nowrap;}
+.aipm-marcus img {width:44px; height:44px; transition:transform .25s;}
+.aipm-marcus img:hover {transform:rotate(-8deg) scale(1.1);}
+.aipm-marcus b {font-size:.95rem; color:var(--aipm-fort); font-family:"Inter Tight", Inter, system-ui, sans-serif;}
+.aipm-pied-droite {font-size:.76rem !important; white-space:nowrap; line-height:1.4 !important;} .aipm-pied-droite span {font-size:.72rem;}
+[data-testid="stMainBlockContainer"] {padding-bottom:0 !important;}
+.st-key-pied button {white-space:nowrap; padding:0 .2rem; min-height:auto;}
+.st-key-pied button p {font-size:.82rem; color:var(--aipm-texte2);}
 .st-key-pied button:hover p {color:var(--aipm-accent);}
 .aipm-pied-droite {text-align:right; font-size:.85rem; color:var(--aipm-texte2); line-height:1.5;}
 .aipm-pied-droite span {color:var(--aipm-muted); font-size:.8rem;}
@@ -481,7 +498,7 @@ st.markdown(
 /* Menu latéral : les étapes pas encore ouvertes restent grisées */
 .st-key-sb_menu [data-testid="stPageLink"] a {border-radius:8px; padding:.2rem .5rem;}
 /* Assistant flottant en bas à droite, sur toutes les pages */
-.st-key-chatbot_bouton {position:fixed; bottom:1.3rem; right:1.6rem; z-index:999990; width:auto !important;}
+.st-key-chatbot_bouton {position:fixed; bottom:5.2rem; right:1.6rem; z-index:999990; width:auto !important;}
 .st-key-chatbot_bouton button {border-radius:999px; padding:.55rem 1.15rem; box-shadow:0 6px 22px rgba(0,0,0,.28);}
 .st-key-chatbot_panneau {position:fixed; bottom:4.6rem; right:1.6rem; z-index:999989;
   width:min(470px, calc(100vw - 2rem)) !important; max-height:calc(100vh - 7rem); overflow-y:auto;
@@ -4235,9 +4252,18 @@ def fenetre_pied(titre: str) -> None:
 
 def pied_de_page() -> None:
     """Bas de page : liens utiles à gauche, adresse et droits à droite (toutes les pages)."""
-    with st.container(key="pied"):
-        gauche, droite = st.columns([3, 2], vertical_alignment="center")
-        with gauche.container(horizontal=True, gap="medium"):
+    marcus = (
+        "data:image/svg+xml;base64,"
+        + base64.b64encode((LOGOS / "marcus.svg").read_bytes()).decode()
+    )
+    with st.container(key="pied", horizontal=True, vertical_alignment="center", gap="medium"):
+        st.markdown(
+            f'<div class="aipm-marcus"><img src="{marcus}" alt="Marcus" title="{_("Salut, moi c’est Marcus !")}">'
+            f"<b>Marcus</b></div>",
+            unsafe_allow_html=True,
+            width="content",
+        )
+        with st.container(horizontal=True, gap=None, key="pied_liens", width="stretch"):
             for titre in [
                 "FAQ",
                 "Contact",
@@ -4253,10 +4279,11 @@ def pied_de_page() -> None:
                     args=(titre,),
                     width="content",
                 )
-        droite.markdown(
-            f'<div class="aipm-pied-droite">© {date.today().year} Mêtis · {_("Projet ECE, groupe G2.5")}. '
+        st.markdown(
+            f'<div class="aipm-pied-droite">© {date.today().year} Mêtis · {_("Projet ECE, groupe G2.5")} · '
             f"{_('Tous droits réservés.')}<br><span>{html.escape(ADRESSE)}</span></div>",
             unsafe_allow_html=True,
+            width="content",
         )
 
 

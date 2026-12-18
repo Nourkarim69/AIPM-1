@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Marcus, le panda de Mêtis">
+  <!-- Marcus : le panda mascotte du pied de page, qui tient un bambou -->
+  <!-- bambou (derrière le corps) -->
+  <g transform="rotate(-18 60 60)">
+    <rect x="80" y="6" width="9" height="108" rx="4.5" fill="#5aa84a"/>
+    <rect x="80" y="34" width="9" height="3" fill="#3f7f33"/>
+    <rect x="80" y="66" width="9" height="3" fill="#3f7f33"/>
+    <rect x="80" y="96" width="9" height="3" fill="#3f7f33"/>
+    <path d="M89 30 Q104 18 112 22 Q102 32 89 34Z" fill="#7cc35f"/>
+    <path d="M89 62 Q106 56 113 62 Q101 68 89 66Z" fill="#7cc35f"/>
+    <path d="M80 48 Q66 38 60 42 Q68 52 80 52Z" fill="#6bb553"/>
+  </g>
+  <!-- corps -->
+  <ellipse cx="56" cy="92" rx="30" ry="24" fill="#f6f6f2"/>
+  <path d="M28 86 Q30 72 46 70 L66 70 Q82 72 84 86 Q72 80 56 80 Q40 80 28 86Z" fill="#1f1f24"/>
+  <!-- pieds -->
+  <ellipse cx="38" cy="112" rx="11" ry="7" fill="#1f1f24"/>
+  <ellipse cx="74" cy="112" rx="11" ry="7" fill="#1f1f24"/>
+  <ellipse cx="38" cy="112" rx="4" ry="3" fill="#3a3a42"/>
+  <ellipse cx="74" cy="112" rx="4" ry="3" fill="#3a3a42"/>
+  <!-- tête -->
+  <circle cx="30" cy="22" r="11" fill="#1f1f24"/>
+  <circle cx="78" cy="22" r="11" fill="#1f1f24"/>
+  <ellipse cx="54" cy="44" rx="31" ry="28" fill="#fbfbf8"/>
+  <ellipse cx="41" cy="44" rx="9" ry="11" transform="rotate(25 41 44)" fill="#1f1f24"/>
+  <ellipse cx="67" cy="44" rx="9" ry="11" transform="rotate(-25 67 44)" fill="#1f1f24"/>
+  <circle cx="42" cy="43" r="4" fill="#fff"/><circle cx="66" cy="43" r="4" fill="#fff"/>
+  <circle cx="43" cy="43.5" r="2.2" fill="#1f1f24"/><circle cx="65" cy="43.5" r="2.2" fill="#1f1f24"/>
+  <circle cx="44" cy="42" r=".8" fill="#fff"/><circle cx="66" cy="42" r=".8" fill="#fff"/>
+  <ellipse cx="54" cy="55" rx="5" ry="3.4" fill="#1f1f24"/>
+  <path d="M49 60 Q54 65 59 60" stroke="#1f1f24" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="34" cy="56" r="4" fill="#f4a6b8" opacity=".55"/><circle cx="74" cy="56" r="4" fill="#f4a6b8" opacity=".55"/>
+  <!-- pattes qui tiennent le bambou (devant) -->
+  <ellipse cx="80" cy="80" rx="10" ry="8" fill="#1f1f24"/>
+  <ellipse cx="88" cy="98" rx="9" ry="7" fill="#1f1f24"/>
+</svg>
